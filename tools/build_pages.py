@@ -109,7 +109,7 @@ body{background:#000}
     <span class="kick mono">Worth sharing · Poem</span>
     <h1>End Poem</h1>
     <p class="by">Julian Gough · written for Minecraft, 2011</p>
-    <p class="note">The conversation that scrolls past when you beat Minecraft. Two voices, talking about the player. Gough dedicated it to the public domain (CC0) in 2022, so here it is in full. <a href="https://en.wikipedia.org/wiki/End_Poem">The story behind it ↗</a></p>
+    <p class="note">The conversation that scrolls past when you beat Minecraft. Two voices, talking about the player. <a href="https://en.wikipedia.org/wiki/End_Poem">The story behind it ↗</a></p>
     <div class="namer mono"><label for="pn">Your name</label><input id="pn" placeholder="Player" maxlength="24" autocomplete="off" spellcheck="false"></div>
     <div class="legend mono"><span class="a">First voice</span><span class="b">Second voice</span></div>
   </div>

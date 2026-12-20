@@ -162,7 +162,10 @@ img{display:block;max-width:100%}
 .dom .name em{font-style:normal;color:#ffcf4a}
 .dom blockquote{font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.4;border-left:2px solid #ffcf4a;padding-left:20px;margin-bottom:24px;max-width:34ch}
 .dom blockquote b{font-weight:400;color:#ffcf4a}
-.dom canvas{display:block;width:100%;aspect-ratio:16/10;height:auto;background:#241550 url(shots/dominic.webp) center/cover}
+.dom .proj-grid{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
+.dom .copy{order:0!important}
+.dom .name{font-size:clamp(56px,10vw,160px)}
+.dom blockquote{max-width:30ch;font-size:clamp(24px,2.4vw,34px)}
 .mag{--bg:#fff4e2;--ink:#23201c;--accent:#ff6b35;--chip:#d9c9f6;--btn:#ff6b35;--btn-ink:#23201c;--radius:999px;--frame:#23201c}
 .mag .name{text-transform:lowercase;letter-spacing:-.06em}
 .mag .name em{font-style:normal;color:#ff6b35}
@@ -265,7 +268,7 @@ footer .gh svg{width:22px;height:22px}
       <li class="row" style="--c:#98dbc4;--ci:#3a0d14"><a href="#beans" data-peek="weirdbeans"><span class="n mono">03</span><span class="t">Weird Beans</span><span class="d">Crunchy Sichuan fava beans, every flavor at once.</span><span class="s mono">Snack brand</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#f2c14e;--ci:#1a1408"><a href="#melvor" data-peek="melvor2"><span class="n mono">04</span><span class="t">Melvor Ledger</span><span class="d">Paste your Melvor Idle 2 save, get your best GP/hr.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#c4401c;--ci:#fff"><a href="#maple" data-peek="maplestory"><span class="n mono">05</span><span class="t">Maple Compass</span><span class="d">An overlay that knows where you should train next.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#ffcf4a;--ci:#1d1442"><a href="#dominic" data-peek="dominic"><span class="n mono">06</span><span class="t">Dominic Domino</span><span class="d">Knock over everything, in order of size, until the Moon falls.</span><span class="s mono">Incremental game</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#ffcf4a;--ci:#1d1442"><a href="#dominic"><span class="n mono">06</span><span class="t">Dominic Domino</span><span class="d">Knock over everything, in order of size, until the Moon falls.</span><span class="s mono">Incremental game</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#ff6b35;--ci:#23201c"><a href="#magnatine" data-peek="magnatine"><span class="n mono">07</span><span class="t">Magnatine</span><span class="d">Your brain, but regulated. A supplement brand.</span><span class="s mono">Brand</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#b9d1ec;--ci:#0d1426"><a href="#songbird" data-peek="songbird"><span class="n mono">08</span><span class="t">Songbird</span><span class="d">Today's photos, turned into a song about today.</span><span class="s mono">Music · AI</span><span class="arrow">→</span></a></li>
     </ol>
@@ -378,9 +381,6 @@ footer .gh svg{width:22px;height:22px}
         <div class="meta"><span>Incremental</span><span>One continuous zoom</span><span>Unity</span></div>
         <p class="note-s">Gray-box prototype · not public yet</p>
       </div>
-      <div class="shot rv">
-        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>dominic domino · the 1.5× rule</u></div><canvas id="domcanvas" aria-label="A chain of 3D dominoes, each one and a half times bigger than the last, toppling toward the Moon."></canvas></div>
-      </div>
     </div>
   </section>
 
@@ -430,7 +430,7 @@ footer .gh svg{width:22px;height:22px}
     </div>
     <ol class="rows">
       <li class="row" style="--c:#f2ede3;--ci:#0d0d0e"><a href="worth-sharing/#the-egg"><span class="n mono">01</span><span class="t">The Egg</span><span class="d">Andy Weir's short story about what happens after you die.</span><span class="s mono">Short story</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#36c6c6;--ci:#000"><a href="worth-sharing/end-poem/"><span class="n mono">02</span><span class="t">End Poem</span><span class="d">Julian Gough's ending to Minecraft, in full.</span><span class="s mono">Poem</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#36c6c6;--ci:#000"><a href="worth-sharing/end-poem/"><span class="n mono">02</span><span class="t">End Poem</span><span class="d">Julian Gough's ending to Minecraft.</span><span class="s mono">Poem</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#e8b04a;--ci:#0a0a0b"><a href="worth-sharing/counter-strike-is-a-martial-art/"><span class="n mono">03</span><span class="t">Counter-Strike Is a Martial Art</span><span class="d">Bruce Lee named his art the way of the intercepting fist.</span><span class="s mono">My script</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#8f1d2c;--ci:#fff"><a href="ews/"><span class="n mono">04</span><span class="t">Eyes Wide Shut: Half and Half</span><span class="d">Kubrick's last film, folded in half at the gates of Somerton.</span><span class="s mono">My fan project</span><span class="arrow">→</span></a></li>
     </ol>
@@ -455,7 +455,6 @@ footer .gh svg{width:22px;height:22px}
   <img data-k="maplestory" src="shots/maplestory.webp" alt="">
   <img data-k="songbird" src="shots/songbird.webp" alt="">
   <img data-k="dicekings" src="shots/dicekings.webp" alt="">
-  <img data-k="dominic" src="shots/dominic.webp" alt="">
   <img data-k="magnatine" src="shots/magnatine.webp" alt="">
 </div>
 
@@ -496,12 +495,6 @@ footer .gh svg{width:22px;height:22px}
   });
   addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
 })();
-</script>
-<script type="module">
-  const c = document.getElementById('domcanvas');
-  if (c) import('./assets/dominic.js').then(({ mountDominic }) => {
-    mountDominic(c, { still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  }).catch(() => {});
 </script>
 </body>
 </html>
