@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zootzootzoot</title>
+<meta name="description" content="Things zootzootzoot builds and ships: Ears, Weird Beans, Melvor Ledger, Maple Compass and Songbird.">
+<meta property="og:title" content="zootzootzoot">
+<meta property="og:description" content="Tools that let AI hear music, companions that do the math for games, and a snack that can't pick a flavor.">
+<meta property="og:image" content="https://zootzootzoot.github.io/shots/ears.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0e'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-weight='900' font-size='44' text-anchor='middle' fill='%23ff5a36'%3Ez%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d0d0e; --night-2:#161618; --cream:#f2ede3; --mute:#8d887f;
+  --hot:#ff5a36;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --gut:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--display);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--hot);color:var(--night)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
+
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.bar a{pointer-events:auto;text-decoration:none}
+.bar .mark{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.bar .mark i{font-style:normal;opacity:.55}
+.bar nav{display:flex;gap:28px}
+.bar nav a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;transition:opacity .2s}
+.bar nav a:hover{opacity:1}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:110px var(--gut) 0;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(60vw 50vw at 85% 10%, rgba(255,90,54,.16), transparent 60%),
+    radial-gradient(50vw 40vw at 5% 95%, rgba(152,219,196,.10), transparent 60%);}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;color:var(--mute)}
+.hero-top .live{display:inline-flex;align-items:center;gap:10px;color:var(--cream)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+.word{align-self:center;font-weight:800;line-height:.8;letter-spacing:-.065em;font-size:clamp(84px,21vw,360px);margin:4vh 0 2vh -0.05em;user-select:none}
+.word span{display:block;transform-origin:left bottom}
+.word .z1{color:var(--cream)}
+.word .z2{color:transparent;letter-spacing:-.035em;-webkit-text-stroke:max(1.5px,.012em) var(--cream);padding-left:.55em}
+.word .z3{color:var(--hot);padding-left:1.1em;transition:color .5s var(--ease)}
+.word span{animation:rise 1s var(--ease) both}
+.word .z2{animation-delay:.08s}.word .z3{animation-delay:.16s}
+@keyframes rise{from{transform:translateY(40%) skewY(6deg);opacity:0}to{transform:none;opacity:1}}
+
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding:28px 0 36px;border-top:1px solid rgba(242,237,227,.14)}
+.hero-foot p{font-size:clamp(20px,2.1vw,30px);line-height:1.25;letter-spacing:-.015em;font-weight:400;max-width:30ch}
+.hero-foot p em{font-family:var(--serif);font-style:italic;font-size:1.12em;letter-spacing:0}
+.hero-foot .scroll{justify-self:end;display:flex;align-items:center;gap:14px;color:var(--mute);text-decoration:none}
+.hero-foot .scroll b{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(242,237,227,.25);border-radius:50%;color:var(--cream);font-weight:400;transition:background .25s,color .25s}
+.hero-foot .scroll:hover b{background:var(--cream);color:var(--night)}
+
+/* ---------- ticker ---------- */
+.ticker{overflow:hidden;border-block:1px solid rgba(242,237,227,.14);background:var(--night-2)}
+.ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{padding:16px 28px;white-space:nowrap;color:var(--mute)}
+.ticker-track span b{color:var(--cream);font-weight:500}
+.ticker-track span::after{content:"✦";margin-left:56px;color:var(--hot)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- index ---------- */
+.index{padding:clamp(80px,12vw,160px) var(--gut)}
+.index-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px;color:var(--mute)}
+.index-head h2{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--cream);font-size:clamp(36px,5vw,64px);letter-spacing:-.01em}
+.rows{list-style:none;border-top:1px solid rgba(242,237,227,.14)}
+.row a{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.4fr) 170px 40px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(242,237,227,.14);text-decoration:none;position:relative;transition:padding .45s var(--ease),color .3s}
+.row a::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:-1}
+.row{position:relative;z-index:0}
+.row .n{color:var(--mute)}
+.row .t{font-size:clamp(28px,3.6vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.row .d{color:var(--mute);font-size:16px;line-height:1.4;transition:color .3s}
+.row .s{text-align:right;color:var(--mute)}
+.row .arrow{font-size:24px;text-align:right;transition:transform .45s var(--ease)}
+@media (hover:hover){
+  .row a:hover{padding-inline:24px;color:var(--ci)}
+  .row a:hover::before{transform:scaleY(1)}
+  .row a:hover .n,.row a:hover .d,.row a:hover .s{color:var(--ci);opacity:.8}
+  .row a:hover .arrow{transform:translateX(4px) rotate(-45deg)}
+}
+
+/* cursor preview */
+.peek{position:fixed;left:0;top:0;width:360px;aspect-ratio:16/10;pointer-events:none;z-index:40;border-radius:12px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.55);will-change:transform}
+.peek.on{opacity:1}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.peek img.on{opacity:1}
+@media (hover:none){.peek{display:none}}
+
+/* ---------- project panels ---------- */
+.proj{--pad:clamp(72px,10vw,150px);position:relative;background:var(--bg);color:var(--ink);padding:var(--pad) var(--gut);overflow:hidden}
+.proj-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1500px;margin:0 auto}
+.proj:nth-of-type(even) .proj-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr)}
+.proj:nth-of-type(even) .copy{order:2}
+.proj .num{position:absolute;top:calc(var(--pad) * .45);right:var(--gut);font-family:var(--mono);font-size:12px;letter-spacing:.14em;opacity:.55}
+.kicker{display:inline-flex;gap:10px;align-items:center;margin-bottom:28px;padding:7px 12px;border:1px solid currentColor;border-radius:999px;opacity:.85}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.name{font-size:clamp(56px,8.5vw,136px);line-height:.86;letter-spacing:-.05em;font-weight:800;margin-bottom:28px}
+.lede{font-size:clamp(18px,1.55vw,22px);line-height:1.5;max-width:34ch;margin-bottom:32px;opacity:.88}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.meta span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:var(--chip)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:var(--radius,10px);background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.01em;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--btn)}
+.btn i{font-style:normal;transition:transform .3s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.ghost{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:16px 8px;text-decoration:none;opacity:.75;border-bottom:1px solid transparent;transition:opacity .2s}
+.ghost:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+
+.shot{display:block;text-decoration:none;perspective:1600px}
+.frame{border-radius:14px;overflow:hidden;background:var(--frame,#1b1b1d);box-shadow:0 2px 0 rgba(255,255,255,.06) inset,0 50px 100px -30px rgba(0,0,0,.45),0 18px 40px -20px rgba(0,0,0,.35);transform:rotateY(var(--ry,-6deg)) rotateX(3deg);transition:transform .8s var(--ease)}
+.proj:nth-of-type(even) .frame{--ry:6deg}
+.shot:hover .frame{transform:none}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--frame,#1b1b1d)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.chrome i:nth-child(1){background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.chrome u{flex:1;text-decoration:none;margin-left:12px;padding:5px 12px;border-radius:6px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.55);font-family:var(--mono);font-size:11px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame img{aspect-ratio:16/10;width:100%;height:auto;object-fit:cover;object-position:top}
+
+/* themes */
+.ears{--bg:#e9e5db;--ink:#141414;--accent:#d93a1e;--chip:rgba(20,20,20,.07);--btn:#d93a1e;--btn-ink:#fff;--radius:4px}
+.ears .name em{font-style:normal;color:#d93a1e}
+.ears .name{letter-spacing:-.06em}
+.beans{--bg:#98dbc4;--ink:#3a0d14;--accent:#ff4d2e;--chip:rgba(58,13,20,.1);--btn:#3a0d14;--btn-ink:#fff3cf;--radius:14px;--frame:#3a0d14}
+.beans .name{font-weight:800;letter-spacing:-.055em}
+.melvor{--bg:#111215;--ink:#efe7d6;--accent:#f2c14e;--chip:rgba(242,193,78,.12);--btn:linear-gradient(#f6d27a,#e6ad31);--btn-ink:#1a1408;--radius:999px;--frame:#22232a}
+.melvor .btn{background:linear-gradient(#f6d27a,#e6ad31)}
+.melvor .btn:hover{box-shadow:0 12px 34px -10px rgba(242,193,78,.7)}
+.melvor .name,.maple .name{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:.9}
+.melvor .name em{color:#f2c14e}
+.melvor::before{content:"";position:absolute;inset:0;background:radial-gradient(50vw 40vw at 80% 20%,rgba(242,193,78,.08),transparent 60%);pointer-events:none}
+.maple{--bg:#f3ead8;--ink:#1d1a16;--accent:#c4401c;--chip:rgba(196,64,28,.1);--btn:#c4401c;--btn-ink:#fff;--radius:3px;--frame:#2a241d}
+.maple .name em{color:#c4401c}
+.song{--bg:linear-gradient(180deg,#b9d1ec 0%,#dbe7f3 55%,#eef2f6 100%);--ink:#0d1426;--accent:#f5a524;--chip:rgba(13,20,38,.08);--btn:#0d1426;--btn-ink:#fff;--radius:999px;--frame:#0d1426}
+.song .name{text-transform:lowercase;letter-spacing:-.07em}
+.song .lede{font-weight:500}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.shot.rv{transition-delay:.12s}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(80px,12vw,160px) var(--gut) 32px;position:relative;overflow:hidden}
+footer h2{font-size:clamp(40px,6vw,88px);font-weight:700;letter-spacing:-.045em;line-height:.95;max-width:14ch}
+footer h2 em{font-family:var(--serif);font-weight:400;color:var(--hot)}
+footer .gh{display:inline-flex;align-items:center;gap:14px;margin-top:44px;padding:18px 26px;border-radius:999px;background:var(--cream);color:var(--night);text-decoration:none;font-weight:700;font-size:18px;transition:transform .3s var(--ease)}
+footer .gh:hover{transform:translateY(-2px)}
+footer .gh svg{width:22px;height:22px}
+.big{font-weight:800;letter-spacing:-.07em;line-height:.75;font-size:clamp(80px,26vw,440px);color:var(--night-2);margin:clamp(60px,10vw,140px) 0 0 -.04em;white-space:nowrap;user-select:none;-webkit-text-stroke:1px rgba(242,237,227,.08)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(242,237,227,.14);color:var(--mute)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .row a{grid-template-columns:44px minmax(0,1fr) 28px;gap:14px}
+  .row .d{grid-column:2/3;grid-row:2;font-size:15px}
+  .row .s{display:none}
+  .row .arrow{grid-row:1/3;grid-column:3}
+  .proj-grid,.proj:nth-of-type(even) .proj-grid{grid-template-columns:1fr}
+  .proj:nth-of-type(even) .copy{order:0}
+  .frame,.proj:nth-of-type(even) .frame{--ry:0deg;transform:none}
+  .hero-foot{grid-template-columns:1fr}
+  .hero-foot .scroll{justify-self:start}
+}
+@media (max-width:600px){
+  .bar nav{gap:16px}
+  .bar nav a:not(:last-child){display:none}
+  .hero-top .right{display:none}
+  .proj .num{display:none}
+  .word .z2{padding-left:.3em}.word .z3{padding-left:.6em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#top">zoot<i>zootzoot</i></a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#index">Index</a>
+    <a href="https://github.com/zootzootzoot">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <div class="hero-top mono">
+        <span class="live"><span class="dot"></span>5 projects live</span>
+        <span class="right">Index / 2026</span>
+      </div>
+      <h1 class="word" aria-label="zootzootzoot">
+        <span class="z1">zoot</span>
+        <span class="z2">zoot</span>
+        <span class="z3" id="z3">zoot</span>
+      </h1>
+    </div>
+    <div class="hero-foot">
+      <p>I build things and put them on the internet. Tools that let AI <em>hear</em> music, companions that do the math for games, and a snack that <em>can't pick a flavor.</em></p>
+      <a class="scroll mono" href="#index">See the work <b>↓</b></a>
+    </div>
+  </section>
+
+  <div class="ticker mono" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>Ears</b> early access</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Songbird</b> hackathon build</span>
+      <span><b>Ears</b> early access</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Songbird</b> hackathon build</span>
+    </div>
+  </div>
+
+  <section class="index" id="index">
+    <div class="index-head">
+      <h2>The shelf</h2>
+      <span class="mono">05 live</span>
+    </div>
+    <ol class="rows">
+      <li class="row" style="--c:#d93a1e;--ci:#fff"><a href="#ears" data-peek="ears"><span class="n mono">01</span><span class="t">Ears</span><span class="d">Lets your music agent hear your DAW.</span><span class="s mono">Audio · AI</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#98dbc4;--ci:#3a0d14"><a href="#beans" data-peek="weirdbeans"><span class="n mono">02</span><span class="t">Weird Beans</span><span class="d">Crunchy Sichuan fava beans, every flavor at once.</span><span class="s mono">Snack brand</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#f2c14e;--ci:#1a1408"><a href="#melvor" data-peek="melvor2"><span class="n mono">03</span><span class="t">Melvor Ledger</span><span class="d">Paste your Melvor Idle 2 save, get your best GP/hr.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#c4401c;--ci:#fff"><a href="#maple" data-peek="maplestory"><span class="n mono">04</span><span class="t">Maple Compass</span><span class="d">An overlay that knows where you should train next.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#b9d1ec;--ci:#0d1426"><a href="#songbird" data-peek="songbird"><span class="n mono">05</span><span class="t">Songbird</span><span class="d">Today's photos, turned into a song about today.</span><span class="s mono">Music · AI</span><span class="arrow">→</span></a></li>
+    </ol>
+  </section>
+
+  <div id="work">
+
+  <section class="proj ears" id="ears">
+    <span class="num">01 / 05</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Early access</span>
+        <h2 class="name">Ears<em>.</em></h2>
+        <p class="lede">Give your music agent ears. An MCP server and a tap plugin on your master bus, so an AI can listen to any bars of any track in your DAW. No virtual cables, no loopback drivers.</p>
+        <div class="meta"><span>MCP server</span><span>DAW plugin</span><span>Audio analysis</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://zootzootzoot.github.io/ears/">Get early access <i>→</i></a>
+          <a class="ghost" href="https://github.com/zootzootzoot/ears">Source ↗</a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://zootzootzoot.github.io/ears/" aria-label="Open Ears">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/ears</u></div><img src="shots/ears.webp" alt="Ears home page: Give Skydive ears." width="1280" height="800" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="proj beans" id="beans">
+    <span class="num">02 / 05</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Pre-launch</span>
+        <h2 class="name">Weird Beans</h2>
+        <p class="lede">The snack that can't pick a flavor. Crunchy Sichuan fava beans in a guàiwèi crust: sweet, sour, salty, spicy, numbing, savory and nutty. All at once.</p>
+        <div class="meta"><span>Brand</span><span>Storefront</span><span>3 jars, 3 levels of weird</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://zootzootzoot.github.io/weirdbeans/">Reserve a jar <i>→</i></a>
+          <a class="ghost" href="https://github.com/zootzootzoot/weirdbeans">Source ↗</a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://zootzootzoot.github.io/weirdbeans/" aria-label="Open Weird Beans">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/weirdbeans</u></div><img src="shots/weirdbeans.webp" alt="Weird Beans home page: three jars of fava beans with googly eyes." width="1280" height="800" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="proj melvor" id="melvor">
+    <span class="num">03 / 05</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Alpha · Melvor Idle 2</span>
+        <h2 class="name">Melvor <em><i>Ledger</i></em></h2>
+        <p class="lede">Know exactly what to do next. Paste your save string and see what pays most, what to leave running, and a route to any item or level, worked out from the game's own formulas.</p>
+        <div class="meta"><span>Runs in your browser</span><span>Save never uploaded</span><span>Fan-made</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://zootzootzoot.github.io/melvor2/">Import your save <i>→</i></a>
+          <a class="ghost" href="https://github.com/zootzootzoot/melvor2">Source ↗</a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://zootzootzoot.github.io/melvor2/" aria-label="Open Melvor Ledger">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/melvor2</u></div><img src="shots/melvor2.webp" alt="Melvor Ledger home page: Know exactly what to do next." width="1280" height="800" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="proj maple" id="maple">
+    <span class="num">04 / 05</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Alpha · Windows · free</span>
+        <h2 class="name">Maple <em><i>Compass</i></em></h2>
+        <p class="lede">Always know where to go next. A quiet overlay for MapleStory Classic World that reads your character off the screen: where to train, what your quests still need, and whether that drop is worth anything.</p>
+        <div class="meta"><span>Overlay</span><span>No memory reads</span><span>Unofficial</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://zootzootzoot.github.io/maplestory/">Download for Windows <i>→</i></a>
+          <a class="ghost" href="https://github.com/zootzootzoot/maplestory">Source ↗</a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://zootzootzoot.github.io/maplestory/" aria-label="Open Maple Compass">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/maplestory</u></div><img src="shots/maplestory.webp" alt="Maple Compass home page: Always know where to go next." width="1280" height="800" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="proj song" id="songbird">
+    <span class="num">05 / 05</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Meta AI hackathon</span>
+        <h2 class="name">songbird</h2>
+        <p class="lede">Every day has a genre. Turn today's photos into a song about today, sung by the things in them.</p>
+        <div class="meta"><span>Generative music</span><span>Vision</span><span>Hackathon build</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://zootzootzoot.github.io/songbird/">Make today's single <i>→</i></a>
+          <a class="ghost" href="https://github.com/zootzootzoot/songbird">Source ↗</a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://zootzootzoot.github.io/songbird/" aria-label="Open Songbird">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/songbird</u></div><img src="shots/songbird.webp" alt="Songbird home page: every day has a genre." width="1280" height="800" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer>
+  <h2>More on the way. <em>Watch this space.</em></h2>
+  <a class="gh" href="https://github.com/zootzootzoot">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    github.com/zootzootzoot
+  </a>
+  <div class="big" aria-hidden="true">zootzootzoot</div>
+  <div class="legal mono"><span>© 2026 zootzootzoot</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<div class="peek" aria-hidden="true">
+  <img data-k="ears" src="shots/ears.webp" alt="">
+  <img data-k="weirdbeans" src="shots/weirdbeans.webp" alt="">
+  <img data-k="melvor2" src="shots/melvor2.webp" alt="">
+  <img data-k="maplestory" src="shots/maplestory.webp" alt="">
+  <img data-k="songbird" src="shots/songbird.webp" alt="">
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // third "zoot" cycles through each project's color
+  const z3 = document.getElementById('z3');
+  const hues = ['#ff5a36', '#98dbc4', '#f2c14e', '#c4401c', '#b9d1ec'];
+  let h = 0;
+  if (!reduce) setInterval(() => { h = (h + 1) % hues.length; z3.style.color = hues[h]; }, 1600);
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // cursor preview on the index
+  if (!matchMedia('(hover: hover)').matches) return;
+  const peek = document.querySelector('.peek');
+  const imgs = [...peek.querySelectorAll('img')];
+  let x = 0, y = 0, px = 0, py = 0, raf = 0;
+  const loop = () => {
+    px += (x - px) * (reduce ? 1 : .16);
+    py += (y - py) * (reduce ? 1 : .16);
+    peek.style.transform = `translate(${px + 40}px, ${py - 120}px) scale(${peek.classList.contains('on') ? 1 : .85})`;
+    raf = requestAnimationFrame(loop);
+  };
+  document.querySelectorAll('[data-peek]').forEach(a => {
+    a.addEventListener('mouseenter', e => {
+      if (!raf) { px = x = e.clientX; py = y = e.clientY; loop(); }
+      imgs.forEach(i => i.classList.toggle('on', i.dataset.k === a.dataset.peek));
+      peek.classList.add('on');
+    });
+    a.addEventListener('mouseleave', () => peek.classList.remove('on'));
+  });
+  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
+})();
+</script>
+</body>
+</html>
