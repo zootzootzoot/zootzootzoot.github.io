@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Dominic poster</title>
+<style>html,body{margin:0;background:#241550}canvas{display:block;width:1280px;height:800px}</style></head>
+<body><canvas id="c"></canvas>
+<!-- Renders the still frame used as shots/dominic.webp. Screenshot at 1280x800. -->
+<script type="module">
+import { mountDominic } from '../assets/dominic.js';
+mountDominic(document.getElementById('c'), { still: true });
+</script></body></html>

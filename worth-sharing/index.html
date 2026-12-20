@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worth sharing · zootzootzoot</title>
+<meta name="description" content="Things zootzootzoot keeps sending people: The Egg, the Minecraft End Poem, Counter-Strike Is a Martial Art, and Eyes Wide Shut: Half and Half.">
+<meta property="og:title" content="Worth sharing · zootzootzoot">
+<meta property="og:description" content="Things I keep sending people.">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/read.css">
+<style>
+.head{padding:clamp(130px,18vw,210px) var(--gut) clamp(50px,7vw,90px);max-width:1500px;margin:0 auto}
+.head .kick{color:var(--mute);display:block;margin-bottom:28px}
+.head h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,190px);line-height:.85;letter-spacing:-.03em}
+.head h1 em{color:var(--hot)}
+.head p{margin-top:30px;font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:var(--mute);max-width:40ch}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);padding:0 var(--gut) clamp(80px,10vw,140px);max-width:1500px;margin:0 auto}
+.card{position:relative;display:flex;flex-direction:column;min-height:clamp(380px,36vw,520px);padding:clamp(26px,3vw,44px);border-radius:22px;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-4px)}
+.card .type{display:flex;justify-content:space-between;gap:12px;opacity:.75}
+.card h2{margin-top:auto;font-size:clamp(40px,4.6vw,76px);line-height:.9;letter-spacing:-.04em;font-weight:800}
+.card .by{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:12px;opacity:.75}
+.card .why{font-size:17px;line-height:1.5;margin-top:22px;max-width:44ch;opacity:.9}
+.card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.card .links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border-radius:999px;border:1px solid currentColor;transition:background .25s,color .25s}
+.card .links a.pri{background:var(--ink);color:var(--bg-solid);border-color:var(--ink)}
+.card .links a:hover{background:var(--ink);color:var(--bg-solid)}
+.card .stretch::after{content:"";position:absolute;inset:0;z-index:0}
+.card .links{position:relative;z-index:1}
+
+/* The Egg: warm, plain, a single yolk */
+.egg{--bg:#f2ede3;--bg-solid:#f2ede3;--ink:#1a1714}
+.egg::before{content:"";position:absolute;z-index:-1;right:-6%;top:-8%;width:46%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fffaf0;box-shadow:inset -18px -26px 50px rgba(0,0,0,.07),0 30px 60px -30px rgba(0,0,0,.25)}
+.egg::after{content:"";position:absolute;z-index:-1;right:9%;top:16%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd36b,#f0a21c);opacity:0;transition:opacity .6s}
+.egg:hover::after{opacity:1}
+.egg h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+
+/* End Poem: black, two voices */
+.poem{--bg:#000;--bg-solid:#000;--ink:#e9fbfb}
+.poem h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.poem h2 span:first-child{color:#36c6c6}.poem h2 span:last-child{color:#4fd14f}
+
+/* CS: lamp-lit */
+.cs{--bg:radial-gradient(80% 70% at 70% 0%,rgba(232,176,74,.28),transparent 60%),#0a0a0b;--bg-solid:#0a0a0b;--ink:#f2ede3}
+.cs .hz{position:absolute;z-index:-1;right:clamp(20px,3vw,40px);top:50%;transform:translateY(-60%);writing-mode:vertical-rl;font-size:clamp(70px,8vw,130px);font-weight:300;color:rgba(242,237,227,.07);letter-spacing:.1em}
+.cs .links a.pri{background:#e8b04a;color:#0a0a0b;border-color:#e8b04a}
+
+/* EWS: masked, red and blue */
+.ews{--bg:linear-gradient(135deg,#120507 0%,#2a0a10 50%,#0a1430 100%);--bg-solid:#120507;--ink:#f4f0ea}
+.ews h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.ews::before{content:"";position:absolute;z-index:-1;inset:0;background:url(../shots/ews-bg.webp) center/cover;opacity:.45;filter:saturate(1.2)}
+.ews .num{position:absolute;z-index:-1;right:clamp(26px,3vw,44px);top:clamp(56px,6vw,80px);font-family:Georgia,serif;font-size:clamp(40px,5vw,80px);color:rgba(255,255,255,.12);text-align:right;line-height:1}
+
+.mine{display:inline-block;padding:4px 8px;border-radius:6px;background:var(--hot);color:#000}
+
+@media (max-width:860px){.grid{grid-template-columns:1fr}.card{min-height:420px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="../">zoot<i>zootzoot</i></a>
+  <nav>
+    <a class="hide-s" href="../#index">Work</a>
+    <a href="./" aria-current="page">Worth sharing</a>
+    <a class="hide-s" href="https://github.com/zootzootzoot">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <div class="head">
+    <span class="kick mono">zootzootzoot / worth sharing</span>
+    <h1>Worth<br><em>sharing.</em></h1>
+    <p>Things I keep sending people. Two I love, and two I made.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card egg" id="the-egg">
+      <div class="type mono"><span>Short story · 5 min</span><span>2009</span></div>
+      <h2>The Egg</h2>
+      <p class="by">Andy Weir</p>
+      <p class="why">A man dies and gets a short, kind explanation of what's been going on. Read it once and strangers look different afterwards. It's Andy Weir's, so read it on his site, or watch Kurzgesagt's animation.</p>
+      <div class="links">
+        <a class="pri" href="https://www.galactanet.com/oneoff/theegg_mod.html">Read it ↗</a>
+        <a href="https://www.youtube.com/watch?v=h6fcK_fRYaI">Watch Kurzgesagt's version ↗</a>
+      </div>
+    </article>
+
+    <article class="card poem">
+      <div class="type mono"><span>Poem · full text</span><span>2011</span></div>
+      <h2><span>End</span> <span>Poem</span></h2>
+      <p class="by">Julian Gough, for Minecraft</p>
+      <p class="why">The conversation that scrolls past when you beat Minecraft: two voices talking about you while you play. Public domain since 2022, so it's here in full, with your name in it.</p>
+      <div class="links">
+        <a class="pri stretch" href="end-poem/">Read it here →</a>
+      </div>
+    </article>
+
+    <article class="card cs">
+      <div class="hz" aria-hidden="true">截拳道</div>
+      <div class="type mono"><span><span class="mine">Mine</span> &nbsp;Video script</span><span>2026</span></div>
+      <h2>Counter-Strike Is a Martial Art</h2>
+      <p class="by">by me</p>
+      <p class="why">Bruce Lee called his art the way of the intercepting fist. Put that in two English words. On effort, prediction, the years I cheated, and a 35-year-old who proved all of it.</p>
+      <div class="links">
+        <a class="pri stretch" href="counter-strike-is-a-martial-art/">Read the script →</a>
+      </div>
+    </article>
+
+    <article class="card ews">
+      <div class="num" aria-hidden="true">270<br>× 2</div>
+      <div class="type mono"><span><span class="mine">Mine</span> &nbsp;Fan project</span><span>Kubrick</span></div>
+      <h2>Eyes Wide Shut: Half and Half</h2>
+      <p class="by">by me</p>
+      <p class="why">Kubrick's last film, folded in half at the gates of Somerton. A site on the theory that the film mirrors itself, with the overlay edits that show it. There's a password somewhere.</p>
+      <div class="links">
+        <a class="pri stretch" href="../ews/">Enter →</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="foot mono"><a href="../">← zootzootzoot</a><span>Worth sharing</span></footer>
+</body>
+</html>

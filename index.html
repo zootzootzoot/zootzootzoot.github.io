@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zootzootzoot</title>
-<meta name="description" content="Things zootzootzoot builds and ships: Ears, Weird Beans, Melvor Ledger, Maple Compass and Songbird.">
+<meta name="description" content="Things zootzootzoot builds: Ears, Dice Kings, Weird Beans, Melvor Ledger, Maple Compass, Dominic Domino, Magnatine and Songbird. Plus a shelf of things worth sharing.">
 <meta property="og:title" content="zootzootzoot">
-<meta property="og:description" content="Tools that let AI hear music, companions that do the math for games, and a snack that can't pick a flavor.">
-<meta property="og:image" content="https://zootzootzoot.github.io/shots/ears.webp">
+<meta property="og:description" content="Tools that let AI hear music, games about dice and dominoes, companions that do the math, and a snack that can't pick a flavor.">
+<meta property="og:image" content="https://zootzootzoot.github.io/shots/dicekings.webp">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d0d0e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0e'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-weight='900' font-size='44' text-anchor='middle' fill='%23ff5a36'%3Ez%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -155,6 +155,26 @@ img{display:block;max-width:100%}
 .song{--bg:linear-gradient(180deg,#b9d1ec 0%,#dbe7f3 55%,#eef2f6 100%);--ink:#0d1426;--accent:#f5a524;--chip:rgba(13,20,38,.08);--btn:#0d1426;--btn-ink:#fff;--radius:999px;--frame:#0d1426}
 .song .name{text-transform:lowercase;letter-spacing:-.07em}
 .song .lede{font-weight:500}
+.kings{--bg:radial-gradient(70vw 50vw at 75% 30%,#3a1f14 0%,transparent 60%),linear-gradient(180deg,#1a100c,#120b09);--ink:#f3e6c4;--accent:#e9b52c;--chip:rgba(233,181,44,.12);--btn:#c9431f;--btn-ink:#fff3dc;--radius:8px;--frame:#2a1a12}
+.kings .name{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:.88;background:linear-gradient(180deg,#ffe08a,#e9a524 60%,#b8741a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kings .btn{box-shadow:inset 0 0 0 2px #e9b52c}
+.dom{--bg:linear-gradient(180deg,#1b1040,#2a1a5a);--ink:#f6efe0;--accent:#ffcf4a;--chip:rgba(255,207,74,.12);--btn:#ffcf4a;--btn-ink:#1d1442;--radius:12px;--frame:#140b30}
+.dom .name em{font-style:normal;color:#ffcf4a}
+.dom blockquote{font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.4;border-left:2px solid #ffcf4a;padding-left:20px;margin-bottom:24px;max-width:34ch}
+.dom blockquote b{font-weight:400;color:#ffcf4a}
+.dom canvas{display:block;width:100%;aspect-ratio:16/10;height:auto;background:#241550 url(shots/dominic.webp) center/cover}
+.mag{--bg:#fff4e2;--ink:#23201c;--accent:#ff6b35;--chip:#d9c9f6;--btn:#ff6b35;--btn-ink:#23201c;--radius:999px;--frame:#23201c}
+.mag .name{text-transform:lowercase;letter-spacing:-.06em}
+.mag .name em{font-style:normal;color:#ff6b35}
+.mag .btn{border:2px solid #23201c;box-shadow:4px 4px 0 #23201c}
+.btn.off{opacity:.55;pointer-events:none;box-shadow:none}
+.note-s{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+
+/* worth sharing teaser */
+.share{padding:clamp(80px,12vw,160px) var(--gut) 0}
+.share .index-head p{color:var(--mute);font-size:18px;margin-top:10px}
+.share .row .t{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.share .more{display:inline-block;margin-top:36px;color:var(--cream);text-decoration:none;border-bottom:1px solid var(--hot);padding-bottom:4px}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -185,7 +205,7 @@ footer .gh svg{width:22px;height:22px}
 }
 @media (max-width:600px){
   .bar nav{gap:16px}
-  .bar nav a:not(:last-child){display:none}
+  .bar nav a:not(:nth-child(2)){display:none}
   .hero-top .right{display:none}
   .proj .num{display:none}
   .word .z2{padding-left:.3em}.word .z3{padding-left:.6em}
@@ -202,8 +222,8 @@ footer .gh svg{width:22px;height:22px}
 <header class="bar">
   <a class="mark" href="#top">zoot<i>zootzoot</i></a>
   <nav>
-    <a href="#work">Work</a>
-    <a href="#index">Index</a>
+    <a href="#index">Work</a>
+    <a href="worth-sharing/">Worth sharing</a>
     <a href="https://github.com/zootzootzoot">GitHub ↗</a>
   </nav>
 </header>
@@ -212,7 +232,7 @@ footer .gh svg{width:22px;height:22px}
   <section class="hero">
     <div>
       <div class="hero-top mono">
-        <span class="live"><span class="dot"></span>5 projects live</span>
+        <span class="live"><span class="dot"></span>8 projects</span>
         <span class="right">Index / 2026</span>
       </div>
       <h1 class="word" aria-label="zootzootzoot">
@@ -222,36 +242,39 @@ footer .gh svg{width:22px;height:22px}
       </h1>
     </div>
     <div class="hero-foot">
-      <p>I build things and put them on the internet. Tools that let AI <em>hear</em> music, companions that do the math for games, and a snack that <em>can't pick a flavor.</em></p>
+      <p>I build things and put them on the internet. Tools that let AI <em>hear</em> music, games about dice and dominoes, companions that do the math, and a snack that <em>can't pick a flavor.</em></p>
       <a class="scroll mono" href="#index">See the work <b>↓</b></a>
     </div>
   </section>
 
   <div class="ticker mono" aria-hidden="true">
     <div class="ticker-track">
-      <span><b>Ears</b> early access</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Songbird</b> hackathon build</span>
-      <span><b>Ears</b> early access</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Songbird</b> hackathon build</span>
+      <span><b>Ears</b> early access</span><span><b>Dice Kings</b> playtest</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Dominic Domino</b> in design</span><span><b>Magnatine</b> pre-launch</span><span><b>Songbird</b> hackathon build</span>
+      <span><b>Ears</b> early access</span><span><b>Dice Kings</b> playtest</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Dominic Domino</b> in design</span><span><b>Magnatine</b> pre-launch</span><span><b>Songbird</b> hackathon build</span>
     </div>
   </div>
 
   <section class="index" id="index">
     <div class="index-head">
       <h2>The shelf</h2>
-      <span class="mono">05 live</span>
+      <span class="mono">08 projects</span>
     </div>
     <ol class="rows">
       <li class="row" style="--c:#d93a1e;--ci:#fff"><a href="#ears" data-peek="ears"><span class="n mono">01</span><span class="t">Ears</span><span class="d">Lets your music agent hear your DAW.</span><span class="s mono">Audio · AI</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#98dbc4;--ci:#3a0d14"><a href="#beans" data-peek="weirdbeans"><span class="n mono">02</span><span class="t">Weird Beans</span><span class="d">Crunchy Sichuan fava beans, every flavor at once.</span><span class="s mono">Snack brand</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#f2c14e;--ci:#1a1408"><a href="#melvor" data-peek="melvor2"><span class="n mono">03</span><span class="t">Melvor Ledger</span><span class="d">Paste your Melvor Idle 2 save, get your best GP/hr.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#c4401c;--ci:#fff"><a href="#maple" data-peek="maplestory"><span class="n mono">04</span><span class="t">Maple Compass</span><span class="d">An overlay that knows where you should train next.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#b9d1ec;--ci:#0d1426"><a href="#songbird" data-peek="songbird"><span class="n mono">05</span><span class="t">Songbird</span><span class="d">Today's photos, turned into a song about today.</span><span class="s mono">Music · AI</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#e9b52c;--ci:#1a100c"><a href="#kings" data-peek="dicekings"><span class="n mono">02</span><span class="t">Dice Kings</span><span class="d">A dice battler crossed with Age of Empires.</span><span class="s mono">Strategy game</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#98dbc4;--ci:#3a0d14"><a href="#beans" data-peek="weirdbeans"><span class="n mono">03</span><span class="t">Weird Beans</span><span class="d">Crunchy Sichuan fava beans, every flavor at once.</span><span class="s mono">Snack brand</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#f2c14e;--ci:#1a1408"><a href="#melvor" data-peek="melvor2"><span class="n mono">04</span><span class="t">Melvor Ledger</span><span class="d">Paste your Melvor Idle 2 save, get your best GP/hr.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#c4401c;--ci:#fff"><a href="#maple" data-peek="maplestory"><span class="n mono">05</span><span class="t">Maple Compass</span><span class="d">An overlay that knows where you should train next.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#ffcf4a;--ci:#1d1442"><a href="#dominic" data-peek="dominic"><span class="n mono">06</span><span class="t">Dominic Domino</span><span class="d">Knock over everything, in order of size, until the Moon falls.</span><span class="s mono">Incremental game</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#ff6b35;--ci:#23201c"><a href="#magnatine" data-peek="magnatine"><span class="n mono">07</span><span class="t">Magnatine</span><span class="d">Your brain, but regulated. A supplement brand.</span><span class="s mono">Brand</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#b9d1ec;--ci:#0d1426"><a href="#songbird" data-peek="songbird"><span class="n mono">08</span><span class="t">Songbird</span><span class="d">Today's photos, turned into a song about today.</span><span class="s mono">Music · AI</span><span class="arrow">→</span></a></li>
     </ol>
   </section>
 
   <div id="work">
 
   <section class="proj ears" id="ears">
-    <span class="num">01 / 05</span>
+    <span class="num">01 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Early access</span>
@@ -269,8 +292,26 @@ footer .gh svg{width:22px;height:22px}
     </div>
   </section>
 
+  <section class="proj kings" id="kings">
+    <span class="num">02 / 08</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Playable playtest</span>
+        <h2 class="name">Dice Kings</h2>
+        <p class="lede">Every king swears the dice will be kind. The dice have sworn nothing. A dice battler crossed with Age of Empires: workers are dice, armies are dice, and every King breaks the rules a different way. Real physics decides every throw.</p>
+        <div class="meta"><span>Unity</span><span>Solo · hot-seat · online</span><span>8 Kings</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://dice-kings.vercel.app/">Play in your browser <i>→</i></a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>dice-kings.vercel.app</u></div><img src="shots/dicekings.webp" alt="Dice Kings King select: a 3D model of Arthur Pendragon in the Hall of Heroes." width="1136" height="710" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
   <section class="proj beans" id="beans">
-    <span class="num">02 / 05</span>
+    <span class="num">03 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Pre-launch</span>
@@ -289,7 +330,7 @@ footer .gh svg{width:22px;height:22px}
   </section>
 
   <section class="proj melvor" id="melvor">
-    <span class="num">03 / 05</span>
+    <span class="num">04 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Alpha · Melvor Idle 2</span>
@@ -308,7 +349,7 @@ footer .gh svg{width:22px;height:22px}
   </section>
 
   <section class="proj maple" id="maple">
-    <span class="num">04 / 05</span>
+    <span class="num">05 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Alpha · Windows · free</span>
@@ -326,8 +367,43 @@ footer .gh svg{width:22px;height:22px}
     </div>
   </section>
 
+  <section class="proj dom" id="dominic">
+    <span class="num">06 / 08</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">In design · prototype</span>
+        <h2 class="name">Dominic Domino<em>.</em></h2>
+        <blockquote>When he was six, Dominic spent all summer building the perfect domino run on the beach. The tide washed it away. <b>The Moon controls the tides.</b> He has been planning his revenge ever since.</blockquote>
+        <p class="lede">A supervillain incremental. Flick a domino the size of a grain of rice and topple everything, in order of size, in one unbroken zoom from a desk to orbit.</p>
+        <div class="meta"><span>Incremental</span><span>One continuous zoom</span><span>Unity</span></div>
+        <p class="note-s">Gray-box prototype · not public yet</p>
+      </div>
+      <div class="shot rv">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>dominic domino · the 1.5× rule</u></div><canvas id="domcanvas" aria-label="A chain of 3D dominoes, each one and a half times bigger than the last, toppling toward the Moon."></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj mag" id="magnatine">
+    <span class="num">07 / 08</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Brand · pre-launch</span>
+        <h2 class="name">magnatine<em>.</em></h2>
+        <p class="lede">Your brain, but regulated. A supplement brand built on one formula: five ingredients, every dose printed on the label, no caffeine and no proprietary blend. Serious formula, unserious font energy.</p>
+        <div class="meta"><span>Brand</span><span>Landing page</span><span>Formula design</span></div>
+        <div class="ctas">
+          <span class="btn off">Page coming soon</span>
+        </div>
+      </div>
+      <div class="shot rv">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>magnatine</u></div><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated." width="1280" height="800" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="proj song" id="songbird">
-    <span class="num">05 / 05</span>
+    <span class="num">08 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Meta AI hackathon</span>
@@ -346,6 +422,20 @@ footer .gh svg{width:22px;height:22px}
   </section>
 
   </div>
+
+  <section class="share index" id="sharing">
+    <div class="index-head">
+      <div><h2>Worth sharing</h2><p>Things I keep sending people.</p></div>
+      <span class="mono">04 pieces</span>
+    </div>
+    <ol class="rows">
+      <li class="row" style="--c:#f2ede3;--ci:#0d0d0e"><a href="worth-sharing/#the-egg"><span class="n mono">01</span><span class="t">The Egg</span><span class="d">Andy Weir's short story about what happens after you die.</span><span class="s mono">Short story</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#36c6c6;--ci:#000"><a href="worth-sharing/end-poem/"><span class="n mono">02</span><span class="t">End Poem</span><span class="d">Julian Gough's ending to Minecraft, in full.</span><span class="s mono">Poem</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#e8b04a;--ci:#0a0a0b"><a href="worth-sharing/counter-strike-is-a-martial-art/"><span class="n mono">03</span><span class="t">Counter-Strike Is a Martial Art</span><span class="d">Bruce Lee named his art the way of the intercepting fist.</span><span class="s mono">My script</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#8f1d2c;--ci:#fff"><a href="ews/"><span class="n mono">04</span><span class="t">Eyes Wide Shut: Half and Half</span><span class="d">Kubrick's last film, folded in half at the gates of Somerton.</span><span class="s mono">My fan project</span><span class="arrow">→</span></a></li>
+    </ol>
+    <a class="more mono" href="worth-sharing/">The whole shelf →</a>
+  </section>
 </main>
 
 <footer>
@@ -364,6 +454,9 @@ footer .gh svg{width:22px;height:22px}
   <img data-k="melvor2" src="shots/melvor2.webp" alt="">
   <img data-k="maplestory" src="shots/maplestory.webp" alt="">
   <img data-k="songbird" src="shots/songbird.webp" alt="">
+  <img data-k="dicekings" src="shots/dicekings.webp" alt="">
+  <img data-k="dominic" src="shots/dominic.webp" alt="">
+  <img data-k="magnatine" src="shots/magnatine.webp" alt="">
 </div>
 
 <script>
@@ -403,6 +496,12 @@ footer .gh svg{width:22px;height:22px}
   });
   addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
 })();
+</script>
+<script type="module">
+  const c = document.getElementById('domcanvas');
+  if (c) import('./assets/dominic.js').then(({ mountDominic }) => {
+    mountDominic(c, { still: matchMedia('(prefers-reduced-motion: reduce)').matches });
+  }).catch(() => {});
 </script>
 </body>
 </html>

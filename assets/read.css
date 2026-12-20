@@ -1,0 +1,44 @@
+/* Shared styles for zootzootzoot.github.io subpages */
+:root{
+  --night:#0d0d0e; --night-2:#161618; --cream:#f2ede3; --mute:#8d887f; --line:rgba(242,237,227,.14);
+  --hot:#ff5a36;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --gut:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--display);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--hot);color:var(--night)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.bar a{pointer-events:auto;text-decoration:none}
+.bar .mark{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.bar .mark i{font-style:normal;opacity:.55}
+.bar nav{display:flex;gap:28px}
+.bar nav a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;transition:opacity .2s}
+.bar nav a:hover,.bar nav a[aria-current]{opacity:1}
+@media (max-width:600px){.bar nav{gap:16px}.bar nav .hide-s{display:none}}
+
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 var(--gut);padding:24px 0 32px;border-top:1px solid var(--line);color:var(--mute)}
+.foot a{text-decoration:none}.foot a:hover{color:var(--cream)}
+
+/* long-form reading */
+.read{max-width:720px;margin:0 auto;padding:0 var(--gut)}
+.read-head{padding:clamp(130px,18vw,200px) 0 clamp(40px,6vw,72px)}
+.read-head .kick{color:var(--mute);margin-bottom:28px;display:block}
+.read-head h1{font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.92;letter-spacing:-.045em;margin-bottom:28px}
+.read-head .by{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--mute)}
+.read-head .note{margin-top:28px;font-size:15px;line-height:1.6;color:var(--mute);max-width:56ch}
+.read-head .note a{color:var(--cream)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
