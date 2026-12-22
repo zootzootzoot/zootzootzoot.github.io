@@ -7,82 +7,116 @@
 <meta name="description" content="Things zootzootzoot builds: Ears, Weird Beans, Dice Kings, Dominic Domino, Maple Compass, Songbird, Melvor Ledger and Magnatine. Plus a shelf of things worth sharing.">
 <link rel="canonical" href="https://zootzootzoot.github.io/">
 <meta property="og:title" content="zootzootzoot">
-<meta property="og:description" content="Tools that let AI hear music, games about dice and dominoes, companions that do the math, and a snack that can't pick a flavor.">
+<meta property="og:description" content="Tools that let AI hear music, games about dice and dominoes, companions that do the math, and a snack that can’t pick a flavor.">
 <meta property="og:url" content="https://zootzootzoot.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="zootzootzoot">
 <meta property="og:image" content="https://zootzootzoot.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Eight project spines standing on an orange shelf above the word zootzootzoot.">
 <meta name="twitter:card" content="summary_large_image">
+<!-- the name search engines may show instead of "github.io" -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"zootzootzoot","url":"https://zootzootzoot.github.io/"}</script>
 <meta name="theme-color" content="#0d0d0e">
-<link rel="icon" href="favicon.svg">
+<link rel="icon" href="assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<script>/* If Google's font service hasn't answered after 2 seconds, stop waiting and show the page. The fonts still slot in when they come. */
+(()=>{const got=new Set;for(const t of['load','error'])document.addEventListener(t,e=>got.add(e.target),true);
+setTimeout(()=>{let stuck;document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"]').forEach(l=>{if(got.has(l))return;stuck=1;l.remove();
+fetch(l.href).then(r=>r.ok?r.text():'').then(t=>{const s=document.createElement('style');s.textContent=t;document.head.append(s)}).catch(()=>{})});
+document.body?.offsetHeight; /* Firefox only draws now if asked to measure, and still holds back the shelf's script, so start it here */
+if(stuck&&document.querySelector('script[src*=shelf]'))document.head.append(Object.assign(document.createElement('script'),{src:'assets/shelf.js'}))},2000)})()</script>
+<link rel="preload" href="assets/shelf.js" as="script"> <!-- early, so the spines are already lying down when the page first shows -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif&display=swap">
 <!-- Each project's own typeface, cut down to the letters in the project names (a few KB each) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800&family=Cinzel+Decorative:wght@900&family=Dela+Gothic+One&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..900,0..100;1,9..144,500..900,0..100&text=Ears.WeidBnDcKgMplCombtvL&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800&family=Cinzel+Decorative:wght@900&family=Dela+Gothic+One&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..900,0..100;1,9..144,500..900,0..100&text=Ears.WeidBnDcKgMplCombtvL%20&display=swap">
+<!-- Chrome and Edge: fetch a page's HTML while the pointer rests on its link, or a finger is still down on it -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#']"}}]},"eagerness":"moderate"}]}</script>
+<script>/* A click while one page is still turning into the next lands on nothing. Finish the turn, then click what is under the pointer. */
+addEventListener('pagereveal',({viewTransition:t})=>{if(!t)return;const on=e=>{if(e.target!==document.documentElement||e.ctrlKey||e.metaKey||e.shiftKey)return;
+t.skipTransition();t.finished.then(()=>document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button')?.click())};
+addEventListener('click',on);t.finished.finally(()=>setTimeout(()=>removeEventListener('click',on),500))})</script>
 <style>
-/* Arial set to Bricolage's width and height, so nothing jumps when the real font arrives */
+/* stand-ins set to the real fonts' width and height, so nothing jumps when those arrive */
+@font-face{font-family:"Fraunces Fallback";font-weight:500 900;src:local("Georgia Bold"),local("Georgia-Bold"),local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");size-adjust:83%}
+@font-face{font-family:"Instrument Fallback";src:local("Georgia"),local("Noto Serif"),local("Times New Roman");size-adjust:75.8%;ascent-override:130.6%;descent-override:41%;line-gap-override:0%}
 @font-face{font-family:"Bricolage Fallback";src:local("Arial"),local("Roboto"),local("Helvetica Neue");size-adjust:103.5%;ascent-override:90%;descent-override:26%;line-gap-override:0%}
+@font-face{font-family:"Bricolage Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold");size-adjust:96%;ascent-override:90%;descent-override:26%;line-gap-override:0%}
 :root{
-  --night:#0d0d0e; --night-2:#1a1918; --cream:#f2ede3; --mute:#a39d92; --line:rgba(242,237,227,.16);
+  color-scheme:dark; color-scheme:only dark; /* dark scrollbars too, and no browser may recolour the page */
+  --night:#0d0d0e; --cream:#f2ede3; --mute:#a39d92;
   --hot:#ff5a36;
   --display:"Bricolage Grotesque","Bricolage Fallback",system-ui,sans-serif;
-  --serif:"Instrument Serif",Georgia,serif;
+  --serif:"Instrument Serif","Instrument Fallback",Georgia,serif;
   --archivo:"Archivo","Arial Black",sans-serif;
-  --fraunces:"Fraunces",Georgia,serif;
+  --fraunces:"Fraunces","Fraunces Fallback",Georgia,serif;
   --out:cubic-bezier(.2,.8,.2,1);
   --gut:clamp(20px,5vw,72px);
+  --sh:1vh; /* 1% of the screen height */
+  --full:100vw;
+  --side:max(var(--gut),50vw - 900px); /* on very wide monitors the content stops at 1800px instead of drifting apart */
 }
+@supports (height:1svh){:root{--sh:1svh}} /* newer browsers: not counting the phone toolbar */
+@supports (width:1cqw){.top{--full:100cqw;container-type:inline-size}} /* newer browsers: not counting the scrollbar */
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
-body{background:var(--night);color:var(--cream);font-family:var(--display);font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+html.glide{scroll-behavior:smooth} /* set on the first click, so links from elsewhere land at once */
+body{background:var(--night);color:var(--cream);font-family:var(--display);font-optical-sizing:auto;font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,.btn,.mini a{touch-action:manipulation} /* quick taps push spines, they never zoom the page */
+.face{-webkit-tap-highlight-color:rgba(255,255,255,.14)}
 ::selection{background:var(--hot);color:var(--night)}
+.edge ::selection,.legal ::selection{background:var(--night);color:var(--hot)}
 :focus-visible{outline:3px solid var(--focus,var(--hot));outline-offset:4px;border-radius:4px}
-.skip{position:absolute;left:var(--gut);top:-60px;z-index:60;padding:10px 16px;background:var(--cream);color:var(--night);border-radius:6px}
-.skip:focus{top:14px}
+.skip{position:absolute;left:var(--gut);top:0;transform:translateY(-110%);z-index:60;padding:10px 16px;background:var(--cream);color:var(--night);border-radius:6px}
+.skip:focus{top:14px;transform:none}
 
 /* ---------- the shelf (first screen) ---------- */
 /* --u is one design pixel at 1440x900. Every spine is sized in it, so the shelf scales as one object. */
-.top{--u:clamp(.4px,min(.0694vw,.111svh),1.7px);position:relative;display:flex;flex-direction:column;min-height:100svh;padding-top:80px;overflow:clip}
+.top{--u:clamp(.4px,min(.0694vw,.111*var(--sh)),1.7px);position:relative;display:flex;flex-direction:column;min-height:calc(100*var(--sh));padding-top:5rem;overflow:clip}
 #work{outline:0}
-.bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--gut)}
+.bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px var(--gut)} /* with very large text the menu drops below the name */
 .bar a{text-decoration:none;padding:8px 0}
-.bar .mark{font-weight:800;font-size:19px;letter-spacing:-.03em}
-.bar nav{display:flex;gap:clamp(14px,2.4vw,34px);font-weight:500;white-space:nowrap}
+.bar .mark{font-weight:800;font-size:1.1875rem;letter-spacing:-.03em}
+.bar nav{flex:1 1 0;min-width:min-content;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 clamp(14px,2.4vw,34px);margin:-10px 0;font-weight:500;white-space:nowrap}
 .bar nav a{text-decoration:underline transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
-.bar nav a:hover{text-decoration-color:var(--hot)}
+@media (hover:hover){.bar nav a:hover{text-decoration-color:var(--hot)}}
 
-.stage{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4.4vw,80px);align-items:end;padding:clamp(10px,3svh,36px) var(--gut) 0}
+.stage{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4.4vw,80px);align-items:end;padding:clamp(10px,3*var(--sh),36px) var(--gut) 0}
+.stage{reading-flow:grid-order} /* on tall screens the sentence sits above the shelf, so Tab and screen readers take it first there (newer Chrome and Edge) */
 .books{display:flex;align-items:flex-end;gap:calc(12*var(--u));list-style:none;position:relative;z-index:2}
 .book{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transform-origin:100% 100%;will-change:transform}
-.face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;height:100%;padding:calc(18*var(--u)) 0;background:var(--sb);color:var(--sc);text-decoration:none;border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-drag:none;transition:transform .28s var(--out);--focus:#fff}
-a.face:hover,a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
+.face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;height:100%;padding:calc(18*var(--u)) 0;background:var(--sb);color:var(--sc);text-decoration:none;border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;overflow:hidden;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;transition:transform .28s var(--out);--focus:#fff}
+.near .face{touch-action:auto}
+a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
+@media (hover:hover){a.face:hover{transform:translateY(calc(-16*var(--u)))}} /* on a touch screen the last tapped spine would stay up */
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 1px 0 0 rgba(255,255,255,.28),inset -2px 0 0 rgba(0,0,0,.16);border-radius:inherit}
 .face b{writing-mode:vertical-rl;white-space:nowrap;font-weight:800;line-height:1;font-size:calc(var(--f)*var(--u))}
 .orn{flex:none;display:block}
 .c-beans .face{justify-content:flex-start}
 
-.say{align-self:start;max-width:23em;font-size:clamp(17px,min(2.05vw,3.3svh),42px);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
+.say{align-self:start;max-width:23em;font-size:clamp(1.0625rem,min(2.05vw,3.3*var(--sh)),2.625rem);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
 .say a{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em;text-decoration-color:var(--k);transition:color .2s}
-.say a:hover{color:var(--k)}
+@media (hover:hover){.say a:hover{color:var(--k)}}
 
-.edge{position:relative;z-index:3;background:var(--hot);color:#160a06;min-height:54px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);font-weight:600}
+.edge{position:relative;z-index:3;margin-top:-1px;background:var(--hot);color:#160a06;min-height:54px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);font-weight:600}
 .push{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 -14px 0 auto;padding:0 14px;border-radius:6px;font-weight:800;letter-spacing:-.01em;transition:background .2s,transform .12s;--focus:#160a06}
 @media (hover:hover){.push:hover{background:rgba(22,10,6,.12)}}
 .push:active{transform:scale(.97)}
 .push svg{width:20px;height:20px;transition:transform .3s var(--out)}
-.push[aria-pressed=true] svg{transform:rotate(-90deg)}
+.push.down svg{transform:rotate(-90deg)}
 .tag{position:absolute;left:0;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .14s}
 .tag.on{opacity:1}
 html:not(.js) .push{display:none}
 
-.word{font-weight:800;font-size:calc((100vw - 2*var(--gut))/5.17);line-height:.86;letter-spacing:-.065em;font-variation-settings:"opsz" 96;white-space:nowrap;padding:.09em var(--gut) .13em;margin-left:-.03em;user-select:none}
-.word i{font-style:normal}
+.word{font-weight:800;font-size:calc((var(--full) - 2*var(--gut))/5.17);line-height:.86;letter-spacing:-.065em;font-variation-settings:"opsz" 96;white-space:nowrap;padding:.09em var(--gut) .13em;margin-left:-.03em;-webkit-user-select:none;user-select:none}
+.word i{font-style:normal;display:inline-block}
 .word .o{color:transparent;-webkit-text-stroke:max(1.2px,.012em) var(--cream);letter-spacing:-.05em}
 .word .h{color:var(--hot)}
 
@@ -90,21 +124,24 @@ html:not(.js) .push{display:none}
 .c-ears{--sb:#ece7dc;--sc:#141414;--w:116;--h:374;--f:96}
 .c-beans{--sb:#9ddcc4;--sc:#3a0b12;--w:84;--h:432;--f:43}
 .c-kings{--sb:#7d1f14;--sc:#f4c451;--w:88;--h:398;--f:42}
-.c-dom{--sb:#4526a8;--sc:#ffcf4a;--w:80;--h:456;--f:46}
-.c-maple{--sb:#f6eedd;--sc:#1d1812;--w:80;--h:404;--f:46}
+.c-dom{--sb:#4526a8;--sc:#ffcf4a;--w:80;--h:456;--f:44}
+.c-maple{--sb:#f6eedd;--sc:#1d1812;--w:80;--h:404;--f:45}
 .c-song{--sb:linear-gradient(180deg,#8fb7e6,#d8e6f4);--sc:#0d1426;--w:98;--h:352;--f:71}
 .c-melvor{--sb:#f0bf4c;--sc:#1a1408;--w:80;--h:428;--f:48}
 .c-mag{--sb:#d9c9f6;--sc:#23201c;--w:92;--h:386;--f:57}
-.t-ears{font-family:var(--archivo);font-stretch:125%;font-weight:800;letter-spacing:-.045em}
+.t-ears{font-family:var(--archivo);font-stretch:125%;font-weight:800;--ls:-.045em;letter-spacing:var(--ls)}
 .t-ears em{font-style:normal;color:#d93a1e}
-.t-beans{font-family:"Dela Gothic One",var(--archivo);font-weight:400!important;letter-spacing:-.02em}
-.t-kings{font-family:"Cinzel Decorative",Georgia,serif;font-weight:900;letter-spacing:-.01em}
-.t-dom{font-family:var(--display);font-weight:800;letter-spacing:-.035em}
-.t-maple{font-family:var(--fraunces);font-weight:600!important;letter-spacing:-.035em;font-variation-settings:"SOFT" 50}
+.t-beans{font-family:"Dela Gothic One",var(--archivo);font-weight:400!important;--ls:-.02em;letter-spacing:var(--ls);--ws:.12em;word-spacing:var(--ws)}
+.t-kings{font-family:"Cinzel Decorative",Georgia,serif;font-weight:900;--ls:-.01em;letter-spacing:var(--ls)}
+.t-dom{font-family:var(--display);font-weight:800;--ls:-.035em;letter-spacing:var(--ls)}
+.t-maple{font-family:var(--fraunces);font-weight:600!important;--ls:-.035em;letter-spacing:var(--ls);font-variation-settings:"SOFT" 50}
 .t-maple em{color:#c8401a}
-.t-song{font-family:var(--archivo);font-stretch:108%;font-weight:800;letter-spacing:-.065em}
-.t-melvor{font-family:var(--fraunces);font-weight:800!important;letter-spacing:-.04em}
-.t-mag{font-family:var(--fraunces);font-weight:900!important;letter-spacing:-.045em;font-variation-settings:"SOFT" 100}
+.t-song{font-family:var(--archivo);font-stretch:108%;font-weight:800;--ls:-.065em;letter-spacing:var(--ls)}
+.t-melvor{font-family:var(--fraunces);font-weight:800!important;--ls:-.04em;letter-spacing:var(--ls)}
+.t-mag{font-family:var(--fraunces);font-weight:900!important;--ls:-.045em;letter-spacing:var(--ls);font-variation-settings:"SOFT" 100}
+/* The spines and the big wordmark are drawings of names: they keep their own spacing when a reader widens the text. */
+.face b{letter-spacing:var(--ls)!important;word-spacing:var(--ws,0)!important}.face b *,.word i{letter-spacing:inherit!important;word-spacing:inherit!important}
+.word{letter-spacing:-.065em!important;line-height:.86!important}.word i{line-height:inherit!important}.word .o{letter-spacing:-.05em!important}
 .t-mag em{font-style:normal;color:#ff6b35}
 
 /* spine ornaments */
@@ -123,101 +160,188 @@ html:not(.js) .push{display:none}
   radial-gradient(circle at 30% 54%,#ffcf4a calc(6*var(--u)),transparent calc(6.6*var(--u))),radial-gradient(circle at 70% 54%,#ffcf4a calc(6*var(--u)),transparent calc(6.6*var(--u))),
   radial-gradient(circle at 30% 82%,#ffcf4a calc(6*var(--u)),transparent calc(6.6*var(--u))),radial-gradient(circle at 70% 82%,#ffcf4a calc(6*var(--u)),transparent calc(6.6*var(--u)))}
 .o-rose{width:calc(42*var(--u));height:calc(42*var(--u));color:#c8401a}
-.o-rule{width:100%;height:calc(46*var(--u));background:repeating-linear-gradient(180deg,#1a1408 0 calc(2*var(--u)),transparent calc(2*var(--u)) calc(11*var(--u)))}
+.o-rule{width:100%;height:calc(46*var(--u));background:linear-gradient(#1a1408 calc(2*var(--u)),transparent 0) 0 0/100% calc(11*var(--u))}
+/* point at a spine and its ornament does its job */
+.o-meter i{transform-origin:50% 100%}
+.o-die{transition:transform .55s var(--out)}
+.o-pips{transition:transform .5s var(--out)}
+.o-rule{transition:background-position .7s var(--out)}
+.o-rose path{transform-origin:21px 21px;transition:transform 1s cubic-bezier(.3,2.1,.5,.9)}
+:is(.face:focus-visible,.lift .face) .o-meter i{animation:meter .72s ease-in-out infinite alternate}
+.o-meter i:nth-child(2){animation-delay:-.5s!important}.o-meter i:nth-child(3){animation-delay:-.2s!important}.o-meter i:nth-child(4){animation-delay:-.62s!important}.o-meter i:nth-child(5){animation-delay:-.36s!important}
+:is(.face:focus-visible,.lift .face) .o-die{transform:rotate(180deg)}
+:is(.face:focus-visible,.lift .face) .o-pips{transform:rotateX(360deg)}
+:is(.face:focus-visible,.lift .face) .o-rule{background-position-y:calc(33*var(--u))}
+:is(.face:focus-visible,.lift .face) .o-rose path{transform:rotate(-58deg)}
+@media (hover:hover){
+  .face:hover .o-meter i{animation:meter .72s ease-in-out infinite alternate}
+  .face:hover .o-die{transform:rotate(180deg)}
+  .face:hover .o-pips{transform:rotateX(360deg)}
+  .face:hover .o-rule{background-position-y:calc(33*var(--u))}
+  .face:hover .o-rose path{transform:rotate(-58deg)}
+}
+@keyframes meter{0%{transform:scaleY(.4)}55%{transform:scaleY(1.05)}100%{transform:scaleY(.7)}}
 .c-mag .o-cap{position:absolute;inset:0 0 auto;height:calc(30*var(--u));background:#23201c}
 .c-mag .face{padding-top:calc(48*var(--u))!important}
 
 /* ---------- projects ---------- */
 .proj{position:relative;background:var(--bg);color:var(--ink);--focus:var(--ink);overflow:clip}
-.name{font-size:clamp(46px,7.2vw,116px);line-height:.92;margin-bottom:.32em;text-wrap:balance}
-.lede{font-size:clamp(18px,1.45vw,22px);line-height:1.5;max-width:36em;text-wrap:pretty}
-.facts{margin-top:18px;font-size:16px;line-height:1.5;opacity:.78}
+#projects>*+*{margin-top:-1px}.half+.half{margin-left:-1px} /* and on .edge: a pixel of overlap, or at 125% and 150% scaling a dark hairline shows between the parts */
+.name{font-size:clamp(2.875rem,7.2vw,7.25rem);line-height:.92;margin-bottom:.32em;text-wrap:balance;overflow-wrap:break-word}
+.lede{font-size:clamp(1.125rem,1.45vw,1.375rem);line-height:1.5;max-width:36em;text-wrap:pretty}
+.facts{margin-top:18px;font-size:1rem;line-height:1.5;opacity:.78;text-wrap:pretty}
 .facts strong{font-weight:700}
 .go{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:30px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:12px 24px;border-radius:var(--radius,8px);background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:700;letter-spacing:-.01em;transition:transform .16s var(--out),filter .2s}
-.btn:hover{filter:brightness(1.08)}
+.btn{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;min-height:54px;padding:12px 24px;border-radius:var(--radius,8px);background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:700;letter-spacing:-.01em;transition:transform .16s var(--out),filter .2s}
+@media (hover:hover){.btn:hover{filter:brightness(1.08)}}
 .btn:active{transform:scale(.97)}
 .src{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
-.src:hover{text-decoration-thickness:2px}
+@media (hover:hover){.src:hover{text-decoration-thickness:2px}}
 .shot{display:block;overflow:hidden;background:var(--edge);border:1px solid var(--edge)}
 .shot img{width:100%;height:auto;object-fit:cover;object-position:top;transition:transform .7s var(--out)}
-a.shot:hover img{transform:scale(1.015)}
+@media (hover:hover){a.shot:hover :is(img,video){transform:scale(1.015)}}
 
 /* Ears: the page runs off the right edge */
-.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(64px,8vw,120px) 0 clamp(64px,8vw,120px) var(--gut)}
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(64px,8vw,120px) 0 clamp(64px,8vw,120px) var(--side)}
 .split .shot{border-radius:12px 0 0 12px;border-right:0}
+.split .shot img{aspect-ratio:1440/826} /* stops just above that page's next, black section */
+.split .shot{position:relative}
+/* the listening row, and what an agent gets to see of the sound, laid over the picture while it plays */
+.hear{margin-top:34px}
+.hear p{margin-top:10px;font-size:.9375rem;line-height:1.45;opacity:.78;text-wrap:balance}
+.ab{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid rgba(20,20,20,.34);border-radius:3px}
+.ab button{min-height:48px;padding:0 18px;font-weight:600;letter-spacing:-.01em;--focus:#cf3519}
+.ab button+button{border-left:1px solid rgba(20,20,20,.34)}
+.ab [aria-pressed=true]{background:#141414;color:#f2ede3}
+@media (hover:hover){.ab button:not([aria-pressed=true]):hover{background:rgba(20,20,20,.08)}}
+.ab .play{display:grid;place-items:center;width:52px;padding:0}
+.ab svg{width:20px;height:20px;fill:currentColor}
+.ab .play path+path,.ab .play.on path:first-child{display:none}.ab .play.on path+path{display:block}
+.ab .play.wait svg{opacity:.35}
+.spec{position:absolute;inset:0;background:#120a26;opacity:0;transition:opacity .3s;overflow:hidden}
+.spec.on{opacity:1}
+.split .shot .spec img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:fill;transform:none}
+.spec:not(.b) img+img{visibility:hidden}
+.spec i{position:absolute;inset:0;border-left:2px solid #fff;will-change:transform}
+.spec small{position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:3px;background:rgba(13,13,14,.82);color:#f2ede3;font-size:.9375rem;font-weight:600;line-height:1.3}
 /* Weird Beans: name and copy on top, the page rising from the bottom edge */
-.rise{padding:clamp(64px,8vw,120px) var(--gut) 0}
-.rise .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;max-width:1240px;margin:0 auto clamp(36px,4.5vw,64px)}
+.rise{padding:clamp(64px,8vw,120px) var(--side) 0}
+.rise .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
 .rise .name{margin:0}
-.rise .shot{max-width:1240px;margin:0 auto;border-radius:16px 16px 0 0;border-bottom:0}
+.rise .shot{margin:0 auto;border-radius:16px 16px 0 0;border-bottom:0}
+@media (min-width:1601px){.rise .shot{max-width:max(1240px,138*var(--sh))}} /* on a big monitor the whole picture still fits its height */
 /* Dice Kings: the king, then the battle */
-.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.82fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(64px,8vw,120px) var(--gut) clamp(64px,8vw,120px) 0}
-.duo .pics{display:grid;grid-template-columns:repeat(12,1fr)}
-.duo .shot{border-radius:0 10px 10px 0;border-left:0}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.82fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(64px,8vw,120px) var(--side) clamp(64px,8vw,120px) 0}
+.duo .pics{order:-1;display:grid;grid-template-columns:repeat(12,1fr)} /* seen first on a wide screen, but read out after the name */
+.duo .shot{position:relative;border-radius:0 10px 10px 0;border-left:0}
 .duo .shot:first-child{grid-area:1/1/2/12}
+.duo .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s,transform .7s var(--out)}.duo .shot video.on{opacity:1} /* the throw, laid over its own last frame */
 .duo .shot:last-child{grid-area:2/4/3/13;margin-top:-13%;border-radius:10px;border-left:1px solid var(--edge);box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
 /* Dominic Domino: the film runs edge to edge */
 .film{position:relative;background:#140b30}
-.film video{width:100%;height:auto;aspect-ratio:16/9;max-height:86svh;object-fit:cover}
-.film button{position:absolute;right:var(--gut);bottom:20px;min-height:44px;padding:0 18px;border-radius:8px;background:rgba(20,11,48,.82);color:#f6efe0;font-weight:600;--focus:#fff}
-.film button:hover{background:#140b30}
-.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);padding:clamp(44px,5vw,80px) var(--gut) clamp(64px,8vw,120px)}
-.story blockquote{font-family:var(--serif);font-size:clamp(25px,2.85vw,46px);line-height:1.2;letter-spacing:-.01em;text-wrap:pretty}
+.film video{width:100%;height:auto;aspect-ratio:16/9;max-height:calc(86*var(--sh));object-fit:cover}
+.film button{position:absolute;right:var(--side);bottom:20px;min-height:44px;padding:0 18px;border-radius:8px;background:rgba(20,11,48,.82);color:#f6efe0;font-weight:600;--focus:#fff}
+@media (hover:hover){.film button:hover{background:#140b30}}
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);padding:clamp(44px,5vw,80px) var(--side) clamp(64px,8vw,120px)}
+.story blockquote{font-family:var(--serif);font-size:clamp(1.5625rem,2.85vw,2.875rem);line-height:1.2;letter-spacing:-.01em;text-wrap:pretty}
 .story blockquote b{font-weight:400;color:#ffcf4a}
 /* the second four sit in pairs */
 .pair{display:grid;grid-template-columns:1fr 1fr}
 .half{display:flex;flex-direction:column;padding:clamp(56px,6vw,96px) clamp(20px,4.4vw,64px) 0}
-.half:first-child{padding-left:var(--gut)}
-.half:last-child{padding-right:var(--gut)}
-.half .name{font-size:clamp(46px,5.6vw,92px)}
+.half:first-child{padding-left:var(--side)}
+.half:last-child{padding-right:var(--side)}
+.half .name{font-size:clamp(2.875rem,5.6vw,5.75rem)}
 .half .shot{margin-top:clamp(40px,4.4vw,64px);border-radius:12px 12px 0 0;border-bottom:0}
 .half .copy{flex:1}
-.half .shot img{aspect-ratio:16/9.4}
+.half .shot img{aspect-ratio:16/8.6}
+/* songbird: record sleeves standing behind the picture. The one that plays comes up, and shows its day over the picture. */
+.crate{margin-top:26px}
+.crate p{font-size:.9375rem;line-height:1.45;opacity:.78;margin-bottom:22px}
+.crate div{display:flex;gap:10px;height:58px;padding:0 14px}
+.crate button{position:relative;flex:0 1 92px;height:92px;border-radius:3px;overflow:hidden;box-shadow:0 2px 10px rgba(13,20,38,.3);transition:transform .32s var(--out);--focus:#0d1426}
+.crate button:nth-child(even){transform:translateY(7px)}
+.crate img{width:100%;height:100%;object-fit:cover}
+.crate svg{position:absolute;left:50%;top:12px;width:34px;height:34px;margin-left:-17px;padding:9px;border-radius:50%;background:rgba(13,20,38,.86);fill:#fff}
+.crate path+path,.crate [aria-pressed=true] path:first-of-type{display:none}.crate [aria-pressed=true] path+path{display:block}
+.crate button:focus-visible{transform:translateY(-10px)}
+@media (hover:hover){.crate button:hover{transform:translateY(-10px)}}
+.crate button[aria-pressed=true]{transform:translateY(-16px)}
+.song .shot{position:relative;z-index:1}.crate:not([hidden])+.shot{margin-top:0}
+.now{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/53.75% minmax(0,1fr);background:#0d1426;color:#f2ede3;opacity:0;transition:opacity .25s}
+.now.on{opacity:1}
+.half .shot .now img{height:100%;aspect-ratio:auto;object-position:50%;transform:none} /* 53.75%: a square sleeve in a 16:8.6 frame */
+.now span{align-self:center;padding:clamp(14px,1.8vw,30px);display:grid;gap:.5em;line-height:1.35}
+.now b{font-family:var(--archivo);font-stretch:108%;font-weight:800;font-size:clamp(1.25rem,2.1vw,2.5rem);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.now em{font-style:normal;font-weight:700;color:#a9c8ea}
+.now small{font-size:clamp(.9375rem,1.05vw,1.1875rem);text-wrap:pretty}
+.now i{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ff5a36;transform:scaleX(0);transform-origin:0 50%;transition:transform .26s linear}
+/* each typeface leaves its own space before the first letter; pull it back so titles line up with the text */
+.name.t-ears{margin-left:-.08em}.name.t-beans{margin-left:-.036em}.name.t-dom{margin-left:-.034em}.name.t-song{margin-left:-.034em}.name.t-melvor{margin-left:-.026em}.name.t-mag{margin-left:-.016em}
 
 .ears{--bg:#e9e5db;--ink:#141414;--btn:#cf3519;--btn-ink:#fff;--radius:3px;--edge:rgba(20,20,20,.16)}
 .beans{--bg:#9ddcc4;--ink:#3a0b12;--btn:#3a0b12;--btn-ink:#fff3cf;--radius:14px;--edge:rgba(58,11,18,.18)}
 .kings{--bg:#1c0f0b;--ink:#f3e6c4;--btn:#c23c19;--btn-ink:#fff3dc;--radius:6px;--edge:rgba(244,196,81,.34)}
-.kings .name{color:#f4c451;font-size:clamp(42px,5.7vw,94px);line-height:1}
+.kings .shot{background:#2a1a1a}.kings .shot:last-child{background:linear-gradient(90deg,#3e5d59 50%,#5a6443 50%)} /* until the pictures arrive: a dim hall and an empty table */
+.kings .name{color:#f4c451;font-size:clamp(2.625rem,5.7vw,5.875rem);line-height:1}
 .dom{--bg:#24145c;--ink:#f6efe0}
 .dom .name em{font-style:normal;color:#ffcf4a}
 .maple{--bg:#f3ead8;--ink:#1d1812;--btn:#c0390f;--btn-ink:#fff;--radius:3px;--edge:rgba(29,24,18,.18)}
 .song{--bg:linear-gradient(180deg,#a9c8ea,#dfe9f4);--ink:#0d1426;--btn:#0d1426;--btn-ink:#fff;--radius:999px;--edge:rgba(13,20,38,.14)}
 .melvor{--bg:#14161c;--ink:#efe7d6;--btn:#f0bf4c;--btn-ink:#1a1408;--radius:999px;--edge:rgba(240,191,76,.24)}
-.melvor .name em{color:#f3c463}
+.melvor .name em{color:#f3c463}.melvor .shot{background:#1e1e21}
 .mag{--bg:#fff4e2;--ink:#23201c;--edge:rgba(35,32,28,.2)}
 
 /* ---------- worth sharing: a stack lying flat ---------- */
-.share{padding:clamp(80px,10vw,150px) var(--gut) 0}
-.share h2,.end h2{font-size:clamp(42px,6vw,92px);font-weight:800;letter-spacing:-.035em;line-height:.98}
-.share .sub{margin:14px 0 clamp(32px,4vw,56px);font-size:clamp(18px,1.45vw,22px);color:var(--mute)}
+.share{padding:clamp(80px,10vw,150px) var(--side) 0}
+.share h2,.end h2{font-size:clamp(2.625rem,6vw,5.75rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.share .sub{margin:14px 0 clamp(32px,4vw,56px);font-size:clamp(1.125rem,1.45vw,1.375rem);color:var(--mute)}
 .stack{list-style:none}
 .stack li{width:var(--len);margin-left:var(--off)}
 .stack a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto;gap:6px clamp(20px,3vw,48px);align-items:center;min-height:clamp(84px,7.6vw,118px);padding:16px clamp(18px,2.4vw,36px);background:var(--sb);color:var(--sc);text-decoration:none;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.18);transition:transform .32s var(--out);--focus:var(--cream)}
-.stack a:hover{transform:translateX(18px)}
-.stack .t{font-size:clamp(26px,2.9vw,44px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
-.stack .d{font-size:16px;line-height:1.4}
-.stack .s{font-size:15px;font-weight:600;white-space:nowrap}
+@media (hover:hover){.stack a:hover{transform:translateX(18px)}}
+.stack .t{font-size:clamp(1.625rem,2.9vw,2.75rem);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.stack .d{text-wrap:balance;font-size:1rem;line-height:1.4}
+.stack .s{font-size:.9375rem;font-weight:600;white-space:nowrap}
 .k-egg{--sb:#f2ede3;--sc:#1a1714;--len:88%;--off:3%}
-.k-egg .t,.k-poem .t{font-family:var(--serif);font-size:clamp(31px,3.4vw,54px)}
+.k-egg .t,.k-poem .t{font-family:var(--serif);font-size:clamp(1.9375rem,3.4vw,3.375rem)}
 .k-poem{--sb:#02272b;--sc:#c9f6f4;--len:95%;--off:0%}
 .k-poem .t span:first-child{color:#45d6d6}.k-poem .t span:last-child{color:#5fe05f}
 .k-cs{--sb:#e8b04a;--sc:#120d04;--len:92%;--off:6%}
 .k-cs .t{font-weight:800;letter-spacing:-.04em}
 .k-ews{--sb:linear-gradient(90deg,#7c1626 0 47%,#1c2f78 47%);--sc:#fff;--len:98%;--off:1%}
-.k-ews .t{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;font-size:clamp(24px,2.5vw,38px)}
+.k-ews .t{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;font-size:clamp(1.5rem,2.5vw,2.375rem)}
+/* the stack opens into the cards on the Worth sharing page (that half is in read.css); coming back, the cards close up into it */
+.k-egg a{view-transition-name:egg}.k-poem a{view-transition-name:poem}.k-cs a{view-transition-name:cs}.k-ews a{view-transition-name:ews}.stack a{view-transition-class:piece}.share h2{width:fit-content;view-transition-name:sharing}
+@media (prefers-reduced-motion:no-preference){
+  @supports not (font:-apple-system-body){@view-transition{navigation:auto}} /* not in Safari, where nobody has seen these run yet */
+  ::view-transition-group(*){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+  ::view-transition-image-pair(.piece){isolation:auto;overflow:clip;border-radius:5px}
+  ::view-transition-old(.piece),::view-transition-new(.piece){width:auto;height:auto;max-width:none;mix-blend-mode:normal}
+  ::view-transition-old(.piece),::view-transition-new(sharing){animation:none}
+  ::view-transition-new(.piece){z-index:1;animation:label-out .13s both reverse}
+  @media (max-width:560px){::view-transition-new(.piece){animation-duration:.06s}} /* both titles sit in the same corner there */
+  ::view-transition-old(sharing){animation:none;opacity:0}
+  ::view-transition-new(sharing):only-child{animation:label-out .13s both reverse}
+}
+@keyframes label-out{to{opacity:0}}
 .all{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-weight:600;text-underline-offset:6px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
 
 /* the footer is the same shelf with a gap on it */
 .end{padding:clamp(90px,11vw,170px) 0 0;overflow:clip}
-.end .room{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--gut)}
-.end .words{padding-bottom:clamp(40px,5vw,72px)}
+.end .room{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--side)}
+.end .words{min-width:0;padding-bottom:clamp(40px,5vw,72px)}
 .end .btn{margin-top:34px;gap:12px;--btn:var(--cream);--btn-ink:var(--night)}
 .end .btn svg{width:22px;height:22px;flex:none}
 .rest{--u:clamp(.5px,.058vw,1.1px);flex:none;display:flex;align-items:flex-end;gap:calc(12*var(--u))}
 .rest .book{will-change:auto}
-.gap{width:calc(90*var(--u));height:calc(440*var(--u));border:2px dashed rgba(242,237,227,.55);border-bottom:0;border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0}
-.legal{display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;min-height:54px;padding:4px var(--gut) calc(4px + env(safe-area-inset-bottom));background:var(--hot);color:#160a06;font-weight:600;--focus:#160a06}
+.gap{width:calc(90*var(--u));height:calc(440*var(--u));border:2px dashed rgba(242,237,227,.55);border-bottom:0;border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;display:grid;justify-content:center;align-content:start;padding-top:calc(52*var(--u))}
+/* watch this space: the space watches back */
+.gap .o-eyes{--ex:-34%;--ey:-4%;margin:0}
+.js .gap .o-eyes{transform:scaleY(0)}
+.js .gap.awake .o-eyes{transform:none;transition:transform .16s .5s var(--out);animation:blink 3.4s 1.4s 2}
+@keyframes blink{0%,46%,54%,100%{transform:none}50%{transform:scaleY(.06)}}
+.legal{position:relative;margin-top:-1px;display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;min-height:54px;padding:4px var(--side) calc(4px + env(safe-area-inset-bottom));background:var(--hot);color:#160a06;font-weight:600;--focus:#160a06}
 .legal a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* ---------- pocket shelf: jump between projects ---------- */
@@ -227,19 +351,19 @@ a.shot:hover img{transform:scale(1.015)}
 .mini a{position:relative;display:flex;justify-content:flex-end;align-items:center;width:38px;height:24px;color:var(--cream);text-decoration:none;--focus:#fff}
 .mini a::before{content:"";width:calc(var(--h)*.055px);height:18px;background:var(--sb);border-radius:2px 0 0 2px;transition:width .3s var(--out)}
 .mini a[aria-current]::before{width:36px}
-.mini span{position:absolute;right:calc(100% + 10px);padding:5px 10px;border-radius:5px;background:#0d0d0e;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.mini span{position:absolute;right:calc(100% + 10px);padding:5px 10px;border-radius:5px;background:#0d0d0e;font-size:.9375rem;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .mini a:focus-visible span{opacity:1}
 @media (hover:hover){.mini a:hover::before{width:36px}.mini a:hover span{opacity:1}}
 
 /* ---------- smaller screens ---------- */
-/* upright phones and tablets: the sentence goes above the shelf */
-@media (max-width:900px) and (max-aspect-ratio:1/1){
+/* phones, and any window zoomed in until it is as narrow as one: the sentence goes above the shelf */
+@media (max-width:560px){
   .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:32px;padding-top:10px}
-  .say{order:-1;font-size:clamp(21px,5.7vw,34px);max-width:19em}
+  .say{order:-1;font-size:clamp(1.3125rem,5.7vw,2.125rem);max-width:19em}
   /* On a narrow shelf the spines are sized to the width instead */
-  .books{--u:min((100vw - 2*var(--gut))/350,.165svh);gap:calc(4*var(--u))}
-  .books .book{width:calc(var(--mw)*var(--u));height:calc(var(--mh)*min(var(--u),.132svh))}
-  .books b{font-size:calc(var(--mf)*var(--u))}
+  .books{--u:min((var(--full) - 2*var(--gut))/350,max(.165*var(--sh),.7px));--uh:min(var(--u),max(.132*var(--sh),.7px));gap:calc(4*var(--u))}
+  .books .book{width:calc(var(--mw)*var(--u));height:calc(var(--mh)*var(--uh))}
+  .books b{font-size:calc(var(--mf)*min(var(--u),1.16*var(--uh)))} /* on a short screen the names shrink with the spines */
   .books .face{padding:calc(11*var(--u)) 0}
   .c-ears{--mw:41;--mh:262;--mf:36}.c-beans{--mw:34;--mh:300;--mf:22}.c-kings{--mw:35;--mh:278;--mf:22}.c-dom{--mw:33;--mh:318;--mf:24}
   .c-maple{--mw:33;--mh:268;--mf:25}.c-song{--mw:37;--mh:250;--mf:33}.c-melvor{--mw:33;--mh:292;--mf:25}.c-mag{--mw:35;--mh:276;--mf:29}
@@ -254,6 +378,17 @@ a.shot:hover img{transform:scale(1.015)}
   .books .o-cap{height:calc(18*var(--u))}
   .books .c-mag .face{padding-top:calc(28*var(--u))!important}
 }
+/* short phones: close the gaps so the button is on the first screen */
+@media (max-width:560px) and (max-height:600px){
+  .stage{row-gap:16px;padding-top:4px}
+}
+/* anything bigger that is square or taller (tablets, half a screen, a portrait monitor): same idea, full-size spines */
+@media (min-width:561px) and (max-aspect-ratio:23/20){
+  .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:32px;padding-top:10px}
+  .say{order:-1;font-size:min(4.6vw,3.3*var(--sh));max-width:30em}
+  .books{--u:min((var(--full) - 2*var(--gut))/802,.09*var(--sh))}
+  .books .book{height:calc(var(--h)*min(.09*var(--sh),1.4*var(--u)))}
+}
 @media (max-width:900px){
   .tag{display:none}
   .mini{right:auto;left:50%;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;gap:2px;padding:7px 10px 0;border-radius:9px;border-bottom:5px solid var(--hot);transform:translate(-50%,calc(100% + 24px))}
@@ -267,25 +402,62 @@ a.shot:hover img{transform:scale(1.015)}
 
   .split,.duo,.rise .intro,.story,.pair{grid-template-columns:minmax(0,1fr)}
   .split{padding-right:0}.split .copy{padding-right:var(--gut)}
-  .duo{padding-right:0}.duo .copy{order:-1;padding:0 var(--gut)}
-  .half,.half:first-child,.half:last-child{padding-inline:var(--gut)}
-  .film video{max-height:none}
+  .duo{padding-right:0}.duo .copy{padding:0 var(--gut)}.duo .pics{order:0}
+  .duo .shot:last-child{border-radius:10px 0 0 10px;border-right:0} /* runs off the right edge, as the king's runs off the left */
+  .half,.half:first-child,.half:last-child{padding-inline:var(--gut)}.half+.half{margin:-1px 0 0}
+  .film video{max-height:calc(100*var(--sh))} /* a phone on its side: the film and its button fit the screen */
   .stack li{width:auto;margin-left:0}
   .stack li:nth-child(even){margin-left:10px}.stack li:nth-child(odd){margin-right:10px}
   .stack a{grid-template-columns:minmax(0,1fr) auto;padding-block:18px}
   .stack .d{grid-area:2/1/3/3}
 }
+@media (min-width:561px) and (max-width:900px){
+  .name,.half .name{font-size:clamp(3.625rem,9.6vw,5.375rem)}
+  .kings .name{font-size:clamp(3.25rem,8.6vw,4.875rem)}
+  .now b{font-size:1.875rem}.now small{font-size:1.0625rem}
+}
 @media (max-width:560px){
-  .end h2{font-size:clamp(32px,10.2vw,54px)}
+  .end h2{font-size:clamp(2rem,10.2vw,3.375rem)}
   .bar{gap:12px}
   .end .room{flex-direction:column;align-items:stretch;gap:0}
   .rest{align-self:flex-end}
   .bar nav a:first-child{display:none}
   .stack .s{display:none}
+  /* phones get each project's phone layout, at a size you can read */
+  .split{padding-bottom:0}
+  .split .shot{margin-right:var(--gut);border-radius:12px 12px 0 0;border-right:1px solid var(--edge);border-bottom:0;margin-left:0}
+  .split .shot img,.half .shot img{aspect-ratio:1}
+  .crate div{gap:7px;padding:0 10px}.now{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+}
+@media (max-width:350px){
+  .bar .mark{font-size:1.0625rem}.bar nav{gap:0 11px;font-size:.9375rem}
+  .ab button{padding:0 11px}.ab .play{width:44px}
+}
+/* Windows high contrast drops background colours, so shapes need outlines */
+@media (forced-colors:active){
+  .face,.btn,.push,.film button,.ab button,.crate button,.stack a,.mini,.mini a::before{border:1px solid}
+  .edge,.legal{border-block:1px solid}
+  .word .o{-webkit-text-stroke:0;color:CanvasText}
+  .ab [aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}
+  .orn,.o-cap{display:none!important}
+  .mini a::before{background:CanvasText;forced-color-adjust:none}
+}
+/* on paper or as a PDF: keep the colours (light text would vanish without them), drop what only works on a screen */
+@media print{
+  :root{color-scheme:light} /* white margins */
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .bar nav,.push,.film button,.mini,.skip,.hear,.crate{display:none!important}
+  /* every project fills its own page, with its picture standing on the bottom edge, so "Save as PDF" makes a portfolio */
+  .top,.proj{min-height:100vh}.pair{display:block}
+  .rise,.half{display:flex;flex-direction:column;height:100vh}.rise .shot,.half .shot{flex:0 1 auto;min-height:0;margin-top:auto;width:100%}.half .copy{flex:none;margin-bottom:40px}.half .shot img{aspect-ratio:auto}.film video{max-height:42vh}
+  .proj,.half,.duo,.split,.stack li,.end .room{break-inside:avoid}
+  .proj .copy{padding-top:0}.kings{padding-block:40px 24px;gap:24px}.kings .pics{width:80%}.duo .shot:last-child{border-radius:10px;border-right:1px solid var(--edge)}
+  .share{break-before:page}
+  h2{break-after:avoid}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
+  html.glide{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -293,35 +465,35 @@ a.shot:hover img{transform:scale(1.015)}
 <a class="skip" href="#work">Skip to the projects</a>
 
 <header class="bar" id="top">
-  <a class="mark" href="./">zootzootzoot</a>
+  <a class="mark" translate="no" href="./">zootzootzoot</a>
   <nav aria-label="Site">
     <a href="#work">Work</a>
     <a href="worth-sharing/">Worth sharing</a>
-    <a href="https://github.com/zootzootzoot">GitHub</a>
+    <a translate="no" href="https://github.com/zootzootzoot">GitHub</a>
   </nav>
 </header>
 
 <main>
 <div class="top">
   <div class="stage" id="index">
-    <ol class="books" id="books" aria-label="Projects">
+    <ol class="books" translate="no" id="books" aria-label="Projects">
       <li class="book c-ears"><a class="face" href="#ears" data-tag="Lets your music agent hear your DAW."><b class="t-ears">Ears<em>.</em></b><span class="orn o-meter" aria-hidden="true"><i style="--v:55%"></i><i style="--v:100%"></i><i style="--v:72%"></i><i style="--v:38%"></i><i style="--v:64%"></i></span></a></li>
       <li class="book c-beans"><a class="face" href="#beans" data-tag="Crunchy Sichuan fava beans, every flavor at once."><span class="orn o-eyes" id="eyes" aria-hidden="true"><i></i><i></i></span><b class="t-beans">Weird Beans</b></a></li>
       <li class="book c-kings"><a class="face" href="#kings" data-tag="A dice battler crossed with Age of Empires."><b class="t-kings">Dice Kings</b><span class="orn o-die" aria-hidden="true"></span></a></li>
       <li class="book c-dom"><a class="face" href="#dominic" data-tag="Knock over everything, in order of size, until the Moon falls."><b class="t-dom">Dominic Domino</b><span class="orn o-pips" aria-hidden="true"></span></a></li>
       <li class="book c-maple"><a class="face" href="#maple" data-tag="An overlay that knows where you should train next."><b class="t-maple"><em>Maple</em> Compass</b><svg class="orn o-rose" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 5l4 16-4 16-4-16z" fill="currentColor"/></svg></a></li>
-      <li class="book c-song"><a class="face" href="#songbird" data-tag="Today's photos, turned into a song about today."><b class="t-song">songbird</b></a></li>
-      <li class="book c-melvor"><a class="face" href="#melvor" data-tag="Paste your Melvor Idle 2 save, get your best GP/hr."><b class="t-melvor">Melvor Ledger</b><span class="orn o-rule" aria-hidden="true"></span></a></li>
+      <li class="book c-song"><a class="face" href="#songbird" data-tag="Today’s photos, turned into a song about today."><b class="t-song">songbird</b></a></li>
+      <li class="book c-melvor"><a class="face" href="#melvor" data-tag="Paste your Melvor Idle&nbsp;2 save, get your best GP/hr."><b class="t-melvor">Melvor Ledger</b><span class="orn o-rule" aria-hidden="true"></span></a></li>
       <li class="book c-mag"><a class="face" href="#magnatine" data-tag="Your brain, but regulated. A supplement brand."><span class="o-cap" aria-hidden="true"></span><b class="t-mag">magnatine<em>.</em></b></a></li>
     </ol>
-    <p class="say">I build things and put them on the internet. Tools that let AI <a href="#ears" style="--k:#ff5a36">hear music</a>, games about <a href="#kings" style="--k:#f4c451">dice</a> and <a href="#dominic" style="--k:#8d6bff">dominoes</a>, companions that <a href="#maple" style="--k:#f0bf4c">do the math</a>, and a snack that <a href="#beans" style="--k:#9ddcc4">can't pick a flavor</a>.</p>
+    <p class="say">I build things and put them on the internet. Tools that let AI <a href="#ears" style="--k:#ff5a36">hear music</a>, games about <a href="#kings" style="--k:#f4c451">dice</a> and <a href="#dominic" style="--k:#8d6bff">dominoes</a>, companions that <a href="#maple" style="--k:#f0bf4c">do the math</a>, and a snack that <a href="#beans" style="--k:#9ddcc4">can’t pick a flavor</a>.</p>
   </div>
 
   <div class="edge">
-    <button class="push" id="push" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg><span>Push them over</span></button>
+    <button class="push" id="push" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg><span>Push them over</span></button>
     <span class="tag" id="tag" aria-hidden="true"></span>
   </div>
-  <h1 class="word" aria-label="zootzootzoot"><i>zoot</i><i class="o">zoot</i><i class="h">zoot</i></h1>
+  <h1 class="word" translate="no" aria-label="zootzootzoot"><i>zoot</i><i class="o">zoot</i><i class="h">zoot</i></h1>
 </div>
 
 <div id="work" tabindex="-1">
@@ -329,53 +501,61 @@ a.shot:hover img{transform:scale(1.015)}
 
   <section class="proj ears split" id="ears">
     <div class="copy">
-      <h2 class="name t-ears">Ears<em>.</em></h2>
+      <h2 class="name t-ears" translate="no">Ears<em>.</em></h2>
       <p class="lede">Give your music agent ears. An MCP server and a tap plugin on your master bus, so an AI can listen to any bars of any track in your DAW. No virtual cables, no loopback drivers.</p>
       <p class="facts"><strong>Out now.</strong> MCP server, DAW plugin, audio analysis.</p>
       <div class="go">
         <a class="btn" href="https://zootzootzoot.github.io/ears/">Buy Ears · $19</a>
-        <a class="src" href="https://github.com/zootzootzoot/ears">Source</a>
+        <a class="src" href="https://github.com/zootzootzoot/ears" aria-label="Source code for Ears">Source</a>
+      </div>
+      <div class="hear" id="hear" hidden>
+        <div class="ab" role="group" aria-label="Hear a mix before and after">
+          <button class="play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+          <button type="button" aria-pressed="true" data-mix="shots/ears-rough">Rough mix</button>
+          <button type="button" aria-pressed="false" data-mix="shots/ears-fixed">After fixes</button>
+        </div>
+        <p role="status">A real clip from Ears, loudness-matched. Flip between the two while it plays.</p>
       </div>
     </div>
-    <a class="shot" href="https://zootzootzoot.github.io/ears/" aria-label="Open Ears"><img src="shots/ears.webp" alt="The Ears home page" width="1280" height="800" loading="lazy"></a>
+    <a class="shot" href="https://zootzootzoot.github.io/ears/" aria-label="Open Ears"><picture><source media="(max-width:560px)" srcset="shots/ears-phone.webp" width="1170" height="1464"><img src="shots/ears.webp" srcset="shots/ears.webp 1440w, shots/ears-2x.webp 2880w" sizes="(max-width:900px) 95vw, min(57vw, 31vw + 503px)" alt="The Ears home page" width="1440" height="900" loading="lazy"></picture></a>
   </section>
 
   <section class="proj beans rise" id="beans">
     <div class="intro">
-      <h2 class="name t-beans">Weird Beans</h2>
+      <h2 class="name t-beans" translate="no">Weird Beans</h2>
       <div>
-        <p class="lede">The snack that can't pick a flavor. Crunchy Sichuan fava beans in a guàiwèi crust: sweet, sour, salty, spicy, numbing, savory and nutty. All at once.</p>
-        <p class="facts"><strong>Pre-launch.</strong> Brand and storefront. 3 jars, 3 levels of weird.</p>
+        <p class="lede">The snack that can’t pick a flavor. Crunchy Sichuan fava beans in a guàiwèi crust: sweet, sour, salty, spicy, numbing, savory and nutty. All at once.</p>
+        <p class="facts"><strong>Pre-launch.</strong> Brand and storefront. 3&nbsp;jars, 3&nbsp;levels of weird.</p>
         <div class="go">
           <a class="btn" href="https://zootzootzoot.github.io/weirdbeans/">Reserve a jar</a>
-          <a class="src" href="https://github.com/zootzootzoot/weirdbeans">Source</a>
+          <a class="src" href="https://github.com/zootzootzoot/weirdbeans" aria-label="Source code for Weird Beans">Source</a>
         </div>
       </div>
     </div>
-    <a class="shot" href="https://zootzootzoot.github.io/weirdbeans/" aria-label="Open Weird Beans"><img src="shots/weirdbeans.webp" alt="The Weird Beans home page" width="1280" height="800" loading="lazy"></a>
+    <a class="shot" href="https://zootzootzoot.github.io/weirdbeans/" aria-label="Open Weird Beans"><picture><source media="(max-width:560px)" srcset="shots/weirdbeans-phone.webp" width="1170" height="1199"><img src="shots/weirdbeans.webp" srcset="shots/weirdbeans.webp 1440w, shots/weirdbeans-2x.webp 2880w" sizes="(max-width:1600px) 90vw, min(90vw, 1800px, max(1240px, 138vh))" alt="The Weird Beans home page" width="1440" height="900" loading="lazy"></picture></a>
   </section>
 
   <section class="proj kings duo" id="kings">
-    <div class="pics">
-      <a class="shot" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings"><img src="shots/dicekings.webp" alt="Dice Kings King select: a 3D model of Arthur Pendragon in the Hall of Heroes" width="1136" height="710" loading="lazy"></a>
-      <div class="shot"><img src="shots/dicekings-battle.webp" alt="A Dice Kings battle: two armies of dice thrown across a table" width="1280" height="720" loading="lazy"></div>
-    </div>
     <div class="copy">
-      <h2 class="name t-kings">Dice Kings</h2>
+      <h2 class="name t-kings" translate="no">Dice Kings</h2>
       <p class="lede">Every king swears the dice will be kind. The dice have sworn nothing. A dice battler crossed with Age of Empires: workers are dice, armies are dice, and every King breaks the rules a different way. Real physics decides every throw.</p>
-      <p class="facts"><strong>Playable playtest.</strong> 8 Kings. Solo, hot-seat or online. Made in Unity.</p>
+      <p class="facts"><strong>Playable playtest.</strong> 8&nbsp;Kings. Solo, hot-seat or online. Made in Unity.</p>
       <div class="go"><a class="btn" href="https://dice-kings.vercel.app/">Play in your browser</a></div>
+    </div>
+    <div class="pics">
+      <a class="shot" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings"><img src="shots/dicekings.webp" srcset="shots/dicekings.webp 1440w, shots/dicekings-2x.webp 2560w" sizes="(max-width:900px) 92vw, min(52vw, 28.1vw + 461px)" alt="Choosing a King in Dice Kings: Arthur Pendragon stands in the Hall of Heroes" width="1440" height="900" loading="lazy"></a>
+      <a class="shot" href="https://dice-kings.vercel.app/" tabindex="-1" data-clip="shots/dicekings-battle.mp4"><img src="shots/dicekings-battle.webp" alt="A Dice Kings battle: five blue militia dice lined up against three bandits" width="1280" height="592" loading="lazy"></a>
     </div>
   </section>
 
   <section class="proj dom" id="dominic">
     <div class="film">
-      <video id="domvid" muted loop playsinline preload="none" poster="shots/dominic-poster.webp" width="1280" height="720" aria-label="Dominic Domino gameplay: a chain of dominoes, each bigger than the last, toppling across a desk"></video>
+      <video id="domvid" controls muted loop playsinline preload="none" poster="shots/dominic-poster.webp" width="1280" height="720" aria-label="Dominic Domino gameplay: a chain of dominoes, each bigger than the last, toppling across a desk"><source src="shots/dominic.mp4" type="video/mp4"></video>
       <button type="button" id="domplay" hidden>Pause</button>
     </div>
     <div class="story">
       <div>
-        <h2 class="name t-dom">Dominic Domino<em>.</em></h2>
+        <h2 class="name t-dom" translate="no">Dominic Domino<em>.</em></h2>
         <p class="lede">A supervillain incremental. Flick a domino the size of a grain of rice and topple everything, in order of size, in one unbroken zoom from a desk to orbit.</p>
         <p class="facts"><strong>Prototype, not public yet.</strong> Made in Unity.</p>
       </div>
@@ -386,52 +566,62 @@ a.shot:hover img{transform:scale(1.015)}
   <div class="pair">
     <section class="proj maple half" id="maple">
       <div class="copy">
-        <h2 class="name t-maple"><em>Maple</em> Compass</h2>
+        <h2 class="name t-maple" translate="no"><em>Maple</em> Compass</h2>
         <p class="lede">Always know where to go next. A quiet overlay for MapleStory Classic World that reads your character off the screen: where to train, what your quests still need, and whether that drop is worth anything.</p>
         <p class="facts"><strong>Free alpha for Windows.</strong> No memory reads. Unofficial.</p>
         <div class="go">
           <a class="btn" href="https://zootzootzoot.github.io/maplestory/">Download for Windows</a>
-          <a class="src" href="https://github.com/zootzootzoot/maplestory">Source</a>
+          <a class="src" href="https://github.com/zootzootzoot/maplestory" aria-label="Source code for Maple Compass">Source</a>
         </div>
       </div>
-      <a class="shot" href="https://zootzootzoot.github.io/maplestory/" aria-label="Open Maple Compass"><img src="shots/maplestory.webp" alt="The Maple Compass home page" width="1280" height="800" loading="lazy"></a>
+      <a class="shot" href="https://zootzootzoot.github.io/maplestory/" aria-label="Open Maple Compass"><picture><source media="(max-width:560px)" srcset="shots/maplestory-phone.webp" width="1170" height="1464"><img src="shots/maplestory.webp" srcset="shots/maplestory.webp 1440w, shots/maplestory-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Maple Compass home page" width="1440" height="900" loading="lazy"></picture></a>
     </section>
 
     <section class="proj song half" id="songbird">
       <div class="copy">
-        <h2 class="name t-song">songbird</h2>
-        <p class="lede">Every day has a genre. Turn today's photos into a song about today, sung by the things in them.</p>
+        <h2 class="name t-song" translate="no">songbird</h2>
+        <p class="lede">Every day has a genre. Turn today’s photos into a song about today, sung by the things in them.</p>
         <p class="facts"><strong>Meta AI hackathon build.</strong> Vision and generative music.</p>
         <div class="go">
-          <a class="btn" href="https://zootzootzoot.github.io/songbird/">Make today's single</a>
-          <a class="src" href="https://github.com/zootzootzoot/songbird">Source</a>
+          <a class="btn" href="https://zootzootzoot.github.io/songbird/">Make today’s single</a>
+          <a class="src" href="https://github.com/zootzootzoot/songbird" aria-label="Source code for Songbird">Source</a>
         </div>
       </div>
-      <a class="shot" href="https://zootzootzoot.github.io/songbird/" aria-label="Open Songbird"><img src="shots/songbird.webp" alt="The Songbird home page" width="1280" height="800" loading="lazy"></a>
+      <div class="crate" id="crate" hidden>
+        <p role="status">Five days, five genres. Press a sleeve to hear one.</p>
+        <div role="group" aria-label="Singles made with Songbird">
+        <button type="button" aria-pressed="false" aria-label="Play “pitched it anyway”, 80s arena rock" data-single="shots/singles/pitched" data-title="pitched it anyway" data-genre="80s arena rock" data-day="Spilled coffee on my laptop twenty minutes before the pitch. Pitched anyway."><img src="shots/singles/pitched-s.webp" alt="" width="192" height="192" loading="lazy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+        <button type="button" aria-pressed="false" aria-label="Play “six hundred croissants hey”, eurodance" data-single="shots/singles/croissants" data-title="six hundred croissants hey" data-genre="eurodance" data-day="Night shift at the bakery. Six hundred croissants. First tram home."><img src="shots/singles/croissants-s.webp" alt="" width="192" height="192" loading="lazy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+        <button type="button" aria-pressed="false" aria-label="Play “lena’s not coming back”, New York salsa" data-single="shots/singles/lena" data-title="lena’s not coming back" data-genre="New York salsa" data-day="First solo trip. Lisbon. Not coming back."><img src="shots/singles/lena-s.webp" alt="" width="192" height="192" loading="lazy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+        <button type="button" aria-pressed="false" aria-label="Play “got lost once”, new jack swing" data-single="shots/singles/lost" data-title="got lost once" data-genre="new jack swing" data-day="First day at the new job. Didn’t get lost once. OK, once."><img src="shots/singles/lost-s.webp" alt="" width="192" height="192" loading="lazy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+        <button type="button" aria-pressed="false" aria-label="Play “four flights, no lift”, power ballad" data-single="shots/singles/flights" data-title="four flights, no lift" data-genre="power ballad" data-day="Moved out of the old place. Four flights, no lift."><img src="shots/singles/flights-s.webp" alt="" width="192" height="192" loading="lazy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg></button>
+        </div>
+      </div>
+      <a class="shot" href="https://zootzootzoot.github.io/songbird/" aria-label="Open Songbird"><picture><source media="(max-width:560px)" srcset="shots/songbird-phone.webp" width="1170" height="1464"><img src="shots/songbird.webp" srcset="shots/songbird.webp 1440w, shots/songbird-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Songbird home page" width="1440" height="900" loading="lazy"></picture></a>
     </section>
   </div>
 
   <div class="pair">
     <section class="proj melvor half" id="melvor">
       <div class="copy">
-        <h2 class="name t-melvor">Melvor <em>Ledger</em></h2>
-        <p class="lede">Know exactly what to do next. Paste your save string and see what pays most, what to leave running, and a route to any item or level, worked out from the game's own formulas.</p>
-        <p class="facts"><strong>Alpha, for Melvor Idle 2.</strong> Runs in your browser; your save is never uploaded. Fan-made.</p>
+        <h2 class="name t-melvor" translate="no">Melvor <em>Ledger</em></h2>
+        <p class="lede">Know exactly what to do next. Paste your save string and see what pays most, what to leave running, and a route to any item or level, worked out from the game’s own formulas.</p>
+        <p class="facts"><strong>Alpha, for Melvor Idle&nbsp;2.</strong> Runs in your browser; your save is never uploaded. Fan-made.</p>
         <div class="go">
           <a class="btn" href="https://zootzootzoot.github.io/melvor2/">Import your save</a>
-          <a class="src" href="https://github.com/zootzootzoot/melvor2">Source</a>
+          <a class="src" href="https://github.com/zootzootzoot/melvor2" aria-label="Source code for Melvor Ledger">Source</a>
         </div>
       </div>
-      <a class="shot" href="https://zootzootzoot.github.io/melvor2/" aria-label="Open Melvor Ledger"><img src="shots/melvor2.webp" alt="The Melvor Ledger home page" width="1280" height="800" loading="lazy"></a>
+      <a class="shot" href="https://zootzootzoot.github.io/melvor2/" aria-label="Open Melvor Ledger"><picture><source media="(max-width:560px)" srcset="shots/melvor2-phone.webp" width="1170" height="1464"><img src="shots/melvor2.webp" srcset="shots/melvor2.webp 1440w, shots/melvor2-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Melvor Ledger home page" width="1440" height="900" loading="lazy"></picture></a>
     </section>
 
     <section class="proj mag half" id="magnatine">
       <div class="copy">
-        <h2 class="name t-mag">magnatine<em>.</em></h2>
+        <h2 class="name t-mag" translate="no">magnatine<em>.</em></h2>
         <p class="lede">Your brain, but regulated. A supplement brand built on one formula: five ingredients, every dose printed on the label, no caffeine and no proprietary blend. Serious formula, unserious font energy.</p>
         <p class="facts"><strong>Pre-launch, page coming soon.</strong> Brand, landing page and formula design.</p>
       </div>
-      <div class="shot"><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated" width="1280" height="800" loading="lazy"></div>
+      <div class="shot"><picture><source media="(max-width:560px)" srcset="shots/magnatine-phone.webp" width="1084" height="1084"><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated" width="1280" height="800" loading="lazy"></picture></div>
     </section>
   </div>
 
@@ -441,10 +631,10 @@ a.shot:hover img{transform:scale(1.015)}
     <h2>Worth sharing</h2>
     <p class="sub">Things I keep sending people.</p>
     <ol class="stack">
-      <li class="k-egg"><a href="worth-sharing/#the-egg"><span class="t">The Egg</span><span class="d">Andy Weir's short story about what happens after you die.</span><span class="s">Short story</span></a></li>
-      <li class="k-poem"><a href="worth-sharing/end-poem/"><span class="t"><span>End</span> <span>Poem</span></span><span class="d">Julian Gough's ending to Minecraft.</span><span class="s">Poem</span></a></li>
+      <li class="k-egg"><a href="worth-sharing/#the-egg"><span class="t">The Egg</span><span class="d">Andy Weir’s short story about what happens after you die.</span><span class="s">Short story</span></a></li>
+      <li class="k-poem"><a href="worth-sharing/end-poem/"><span class="t"><span>End</span> <span>Poem</span></span><span class="d">Julian Gough’s ending to Minecraft.</span><span class="s">Poem</span></a></li>
       <li class="k-cs"><a href="worth-sharing/counter-strike-is-a-martial-art/"><span class="t">Counter-Strike Is a Martial Art</span><span class="d">Bruce Lee named his art the way of the intercepting fist.</span><span class="s">My script</span></a></li>
-      <li class="k-ews"><a href="ews/"><span class="t">Eyes Wide Shut: Half and Half</span><span class="d">Kubrick's last film, folded in half at the gates of Somerton.</span><span class="s">My fan project</span></a></li>
+      <li class="k-ews"><a href="ews/"><span class="t">Eyes Wide Shut: Half and Half</span><span class="d">Kubrick’s last film, folded in half at the gates of Somerton.</span><span class="s">My fan project</span></a></li>
     </ol>
     <a class="all" href="worth-sharing/">The whole shelf</a>
   </section>
@@ -455,22 +645,22 @@ a.shot:hover img{transform:scale(1.015)}
   <div class="room">
     <div class="words">
   <h2>More on the way.<br>Watch this space.</h2>
-  <a class="btn" href="https://github.com/zootzootzoot">
+  <a translate="no" class="btn" href="https://github.com/zootzootzoot">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-    github.com/zootzootzoot
+    github.com/<wbr>zootzootzoot
   </a>
     </div>
-    <div class="rest" aria-hidden="true">
+    <div class="rest" translate="no" aria-hidden="true">
       <div class="book c-song"><div class="face"><b class="t-song">songbird</b></div></div>
       <div class="book c-melvor"><div class="face"><b class="t-melvor">Melvor Ledger</b><span class="orn o-rule"></span></div></div>
       <div class="book c-mag"><div class="face"><span class="o-cap"></span><b class="t-mag">magnatine<em>.</em></b></div></div>
-      <div class="gap"></div>
+      <div class="gap" id="gap"><span class="o-eyes"><i></i><i></i></span></div>
     </div>
   </div>
-  <div class="legal"><span>© 2026 zootzootzoot</span><a href="#top">Back to the shelf</a></div>
+  <div class="legal"><span>© zootzootzoot</span><a href="#top">Back to the shelf</a></div>
 </footer>
 
-<nav class="mini" id="mini" aria-label="Jump to a project">
+<nav class="mini" translate="no" id="mini" aria-label="Jump to a project">
   <a class="c-ears" href="#ears"><span>Ears</span></a>
   <a class="c-beans" href="#beans"><span>Weird Beans</span></a>
   <a class="c-kings" href="#kings"><span>Dice Kings</span></a>

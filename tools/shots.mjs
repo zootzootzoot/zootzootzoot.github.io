@@ -1,13 +1,22 @@
 // Re-photographs the live project sites for the home page.
 //   node tools/shots.mjs --check   print the sites redeployed since their last shot (no dependencies)
-//   node tools/shots.mjs           capture those sites into shots/<name>.webp
+//   node tools/shots.mjs           capture those sites into shots/
 //   node tools/shots.mjs ears      capture the named sites, changed or not ("all" for every site)
+// Each site gives three pictures: <name>.webp (1440 wide), <name>-2x.webp (the same at 2880, for sharp
+// screens) and <name>-phone.webp, which the home page shows on phones: the top of the site's phone layout,
+// or a close-up of the wide picture for the sites in CLOSEUP.
 // shots/sites.json remembers which deploy each shot shows. Run by .github/workflows/shots.yml.
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const BASE = 'https://zootzootzoot.github.io/';
 const SITES = ['ears', 'weirdbeans', 'maplestory', 'songbird', 'melvor2'];
 const STATE = 'shots/sites.json';
+// Weird Beans' phone layout starts without its jars, so phones get the headline and the jars instead.
+// Measured on the 2880 x 1800 picture, as wide as it goes before the text beside the jars creeps in.
+// Look at it again if that site's opening changes.
+const CLOSEUP = { weirdbeans: { left: 640, top: 160, width: 1600, height: 1640 } };
+const files = site => ['', '-2x', '-phone'].map(end => `shots/${site}${end}.webp`);
 
 const args = process.argv.slice(2);
 const state = JSON.parse(await readFile(STATE, 'utf8').catch(() => '{}'));
@@ -26,7 +35,7 @@ if (unknown.length) { console.error(`Unknown site: ${unknown.join(', ')}. Known:
 const todo = (await Promise.all(SITES.map(async site => {
   try {
     const at = await deployedAt(site);
-    const wanted = named.length ? named.includes('all') || named.includes(site) : state[site] !== at;
+    const wanted = named.length ? named.includes('all') || named.includes(site) : state[site] !== at || !files(site).every(f => existsSync(f));
     return wanted ? { site, at } : null;
   } catch (e) {
     console.error(`${site}: skipped, ${e.message}`); // keep the old shot
@@ -42,26 +51,51 @@ const { default: sharp } = await import('sharp');
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--hide-scrollbars'] });
 let failed = 0;
 
-await Promise.all(todo.map(async ({ site, at }) => {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+async function photograph(site, options) {
+  const page = await browser.newPage({ deviceScaleFactor: 2, ...options });
+  // A picture, font or stylesheet lost on the way would leave a hole in the shot until the site's next deploy.
+  // Only passing trouble counts: a file that is simply missing (404) would be missing tomorrow too.
+  const lost = [];
+  const matters = r => ['stylesheet', 'script', 'font', 'image'].includes(r.resourceType());
+  page.on('requestfailed', r => { if (matters(r) && r.failure()?.errorText !== 'net::ERR_ABORTED') lost.push(r.url()); });
+  page.on('response', r => { if (matters(r.request()) && r.status() >= 500) lost.push(r.url()); });
   try {
     const res = await page.goto(`${BASE}${site}/`, { waitUntil: 'load', timeout: 60000 });
     if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(5000); // let intro animations finish
     const png = await page.screenshot({ timeout: 60000 });
+    if (lost.length) throw new Error(`${lost.length} file(s) didn't load, first ${lost[0]}`);
     const { channels } = await sharp(png).stats();
     if (Math.max(...channels.map(c => c.stdev)) < 8) throw new Error('page looks blank');
-    await sharp(png).webp({ quality: 82, effort: 6 }).toFile(`shots/${site}.webp`);
+    return png;
+  } finally {
+    await page.close();
+  }
+}
+
+// One site after the other: these pages are heavy to draw, and five at once take longer than five in turn.
+for (const { site, at } of todo) {
+  try {
+    // GitHub stops the job at 10 minutes, before anything is saved. If sites hang, leave the rest for tomorrow.
+    if (performance.now() > 270000) throw new Error('out of time');
+    const wide = await photograph(site, { viewport: { width: 1440, height: 900 } });
+    const phone = CLOSEUP[site] ? wide : await photograph(site, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+    // Nothing is written until every picture is in, so a site never ends up half updated.
+    const [one, two, small] = await Promise.all([
+      sharp(wide).resize({ width: 1440 }).webp({ quality: 82, effort: 6 }).toBuffer(),
+      sharp(wide).webp({ quality: 62, effort: 6 }).toBuffer(),
+      sharp(phone).extract(CLOSEUP[site] ?? { left: 0, top: 0, width: 1170, height: 1464 }).resize({ width: 1170 }).webp({ quality: 66, effort: 6 }).toBuffer(),
+    ]);
+    const [f1, f2, f3] = files(site);
+    await Promise.all([writeFile(f1, one), writeFile(f2, two), writeFile(f3, small)]);
     state[site] = at;
     console.log(`${site}: captured (deployed ${at})`);
   } catch (e) {
     failed++;
-    console.error(`${site}: kept the old shot, ${e.message}`);
-  } finally {
-    await page.close();
+    console.error(`${site}: kept the old shots, ${e.message}`);
   }
-}));
+}
 
 await browser.close();
 await writeFile(STATE, JSON.stringify(Object.fromEntries(SITES.filter(s => state[s]).map(s => [s, state[s]])), null, 2) + '\n');

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zootzootzoot.github.io/sitemap.xml
