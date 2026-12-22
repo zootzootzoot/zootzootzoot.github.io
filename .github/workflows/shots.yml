@@ -1,0 +1,67 @@
+name: Refresh screenshots
+
+# Once a day, re-photograph any project site that was redeployed since its last shot.
+# To do it right now: gh workflow run shots.yml            (changed sites)
+#                     gh workflow run shots.yml -f sites=all   (or e.g. "ears weirdbeans")
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: 'Sites to re-shoot, or "all". Empty = only the changed ones.'
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: shots
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SITES: ${{ inputs.sites }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find sites to shoot
+        id: check
+        run: |
+          todo=$(node tools/shots.mjs --check $SITES)
+          echo "To shoot: ${todo:-none}"
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"
+
+      - name: Capture
+        id: capture
+        if: steps.check.outputs.todo != ''
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1.66.1 sharp@0.35.6
+          node tools/shots.mjs $SITES
+
+      - name: Publish
+        if: steps.check.outputs.todo != ''
+        run: |
+          git add shots
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh project screenshots"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with the workflow token doesn't start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      # GitHub pauses schedules after 60 quiet days; re-enabling resets that clock.
+      - name: Keep the schedule alive
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/shots.yml/enable"
+
+      - name: Report a failed capture
+        if: steps.capture.outcome == 'failure'
+        run: exit 1
