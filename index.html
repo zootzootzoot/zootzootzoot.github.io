@@ -162,10 +162,7 @@ img{display:block;max-width:100%}
 .dom .name em{font-style:normal;color:#ffcf4a}
 .dom blockquote{font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.4;border-left:2px solid #ffcf4a;padding-left:20px;margin-bottom:24px;max-width:34ch}
 .dom blockquote b{font-weight:400;color:#ffcf4a}
-.dom .proj-grid{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
-.dom .copy{order:0!important}
-.dom .name{font-size:clamp(56px,10vw,160px)}
-.dom blockquote{max-width:30ch;font-size:clamp(24px,2.4vw,34px)}
+.dom video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#140b30}
 .mag{--bg:#fff4e2;--ink:#23201c;--accent:#ff6b35;--chip:#d9c9f6;--btn:#ff6b35;--btn-ink:#23201c;--radius:999px;--frame:#23201c}
 .mag .name{text-transform:lowercase;letter-spacing:-.06em}
 .mag .name em{font-style:normal;color:#ff6b35}
@@ -200,7 +197,7 @@ footer .gh svg{width:22px;height:22px}
   .row .d{grid-column:2/3;grid-row:2;font-size:15px}
   .row .s{display:none}
   .row .arrow{grid-row:1/3;grid-column:3}
-  .proj-grid,.proj:nth-of-type(even) .proj-grid{grid-template-columns:1fr}
+  .proj-grid,.proj:nth-of-type(even) .proj-grid{grid-template-columns:minmax(0,1fr)}
   .proj:nth-of-type(even) .copy{order:0}
   .frame,.proj:nth-of-type(even) .frame{--ry:0deg;transform:none}
   .hero-foot{grid-template-columns:1fr}
@@ -252,8 +249,8 @@ footer .gh svg{width:22px;height:22px}
 
   <div class="ticker mono" aria-hidden="true">
     <div class="ticker-track">
-      <span><b>Ears</b> early access</span><span><b>Dice Kings</b> playtest</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Dominic Domino</b> in design</span><span><b>Magnatine</b> pre-launch</span><span><b>Songbird</b> hackathon build</span>
-      <span><b>Ears</b> early access</span><span><b>Dice Kings</b> playtest</span><span><b>Weird Beans</b> pre-launch</span><span><b>Melvor Ledger</b> alpha</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Dominic Domino</b> in design</span><span><b>Magnatine</b> pre-launch</span><span><b>Songbird</b> hackathon build</span>
+      <span><b>Ears</b> early access</span><span><b>Weird Beans</b> pre-launch</span><span><b>Dice Kings</b> playtest</span><span><b>Dominic Domino</b> in design</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Songbird</b> hackathon build</span><span><b>Melvor Ledger</b> alpha</span><span><b>Magnatine</b> pre-launch</span>
+      <span><b>Ears</b> early access</span><span><b>Weird Beans</b> pre-launch</span><span><b>Dice Kings</b> playtest</span><span><b>Dominic Domino</b> in design</span><span><b>Maple Compass</b> alpha · Windows</span><span><b>Songbird</b> hackathon build</span><span><b>Melvor Ledger</b> alpha</span><span><b>Magnatine</b> pre-launch</span>
     </div>
   </div>
 
@@ -264,13 +261,13 @@ footer .gh svg{width:22px;height:22px}
     </div>
     <ol class="rows">
       <li class="row" style="--c:#d93a1e;--ci:#fff"><a href="#ears" data-peek="ears"><span class="n mono">01</span><span class="t">Ears</span><span class="d">Lets your music agent hear your DAW.</span><span class="s mono">Audio · AI</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#e9b52c;--ci:#1a100c"><a href="#kings" data-peek="dicekings"><span class="n mono">02</span><span class="t">Dice Kings</span><span class="d">A dice battler crossed with Age of Empires.</span><span class="s mono">Strategy game</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#98dbc4;--ci:#3a0d14"><a href="#beans" data-peek="weirdbeans"><span class="n mono">03</span><span class="t">Weird Beans</span><span class="d">Crunchy Sichuan fava beans, every flavor at once.</span><span class="s mono">Snack brand</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#f2c14e;--ci:#1a1408"><a href="#melvor" data-peek="melvor2"><span class="n mono">04</span><span class="t">Melvor Ledger</span><span class="d">Paste your Melvor Idle 2 save, get your best GP/hr.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#98dbc4;--ci:#3a0d14"><a href="#beans" data-peek="weirdbeans"><span class="n mono">02</span><span class="t">Weird Beans</span><span class="d">Crunchy Sichuan fava beans, every flavor at once.</span><span class="s mono">Snack brand</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#e9b52c;--ci:#1a100c"><a href="#kings" data-peek="dicekings"><span class="n mono">03</span><span class="t">Dice Kings</span><span class="d">A dice battler crossed with Age of Empires.</span><span class="s mono">Strategy game</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#ffcf4a;--ci:#1d1442"><a href="#dominic" data-peek="dominic"><span class="n mono">04</span><span class="t">Dominic Domino</span><span class="d">Knock over everything, in order of size, until the Moon falls.</span><span class="s mono">Incremental game</span><span class="arrow">→</span></a></li>
       <li class="row" style="--c:#c4401c;--ci:#fff"><a href="#maple" data-peek="maplestory"><span class="n mono">05</span><span class="t">Maple Compass</span><span class="d">An overlay that knows where you should train next.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#ffcf4a;--ci:#1d1442"><a href="#dominic"><span class="n mono">06</span><span class="t">Dominic Domino</span><span class="d">Knock over everything, in order of size, until the Moon falls.</span><span class="s mono">Incremental game</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#ff6b35;--ci:#23201c"><a href="#magnatine" data-peek="magnatine"><span class="n mono">07</span><span class="t">Magnatine</span><span class="d">Your brain, but regulated. A supplement brand.</span><span class="s mono">Brand</span><span class="arrow">→</span></a></li>
-      <li class="row" style="--c:#b9d1ec;--ci:#0d1426"><a href="#songbird" data-peek="songbird"><span class="n mono">08</span><span class="t">Songbird</span><span class="d">Today's photos, turned into a song about today.</span><span class="s mono">Music · AI</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#b9d1ec;--ci:#0d1426"><a href="#songbird" data-peek="songbird"><span class="n mono">06</span><span class="t">Songbird</span><span class="d">Today's photos, turned into a song about today.</span><span class="s mono">Music · AI</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#f2c14e;--ci:#1a1408"><a href="#melvor" data-peek="melvor2"><span class="n mono">07</span><span class="t">Melvor Ledger</span><span class="d">Paste your Melvor Idle 2 save, get your best GP/hr.</span><span class="s mono">Game companion</span><span class="arrow">→</span></a></li>
+      <li class="row" style="--c:#ff6b35;--ci:#23201c"><a href="#magnatine" data-peek="magnatine"><span class="n mono">08</span><span class="t">Magnatine</span><span class="d">Your brain, but regulated. A supplement brand.</span><span class="s mono">Brand</span><span class="arrow">→</span></a></li>
     </ol>
   </section>
 
@@ -295,26 +292,8 @@ footer .gh svg{width:22px;height:22px}
     </div>
   </section>
 
-  <section class="proj kings" id="kings">
-    <span class="num">02 / 08</span>
-    <div class="proj-grid">
-      <div class="copy rv">
-        <span class="kicker mono">Playable playtest</span>
-        <h2 class="name">Dice Kings</h2>
-        <p class="lede">Every king swears the dice will be kind. The dice have sworn nothing. A dice battler crossed with Age of Empires: workers are dice, armies are dice, and every King breaks the rules a different way. Real physics decides every throw.</p>
-        <div class="meta"><span>Unity</span><span>Solo · hot-seat · online</span><span>8 Kings</span></div>
-        <div class="ctas">
-          <a class="btn" href="https://dice-kings.vercel.app/">Play in your browser <i>→</i></a>
-        </div>
-      </div>
-      <a class="shot rv" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings">
-        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>dice-kings.vercel.app</u></div><img src="shots/dicekings.webp" alt="Dice Kings King select: a 3D model of Arthur Pendragon in the Hall of Heroes." width="1136" height="710" loading="lazy"></div>
-      </a>
-    </div>
-  </section>
-
   <section class="proj beans" id="beans">
-    <span class="num">03 / 08</span>
+    <span class="num">02 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Pre-launch</span>
@@ -332,22 +311,38 @@ footer .gh svg{width:22px;height:22px}
     </div>
   </section>
 
-  <section class="proj melvor" id="melvor">
+  <section class="proj kings" id="kings">
+    <span class="num">03 / 08</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Playable playtest</span>
+        <h2 class="name">Dice Kings</h2>
+        <p class="lede">Every king swears the dice will be kind. The dice have sworn nothing. A dice battler crossed with Age of Empires: workers are dice, armies are dice, and every King breaks the rules a different way. Real physics decides every throw.</p>
+        <div class="meta"><span>Unity</span><span>Solo · hot-seat · online</span><span>8 Kings</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://dice-kings.vercel.app/">Play in your browser <i>→</i></a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>dice-kings.vercel.app</u></div><img src="shots/dicekings.webp" alt="Dice Kings King select: a 3D model of Arthur Pendragon in the Hall of Heroes." width="1136" height="710" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="proj dom" id="dominic">
     <span class="num">04 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
-        <span class="kicker mono">Alpha · Melvor Idle 2</span>
-        <h2 class="name">Melvor <em><i>Ledger</i></em></h2>
-        <p class="lede">Know exactly what to do next. Paste your save string and see what pays most, what to leave running, and a route to any item or level, worked out from the game's own formulas.</p>
-        <div class="meta"><span>Runs in your browser</span><span>Save never uploaded</span><span>Fan-made</span></div>
-        <div class="ctas">
-          <a class="btn" href="https://zootzootzoot.github.io/melvor2/">Import your save <i>→</i></a>
-          <a class="ghost" href="https://github.com/zootzootzoot/melvor2">Source ↗</a>
-        </div>
+        <span class="kicker mono">In design · prototype</span>
+        <h2 class="name">Dominic Domino<em>.</em></h2>
+        <blockquote>When he was six, Dominic spent all summer building the perfect domino run on the beach. The tide washed it away. <b>The Moon controls the tides.</b> He has been planning his revenge ever since.</blockquote>
+        <p class="lede">A supervillain incremental. Flick a domino the size of a grain of rice and topple everything, in order of size, in one unbroken zoom from a desk to orbit.</p>
+        <div class="meta"><span>Incremental</span><span>One continuous zoom</span><span>Unity</span></div>
+        <p class="note-s">Prototype · not public yet</p>
       </div>
-      <a class="shot rv" href="https://zootzootzoot.github.io/melvor2/" aria-label="Open Melvor Ledger">
-        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/melvor2</u></div><img src="shots/melvor2.webp" alt="Melvor Ledger home page: Know exactly what to do next." width="1280" height="800" loading="lazy"></div>
-      </a>
+      <div class="shot rv">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>dominic domino · in-engine</u></div><video id="domvid" muted loop playsinline preload="none" poster="shots/dominic-poster.webp" width="1280" height="720" aria-label="Dominic Domino gameplay: a chain of dominoes, each bigger than the last, toppling across a desk"></video></div>
+      </div>
     </div>
   </section>
 
@@ -370,40 +365,8 @@ footer .gh svg{width:22px;height:22px}
     </div>
   </section>
 
-  <section class="proj dom" id="dominic">
-    <span class="num">06 / 08</span>
-    <div class="proj-grid">
-      <div class="copy rv">
-        <span class="kicker mono">In design · prototype</span>
-        <h2 class="name">Dominic Domino<em>.</em></h2>
-        <blockquote>When he was six, Dominic spent all summer building the perfect domino run on the beach. The tide washed it away. <b>The Moon controls the tides.</b> He has been planning his revenge ever since.</blockquote>
-        <p class="lede">A supervillain incremental. Flick a domino the size of a grain of rice and topple everything, in order of size, in one unbroken zoom from a desk to orbit.</p>
-        <div class="meta"><span>Incremental</span><span>One continuous zoom</span><span>Unity</span></div>
-        <p class="note-s">Gray-box prototype · not public yet</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="proj mag" id="magnatine">
-    <span class="num">07 / 08</span>
-    <div class="proj-grid">
-      <div class="copy rv">
-        <span class="kicker mono">Brand · pre-launch</span>
-        <h2 class="name">magnatine<em>.</em></h2>
-        <p class="lede">Your brain, but regulated. A supplement brand built on one formula: five ingredients, every dose printed on the label, no caffeine and no proprietary blend. Serious formula, unserious font energy.</p>
-        <div class="meta"><span>Brand</span><span>Landing page</span><span>Formula design</span></div>
-        <div class="ctas">
-          <span class="btn off">Page coming soon</span>
-        </div>
-      </div>
-      <div class="shot rv">
-        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>magnatine</u></div><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated." width="1280" height="800" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
   <section class="proj song" id="songbird">
-    <span class="num">08 / 08</span>
+    <span class="num">06 / 08</span>
     <div class="proj-grid">
       <div class="copy rv">
         <span class="kicker mono">Meta AI hackathon</span>
@@ -418,6 +381,43 @@ footer .gh svg{width:22px;height:22px}
       <a class="shot rv" href="https://zootzootzoot.github.io/songbird/" aria-label="Open Songbird">
         <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/songbird</u></div><img src="shots/songbird.webp" alt="Songbird home page: every day has a genre." width="1280" height="800" loading="lazy"></div>
       </a>
+    </div>
+  </section>
+
+  <section class="proj melvor" id="melvor">
+    <span class="num">07 / 08</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Alpha · Melvor Idle 2</span>
+        <h2 class="name">Melvor <em><i>Ledger</i></em></h2>
+        <p class="lede">Know exactly what to do next. Paste your save string and see what pays most, what to leave running, and a route to any item or level, worked out from the game's own formulas.</p>
+        <div class="meta"><span>Runs in your browser</span><span>Save never uploaded</span><span>Fan-made</span></div>
+        <div class="ctas">
+          <a class="btn" href="https://zootzootzoot.github.io/melvor2/">Import your save <i>→</i></a>
+          <a class="ghost" href="https://github.com/zootzootzoot/melvor2">Source ↗</a>
+        </div>
+      </div>
+      <a class="shot rv" href="https://zootzootzoot.github.io/melvor2/" aria-label="Open Melvor Ledger">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>zootzootzoot.github.io/melvor2</u></div><img src="shots/melvor2.webp" alt="Melvor Ledger home page: Know exactly what to do next." width="1280" height="800" loading="lazy"></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="proj mag" id="magnatine">
+    <span class="num">08 / 08</span>
+    <div class="proj-grid">
+      <div class="copy rv">
+        <span class="kicker mono">Brand · pre-launch</span>
+        <h2 class="name">magnatine<em>.</em></h2>
+        <p class="lede">Your brain, but regulated. A supplement brand built on one formula: five ingredients, every dose printed on the label, no caffeine and no proprietary blend. Serious formula, unserious font energy.</p>
+        <div class="meta"><span>Brand</span><span>Landing page</span><span>Formula design</span></div>
+        <div class="ctas">
+          <span class="btn off">Page coming soon</span>
+        </div>
+      </div>
+      <div class="shot rv">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i><u>magnatine</u></div><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated." width="1280" height="800" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
@@ -456,6 +456,7 @@ footer .gh svg{width:22px;height:22px}
   <img data-k="songbird" src="shots/songbird.webp" alt="">
   <img data-k="dicekings" src="shots/dicekings.webp" alt="">
   <img data-k="magnatine" src="shots/magnatine.webp" alt="">
+  <img data-k="dominic" src="shots/dominic.webp" alt="">
 </div>
 
 <script>
@@ -494,6 +495,20 @@ footer .gh svg{width:22px;height:22px}
     a.addEventListener('mouseleave', () => peek.classList.remove('on'));
   });
   addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
+})();
+</script>
+<script>
+(() => {
+  const v = document.getElementById('domvid');
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // poster only
+  let loaded = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!loaded) { v.src = innerWidth < 700 ? 'shots/dominic-sm.mp4' : 'shots/dominic.mp4'; loaded = true; }
+      v.play().catch(() => {});
+    } else if (loaded) v.pause();
+  }, { rootMargin: '300px 0px' }).observe(v);
 })();
 </script>
 </body>
