@@ -5,126 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worth sharing · zootzootzoot</title>
 <meta name="description" content="Things zootzootzoot keeps sending people: The Egg, the Minecraft End Poem, Counter-Strike Is a Martial Art, and Eyes Wide Shut: Half and Half.">
+<link rel="canonical" href="https://zootzootzoot.github.io/worth-sharing/">
 <meta property="og:title" content="Worth sharing · zootzootzoot">
 <meta property="og:description" content="Things I keep sending people.">
+<meta property="og:url" content="https://zootzootzoot.github.io/worth-sharing/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zootzootzoot.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d0e">
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/read.css">
 <style>
-.head{padding:clamp(130px,18vw,210px) var(--gut) clamp(50px,7vw,90px);max-width:1500px;margin:0 auto}
-.head .kick{color:var(--mute);display:block;margin-bottom:28px}
-.head h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,190px);line-height:.85;letter-spacing:-.03em}
-.head h1 em{color:var(--hot)}
-.head p{margin-top:30px;font-size:clamp(19px,1.8vw,24px);line-height:1.45;color:var(--mute);max-width:40ch}
+.head{padding:clamp(48px,7vw,104px) var(--gut) clamp(40px,5vw,72px)}
+.head h1{font-weight:800;font-size:clamp(52px,10.5vw,168px);line-height:.92;letter-spacing:-.045em}
+.head p{margin-top:22px;font-size:clamp(19px,1.7vw,25px);line-height:1.45;color:var(--mute)}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);padding:0 var(--gut) clamp(80px,10vw,140px);max-width:1500px;margin:0 auto}
-.card{position:relative;display:flex;flex-direction:column;min-height:clamp(380px,36vw,520px);padding:clamp(26px,3vw,44px);border-radius:22px;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate;transition:transform .5s var(--ease)}
-.card:hover{transform:translateY(-4px)}
-.card .type{display:flex;justify-content:space-between;gap:12px;opacity:.75}
-.card h2{margin-top:auto;font-size:clamp(40px,4.6vw,76px);line-height:.9;letter-spacing:-.04em;font-weight:800}
-.card .by{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:12px;opacity:.75}
-.card .why{font-size:17px;line-height:1.5;margin-top:22px;max-width:44ch;opacity:.9}
-.card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.card .links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border-radius:999px;border:1px solid currentColor;transition:background .25s,color .25s}
-.card .links a.pri{background:var(--ink);color:var(--bg-solid);border-color:var(--ink)}
-.card .links a:hover{background:var(--ink);color:var(--bg-solid)}
-.card .stretch::after{content:"";position:absolute;inset:0;z-index:0}
-.card .links{position:relative;z-index:1}
+/* four pieces lying in a stack, straight onto the shelf edge */
+.stack{list-style:none;padding:0 var(--gut)}
+.piece{position:relative;isolation:isolate;overflow:hidden;width:var(--len);margin-left:var(--off);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end;min-height:clamp(250px,23vw,370px);padding:clamp(26px,3vw,46px);background:var(--sb);color:var(--sc);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.2);--focus:var(--sc)}
+.piece h2{font-size:clamp(42px,5.4vw,88px);line-height:.94;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.piece .by{margin-top:14px;font-size:18px;font-weight:600}
+.piece .kind{font-weight:600}
+.piece .why{margin-top:8px;font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:34em;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:24px}
+.links a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:1px}
+.links a.pri{padding:8px 22px;border-radius:8px;background:var(--sc);color:var(--on);text-decoration:none;transition:transform .16s var(--out)}
+.links a.pri:active{transform:scale(.97)}
+.links a:not(.pri):hover{text-decoration-thickness:2px}
 
-/* The Egg: warm, plain, a single yolk */
-.egg{--bg:#f2ede3;--bg-solid:#f2ede3;--ink:#1a1714}
-.egg::before{content:"";position:absolute;z-index:-1;right:-6%;top:-8%;width:46%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fffaf0;box-shadow:inset -18px -26px 50px rgba(0,0,0,.07),0 30px 60px -30px rgba(0,0,0,.25)}
-.egg::after{content:"";position:absolute;z-index:-1;right:9%;top:16%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd36b,#f0a21c);opacity:0;transition:opacity .6s}
-.egg:hover::after{opacity:1}
-.egg h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+/* The Egg: plain and warm. Point at it and the yolk shows. */
+.egg{--sb:#f2ede3;--sc:#1a1714;--on:#f2ede3;--len:94%;--off:2%}
+.egg h2,.poem h2{font-family:var(--serif);font-size:clamp(54px,7vw,116px)}
+.egg::before{content:"";position:absolute;z-index:-1;left:36%;top:-34%;width:27%;aspect-ratio:3/4;border-radius:50%/60% 60% 40% 40%;background:#fffaf0;box-shadow:inset -18px -26px 50px rgba(0,0,0,.07),0 30px 60px -30px rgba(0,0,0,.25)}
+.egg::after{content:"";position:absolute;z-index:-1;left:43%;top:8%;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd36b,#f0a21c);opacity:0;transition:opacity .6s}
+.egg:hover::after,.egg:focus-within::after{opacity:1}
+.poem{--sb:#02272b;--sc:#d9fbf9;--on:#02272b;--len:100%;--off:0%}
+.poem h2 span:first-child{color:#45d6d6}.poem h2 span:last-child{color:#5fe05f}
+.cs{--sb:#e8b04a;--sc:#120d04;--on:#f6d58d;--len:95%;--off:5%}
+.cs h2{font-weight:800;letter-spacing:-.04em;font-size:clamp(40px,5vw,82px)}
+.cs .hz{position:absolute;z-index:-1;left:47%;top:50%;transform:translate(-50%,-50%);font-size:clamp(150px,24vw,400px);line-height:1;color:rgba(18,13,4,.055);white-space:nowrap}
+.ews{--sb:#1a0a14;--sc:#fff;--on:#4a0e1a;--len:98%;--off:1%}
+.ews h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:0;font-size:clamp(38px,4.6vw,76px);line-height:1}
+.ews::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(124,22,38,.8) 0 50%,rgba(20,34,92,.84) 50%),url(../shots/ews-bg.webp) center/cover}
 
-/* End Poem: black, two voices */
-.poem{--bg:#000;--bg-solid:#000;--ink:#e9fbfb}
-.poem h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
-.poem h2 span:first-child{color:#36c6c6}.poem h2 span:last-child{color:#4fd14f}
-
-/* CS: lamp-lit */
-.cs{--bg:radial-gradient(80% 70% at 70% 0%,rgba(232,176,74,.28),transparent 60%),#0a0a0b;--bg-solid:#0a0a0b;--ink:#f2ede3}
-.cs .hz{position:absolute;z-index:-1;right:clamp(20px,3vw,40px);top:50%;transform:translateY(-60%);writing-mode:vertical-rl;font-size:clamp(70px,8vw,130px);font-weight:300;color:rgba(242,237,227,.07);letter-spacing:.1em}
-.cs .links a.pri{background:#e8b04a;color:#0a0a0b;border-color:#e8b04a}
-
-/* EWS: masked, red and blue */
-.ews{--bg:linear-gradient(135deg,#120507 0%,#2a0a10 50%,#0a1430 100%);--bg-solid:#120507;--ink:#f4f0ea}
-.ews h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
-.ews::before{content:"";position:absolute;z-index:-1;inset:0;background:url(../shots/ews-bg.webp) center/cover;opacity:.45;filter:saturate(1.2)}
-.ews .num{position:absolute;z-index:-1;right:clamp(26px,3vw,44px);top:clamp(56px,6vw,80px);font-family:Georgia,serif;font-size:clamp(40px,5vw,80px);color:rgba(255,255,255,.12);text-align:right;line-height:1}
-
-.mine{display:inline-block;padding:4px 8px;border-radius:6px;background:var(--hot);color:#000}
-
-@media (max-width:860px){.grid{grid-template-columns:1fr}.card{min-height:420px}}
+@media (max-width:860px){
+  .piece{grid-template-columns:minmax(0,1fr);width:auto;margin-left:0;align-content:space-between;min-height:360px}
+  .piece:nth-child(even){margin-left:10px}.piece:nth-child(odd){margin-right:10px}
+  .egg::before{left:auto;right:-8%;top:-10%;width:48%}.egg::after{left:auto;right:7%;top:8%;width:18%}
+}
 </style>
 </head>
 <body>
 <header class="bar">
-  <a class="mark" href="../">zoot<i>zootzoot</i></a>
-  <nav>
-    <a class="hide-s" href="../#index">Work</a>
+  <a class="mark" href="../">zootzootzoot</a>
+  <nav aria-label="Site">
+    <a class="hide-s" href="../#work">Work</a>
     <a href="./" aria-current="page">Worth sharing</a>
-    <a class="hide-s" href="https://github.com/zootzootzoot">GitHub ↗</a>
+    <a href="https://github.com/zootzootzoot">GitHub</a>
   </nav>
 </header>
 
 <main>
   <div class="head">
-    <span class="kick mono">zootzootzoot / worth sharing</span>
-    <h1>Worth<br><em>sharing.</em></h1>
+    <h1>Worth sharing</h1>
     <p>Things I keep sending people. Two I love, and two I made.</p>
   </div>
 
-  <div class="grid">
-    <article class="card egg" id="the-egg">
-      <div class="type mono"><span>Short story · 5 min</span><span>2009</span></div>
-      <h2>The Egg</h2>
-      <p class="by">Andy Weir</p>
-      <p class="why">A man dies and gets a short, kind explanation of what's been going on. Read it once and strangers look different afterwards.</p>
-      <div class="links">
-        <a class="pri" href="https://www.galactanet.com/oneoff/theegg_mod.html">Read it ↗</a>
-        <a href="https://www.youtube.com/watch?v=h6fcK_fRYaI">Watch Kurzgesagt's version ↗</a>
+  <ol class="stack">
+    <li class="piece egg" id="the-egg">
+      <div>
+        <h2>The Egg</h2>
+        <p class="by">Andy Weir</p>
       </div>
-    </article>
-
-    <article class="card poem">
-      <div class="type mono"><span>Poem</span><span>2011</span></div>
-      <h2><span>End</span> <span>Poem</span></h2>
-      <p class="by">Julian Gough, for Minecraft</p>
-      <p class="why">The conversation that scrolls past when you beat Minecraft: two voices talking about you while you play.</p>
-      <div class="links">
-        <a class="pri stretch" href="end-poem/">Read it here →</a>
+      <div>
+        <p class="kind">Short story, 5 min, 2009</p>
+        <p class="why">A man dies and gets a short, kind explanation of what's been going on. Read it once and strangers look different afterwards.</p>
+        <div class="links">
+          <a class="pri" href="https://www.galactanet.com/oneoff/theegg_mod.html">Read it</a>
+          <a href="https://www.youtube.com/watch?v=h6fcK_fRYaI">Watch Kurzgesagt's version</a>
+        </div>
       </div>
-    </article>
-
-    <article class="card cs">
+    </li>
+    <li class="piece poem">
+      <div>
+        <h2><span>End</span> <span>Poem</span></h2>
+        <p class="by">Julian Gough, for Minecraft</p>
+      </div>
+      <div>
+        <p class="kind">Poem, 2011</p>
+        <p class="why">The conversation that scrolls past when you beat Minecraft: two voices talking about you while you play.</p>
+        <div class="links"><a class="pri" href="end-poem/">Read it here</a></div>
+      </div>
+    </li>
+    <li class="piece cs">
       <div class="hz" aria-hidden="true">截拳道</div>
-      <div class="type mono"><span><span class="mine">Mine</span> &nbsp;Video script</span><span>2026</span></div>
-      <h2>Counter-Strike Is a Martial Art</h2>
-      <p class="by">by me</p>
-      <p class="why">Bruce Lee called his art the way of the intercepting fist. Put that in two English words. On effort, prediction, the years I cheated, and a 35-year-old who proved all of it.</p>
-      <div class="links">
-        <a class="pri stretch" href="counter-strike-is-a-martial-art/">Read the script →</a>
+      <div>
+        <h2>Counter-Strike Is a Martial Art</h2>
+        <p class="by">by me</p>
       </div>
-    </article>
-
-    <article class="card ews">
-      <div class="num" aria-hidden="true">270<br>× 2</div>
-      <div class="type mono"><span><span class="mine">Mine</span> &nbsp;Fan project</span><span>Kubrick</span></div>
-      <h2>Eyes Wide Shut: Half and Half</h2>
-      <p class="by">by me</p>
-      <p class="why">Kubrick's last film, folded in half at the gates of Somerton. A site on the theory that the film mirrors itself, with the overlay edits that show it. There's a password somewhere.</p>
-      <div class="links">
-        <a class="pri stretch" href="../ews/">Enter →</a>
+      <div>
+        <p class="kind">Video script, 2026</p>
+        <p class="why">Bruce Lee called his art the way of the intercepting fist. Put that in two English words. On effort, prediction, the years I cheated, and a 35-year-old who proved all of it.</p>
+        <div class="links"><a class="pri" href="counter-strike-is-a-martial-art/">Read the script</a></div>
       </div>
-    </article>
-  </div>
+    </li>
+    <li class="piece ews">
+      <div>
+        <h2>Eyes Wide Shut: Half and Half</h2>
+        <p class="by">by me</p>
+      </div>
+      <div>
+        <p class="kind">Fan project, Kubrick</p>
+        <p class="why">Kubrick's last film, folded in half at the gates of Somerton. A site on the theory that the film mirrors itself, with the overlay edits that show it. There's a password somewhere.</p>
+        <div class="links"><a class="pri" href="../ews/">Enter</a></div>
+      </div>
+    </li>
+  </ol>
 </main>
 
-<footer class="foot mono"><a href="../">← zootzootzoot</a><span>Worth sharing</span></footer>
+<footer class="foot"><span>© 2026 zootzootzoot</span><a href="../">Back to the projects</a></footer>
 </body>
 </html>

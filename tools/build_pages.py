@@ -22,26 +22,31 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zootzootzoot.github.io/worth-sharing/{slug}/">
+<meta property="og:image" content="https://zootzootzoot.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zootzootzoot.github.io/worth-sharing/{slug}/">
 <meta name="theme-color" content="#0d0d0e">
 <link rel="icon" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/read.css">
 <style>{css}</style>
 </head>
 <body>
 <header class="bar">
-  <a class="mark" href="../../">zoot<i>zootzoot</i></a>
-  <nav>
-    <a class="hide-s" href="../../#index">Work</a>
+  <a class="mark" href="../../">zootzootzoot</a>
+  <nav aria-label="Site">
+    <a class="hide-s" href="../../#work">Work</a>
     <a href="../">Worth sharing</a>
   </nav>
 </header>
 """
 
 FOOT = """
-<footer class="foot mono"><a href="../">← Worth sharing</a><a href="../../">zootzootzoot</a></footer>
+<footer class="foot"><a href="../../">zootzootzoot</a><a href="../">Back to Worth sharing</a></footer>
 {script}
 </body>
 </html>
@@ -73,11 +78,12 @@ def end_poem() -> str:
 
     css = """
 body{background:#000}
-.read-head h1{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(56px,10vw,120px)}
+.read-head h1{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-size:clamp(64px,12vw,148px)}
 .namer{display:flex;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap}
 .namer label{color:var(--mute)}
-.namer input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-family:var(--mono);font-size:16px;padding:6px 2px;width:220px;outline:none}
+.namer input{background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.45);color:#fff;font:inherit;font-size:18px;min-height:44px;padding:6px 2px;width:220px;outline:none;border-radius:0}
 .namer input:focus{border-bottom-color:#36c6c6}
+.namer input::placeholder{color:#8f9a9a}
 .legend{display:flex;gap:22px;margin-top:22px;color:var(--mute)}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:currentColor}
 .legend .a{color:#36c6c6}.legend .b{color:#4fd14f}
@@ -106,18 +112,17 @@ body{background:#000}
     body = f"""
 <main class="read">
   <div class="read-head">
-    <span class="kick mono">Worth sharing · Poem</span>
     <h1>End Poem</h1>
-    <p class="by">Julian Gough · written for Minecraft, 2011</p>
-    <p class="note">The conversation that scrolls past when you beat Minecraft. Two voices, talking about the player. <a href="https://en.wikipedia.org/wiki/End_Poem">The story behind it ↗</a></p>
-    <div class="namer mono"><label for="pn">Your name</label><input id="pn" placeholder="Player" maxlength="24" autocomplete="off" spellcheck="false"></div>
-    <div class="legend mono"><span class="a">First voice</span><span class="b">Second voice</span></div>
+    <p class="by">Poem by Julian Gough, written for Minecraft, 2011</p>
+    <p class="note">The conversation that scrolls past when you beat Minecraft. Two voices, talking about the player. <a href="https://en.wikipedia.org/wiki/End_Poem">The story behind it</a></p>
+    <div class="namer"><label for="pn">Your name</label><input id="pn" placeholder="Player" maxlength="24" autocomplete="off" spellcheck="false"></div>
+    <div class="legend"><span class="a">First voice</span><span class="b">Second voice</span></div>
   </div>
   <div class="poem">
 {chr(10).join(out)}
   </div>
 </main>"""
-    return HEAD.format(title="End Poem · Julian Gough", desc="The Minecraft End Poem by Julian Gough, in full. Public domain.", css=css) + body + FOOT.format(script=script)
+    return HEAD.format(slug="end-poem", title="End Poem · Julian Gough", desc="The Minecraft End Poem by Julian Gough, in full. Public domain.", css=css) + body + FOOT.format(script=script)
 
 
 # ---------------------------------------------------------------- CS script
@@ -143,45 +148,42 @@ def cs_script() -> str:
             title = line[3:].strip()
             m = re.match(r"^([IVX]+)\.\s+(.*)$", title)
             if m:
-                parts.append(f'<h2><span class="num mono">{m.group(1)}</span>{inline_md(m.group(2).title())}</h2>')
+                parts.append(f'<h2><span class="num">{m.group(1)}</span>{inline_md(m.group(2).title())}</h2>')
             else:
-                parts.append(f'<h2><span class="num mono">◦</span>{inline_md(title.title())}</h2>')
+                parts.append(f'<h2>{inline_md(title.title())}</h2>')
             continue
         if line.startswith("`[") and line.endswith("]`"):
             flush()
-            parts.append(f'<p class="dir mono">{html.escape(line[2:-2])}</p>')
+            parts.append(f'<p class="dir">{html.escape(line[2:-2])}</p>')
             continue
         para.append(line)
     flush()
 
     css = """
 body{background:radial-gradient(90vw 70vw at 50% -10%,rgba(232,176,74,.16),transparent 60%),#0a0a0b;background-attachment:fixed}
-.read{max-width:760px}
-.read-head .kick{color:#e8b04a}
 .read-head h1{text-transform:none}
 .hanzi{font-size:clamp(28px,4vw,40px);letter-spacing:.4em;color:rgba(242,237,227,.22);margin-bottom:20px;font-weight:300}
 .script{padding-bottom:120px}
-.script h2{display:flex;align-items:baseline;gap:18px;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.03em;margin:2.6em 0 1em;padding-top:1.2em;border-top:1px solid var(--line)}
-.script h2 .num{color:#e8b04a;min-width:3ch}
+.script h2{display:flex;align-items:baseline;gap:18px;font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:2.4em 0 .9em}
+.script h2 .num{color:#e8b04a;min-width:1.6em}
 .script p{font-family:var(--serif);font-size:clamp(21px,2.1vw,24px);line-height:1.55;margin-bottom:1em}
 .script p strong{font-weight:400;color:#fff;background:linear-gradient(transparent 62%,rgba(232,176,74,.35) 62%)}
-.script .dir{font-family:var(--mono);font-size:12.5px;line-height:1.7;letter-spacing:.04em;text-transform:none;color:var(--mute);border-left:2px solid rgba(232,176,74,.5);padding:4px 0 4px 16px;margin:1.4em 0}
+.script .dir{font-family:var(--mono);font-size:14px;line-height:1.7;color:var(--mute);margin:1.8em 0;padding-left:2.4em}
 .script > p:last-of-type{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,80px);letter-spacing:-.04em;line-height:1;margin-top:1em}
 """
     body = f"""
 <main class="read">
   <div class="read-head">
-    <span class="kick mono">Worth sharing · Video script</span>
     <div class="hanzi" aria-hidden="true">截拳道</div>
     <h1>Counter-Strike Is a Martial Art</h1>
-    <p class="by">A monologue, by zootzootzoot</p>
+    <p class="by">Video script. A monologue, by zootzootzoot</p>
     <p class="note">Bruce Lee called his art Jeet Kune Do: the way of the intercepting fist. Put that in two English words. This is the script for a video about the game, effort, cheating, and a 35-year-old who proved all of it. Lines in the margin are what you'd see on screen.</p>
   </div>
   <article class="script">
 {chr(10).join(parts)}
   </article>
 </main>"""
-    return HEAD.format(title="Counter-Strike Is a Martial Art", desc="Bruce Lee named his martial art the way of the intercepting fist. Put that in two English words.", css=css) + body + FOOT.format(script="")
+    return HEAD.format(slug="counter-strike-is-a-martial-art", title="Counter-Strike Is a Martial Art", desc="Bruce Lee named his martial art the way of the intercepting fist. Put that in two English words.", css=css) + body + FOOT.format(script="")
 
 
 def write(rel: str, text: str) -> None:

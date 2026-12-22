@@ -1,42 +1,42 @@
-/* Shared styles for zootzootzoot.github.io subpages */
+/* Shared styles for the pages under worth-sharing/ (the home page carries its own) */
+/* Arial set to Bricolage's width and height, so nothing jumps when the real font arrives */
+@font-face{font-family:"Bricolage Fallback";src:local("Arial"),local("Roboto"),local("Helvetica Neue");size-adjust:103.5%;ascent-override:90%;descent-override:26%;line-gap-override:0%}
 :root{
-  --night:#0d0d0e; --night-2:#161618; --cream:#f2ede3; --mute:#8d887f; --line:rgba(242,237,227,.14);
+  --night:#0d0d0e; --cream:#f2ede3; --mute:#a39d92; --line:rgba(242,237,227,.16);
   --hot:#ff5a36;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --display:"Bricolage Grotesque","Bricolage Fallback",system-ui,sans-serif;
   --serif:"Instrument Serif",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --ease:cubic-bezier(.2,.8,.2,1);
+  --out:cubic-bezier(.2,.8,.2,1);
   --gut:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--night);color:var(--cream);font-family:var(--display);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{background:var(--night);color:var(--cream);font-family:var(--display);font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+main{flex:1}
 a{color:inherit}
-img{display:block;max-width:100%}
 ::selection{background:var(--hot);color:var(--night)}
-:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--focus,var(--hot));outline-offset:4px;border-radius:4px}
 
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);mix-blend-mode:difference;color:#fff;pointer-events:none}
-.bar a{pointer-events:auto;text-decoration:none}
-.bar .mark{font-weight:800;font-size:18px;letter-spacing:-.02em}
-.bar .mark i{font-style:normal;opacity:.55}
-.bar nav{display:flex;gap:28px}
-.bar nav a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;transition:opacity .2s}
-.bar nav a:hover,.bar nav a[aria-current]{opacity:1}
-@media (max-width:600px){.bar nav{gap:16px}.bar nav .hide-s{display:none}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--gut)}
+.bar a{text-decoration:none;padding:8px 0}
+.bar .mark{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.bar nav{display:flex;gap:clamp(14px,2.4vw,34px);font-weight:500;white-space:nowrap}
+.bar nav a{text-decoration:underline transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
+.bar nav a:hover,.bar nav a[aria-current]{text-decoration-color:var(--hot)}
+@media (max-width:560px){.bar nav .hide-s{display:none}}
 
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 var(--gut);padding:24px 0 32px;border-top:1px solid var(--line);color:var(--mute)}
-.foot a{text-decoration:none}.foot a:hover{color:var(--cream)}
+/* the same orange shelf edge the home page ends on */
+.foot{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;min-height:54px;padding:4px var(--gut) calc(4px + env(safe-area-inset-bottom));background:var(--hot);color:#160a06;font-weight:600;--focus:#160a06}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* long-form reading */
-.read{max-width:720px;margin:0 auto;padding:0 var(--gut)}
-.read-head{padding:clamp(130px,18vw,200px) 0 clamp(40px,6vw,72px)}
-.read-head .kick{color:var(--mute);margin-bottom:28px;display:block}
-.read-head h1{font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.92;letter-spacing:-.045em;margin-bottom:28px}
-.read-head .by{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--mute)}
-.read-head .note{margin-top:28px;font-size:15px;line-height:1.6;color:var(--mute);max-width:56ch}
-.read-head .note a{color:var(--cream)}
+.read{width:100%;max-width:calc(680px + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.read-head{padding:clamp(56px,9vw,120px) 0 clamp(36px,5vw,64px)}
+.read-head h1{font-weight:800;font-size:clamp(44px,8vw,92px);line-height:.96;letter-spacing:-.035em;margin-bottom:22px;text-wrap:balance}
+.read-head .by{font-size:20px;color:var(--mute)}
+.read-head .note{margin-top:24px;font-size:17px;line-height:1.6;color:var(--mute);max-width:60ch;text-wrap:pretty}
+.read-head .note a{color:var(--cream);text-underline-offset:4px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
