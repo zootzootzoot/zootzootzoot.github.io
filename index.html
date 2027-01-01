@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zootzootzoot</title>
-<meta name="description" content="Projects by zootzootzoot including Ears, Baby Button, Sherwood Idle, Weird Beans, Dice Kings, Dominic Domino, Maple Compass, Songbird, Melvor Ledger, 8 Bar Club and Magnatine.">
+<meta name="description" content="Projects by zootzootzoot including Ears, Baby Button, Sherwood Idle, Foothold, Weird Beans, Dice Kings, Dominic Domino, Maple Compass, Songbird, Melvor Ledger, 8 Bar Club and Magnatine.">
 <link rel="canonical" href="https://zootzootzoot.github.io/">
 <meta property="og:title" content="zootzootzoot">
 <meta property="og:description" content="Explore the new starting lands in Sherwood Idle, let AI hear your music, or try a snack that can’t pick a flavor.">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://zootzootzoot.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Eleven project spines standing on an orange shelf above the word zootzootzoot.">
+<meta property="og:image:alt" content="Twelve project spines standing on an orange shelf above the word zootzootzoot.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- the name search engines may show instead of "github.io" -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"zootzootzoot","url":"https://zootzootzoot.github.io/"}</script>
@@ -93,7 +93,7 @@ button,.btn,.mini a{touch-action:manipulation} /* quick taps push spines, they n
   --word-size:calc((var(--full) - 2*var(--gut))/5.17);
   /* Reserve the header, shelf edge and wordmark before sizing the tallest spine. */
   --room:calc(100*var(--sh) - var(--head) - var(--space) - 54px - 1.08*var(--word-size));
-  --u:clamp(.4px,min(.0694vw,.111*var(--sh),var(--room)/456),1.7px);
+  --u:clamp(.4px,min(.064vw,.111*var(--sh),var(--room)/456),1.7px);
   position:relative;display:flex;flex-direction:column;min-height:calc(100*var(--sh));padding-top:var(--head);overflow:clip
 }
 #work{outline:0}
@@ -152,6 +152,10 @@ html:not(.js) .push{display:none}
 .c-melvor{--sb:#f0bf4c;--sc:#1a1408;--w:68;--h:428;--f:48}
 .c-club{--sb:#d5ff64;--sc:#171327;--w:72;--h:380;--f:48}
 .c-sher{--sb:linear-gradient(180deg,#1b4246,#0f262a);--sc:#f9c655;--w:69;--h:444;--f:55}
+@font-face{font-family:Anton;src:url(foothold/fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+.c-foothold{--sb:#f1ede5;--sc:#161513;--w:68;--h:396;--f:59}
+.t-foothold{font-family:Anton,Impact,sans-serif;font-weight:400!important;--ls:-.02em;letter-spacing:var(--ls);text-transform:uppercase}
+.o-peak{width:71%;height:auto}
 .c-mag{--sb:#d9c9f6;--sc:#23201c;--w:78;--h:386;--f:57}
 .t-ears{font-family:var(--archivo);font-stretch:125%;font-weight:800;--ls:-.045em;letter-spacing:var(--ls)}
 .t-ears em{font-style:normal;color:#d93a1e}
@@ -332,6 +336,9 @@ html:not(.js) .push{display:none}
 .melvor{--bg:#14161c;--ink:#efe7d6;--btn:#f0bf4c;--btn-ink:#1a1408;--radius:999px;--edge:rgba(240,191,76,.24)}
 .melvor .name em{color:#f3c463}.melvor .shot{background:#1e1e21}
 .mag{--bg:#fff4e2;--ink:#23201c;--edge:rgba(35,32,28,.2)}
+.foothold{--bg:#ff542b;--ink:#171513;--btn:#171513;--btn-ink:#f1ede5;--radius:60px;--edge:#17151333}
+.foothold .name{line-height:1.06}
+.foothold .shot img{aspect-ratio:8/5}
 .sher{--bg:#0d1f23;--ink:#eef0e6;--btn:#f9c655;--btn-ink:#14120a;--radius:7px}
 .sher .copy{position:relative;z-index:1;width:min(42%,810px);box-sizing:content-box;padding:clamp(72px,9vw,166px) 0 clamp(72px,9vw,166px) var(--side)}
 .sher .name{color:var(--btn);font-size:clamp(3.25rem,7.6vw,9rem)}
@@ -417,13 +424,14 @@ html:not(.js) .push{display:none}
   .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:26px;padding-top:10px}
   .say{order:-1;font-size:clamp(1.175rem,min(5.4vw,2.8*var(--sh)),1.75rem);max-width:21em}
   /* On a narrow shelf the spines are sized to the width instead */
-  .books{--u:min((var(--full) - 2*var(--gut))/422,max(.165*var(--sh),.7px));--uh:min(1.16*var(--u),max(.132*var(--sh),.7px));gap:calc(4*var(--u))}
+  .books{--u:min((var(--full) - 2*var(--gut))/459,max(.165*var(--sh),.7px));--uh:min(1.16*var(--u),max(.132*var(--sh),.7px));gap:calc(4*var(--u))}
   .books .book{width:calc(var(--mw)*var(--u));height:calc(var(--mh)*var(--uh))}
   .books b{font-size:calc(var(--mf)*min(var(--u),1.16*var(--uh)))} /* on a short screen the names shrink with the spines */
   .books .face{padding:calc(11*var(--u)) 0}
   .c-ears{--mw:41;--mh:262;--mf:37}.c-baby{--mw:34;--mh:292;--mf:30}.c-beans{--mw:34;--mh:300;--mf:25}.c-kings{--mw:35;--mh:278;--mf:26}
   .c-dom{--mw:33;--mh:318;--mf:25}.c-maple{--mw:33;--mh:268;--mf:27}.c-song{--mw:37;--mh:250;--mf:34}.c-melvor{--mw:33;--mh:292;--mf:26}
   .c-club{--mw:34;--mh:264;--mf:30}.c-sher{--mw:33;--mh:306;--mf:28}.c-mag{--mw:35;--mh:276;--mf:32}
+  .c-foothold{--mw:33;--mh:280;--mf:30}
   .books .o-meter{height:calc(22*var(--u));gap:calc(2.5*var(--u))}
   .books .o-meter i{width:calc(4.5*var(--u))}
   .books .o-eyes i{width:calc(13*var(--u))}.books .o-eyes i:last-child{width:calc(14.5*var(--u));margin-top:calc(-2*var(--u))}.books .o-eyes{gap:1px;margin-bottom:calc(6*var(--u))}
@@ -447,13 +455,13 @@ html:not(.js) .push{display:none}
 }
 /* Keep room beside the books for the introduction in small landscape windows. */
 @media (min-width:561px) and (max-width:900px) and (min-aspect-ratio:23/20){
-  .books{--u:min(.057vw,.111*var(--sh))}
+  .books{--u:min(.0525vw,.111*var(--sh))}
 }
 /* anything bigger that is square or taller (tablets, half a screen, a portrait monitor): same idea, full-size spines */
 @media (min-width:561px) and (max-aspect-ratio:23/20){
   .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:26px;padding-top:10px}
   .say{order:-1;font-size:clamp(1.125rem,min(4.3vw,2.95*var(--sh)),2.625rem);max-width:30em}
-  .books{--u:min((var(--full) - 2*var(--gut))/914,.08*var(--sh))}
+  .books{--u:min((var(--full) - 2*var(--gut))/992,.08*var(--sh))}
   .books .book{height:calc(var(--h)*min(.08*var(--sh),1.4*var(--u)))}
 }
 @media (max-width:900px){
@@ -466,7 +474,7 @@ html:not(.js) .push{display:none}
   .mini{right:auto;left:50%;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;gap:2px;padding:7px 10px 0;border-radius:9px;border-bottom:5px solid var(--hot);transform:translate(-50%,calc(100% + 24px))}
   .mini.on{transform:translate(-50%,0)}
   .mini:not(.up):not(:focus-within){transform:translate(-50%,calc(100% + 24px));visibility:hidden;transition:transform .3s var(--out),visibility 0s .3s}
-  .mini a{width:min(28px,(100vw - 52px)/11);height:44px;align-items:flex-end}
+  .mini a{width:min(28px,(100vw - 54px)/12);height:44px;align-items:flex-end}
   .mini a::before{width:100%;height:calc(var(--h)*.075px);border-radius:2px 2px 0 0;transition:height .3s var(--out)}
   .mini a[aria-current]::before{width:100%;height:42px}
   .mini span{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -499,6 +507,7 @@ html:not(.js) .push{display:none}
   .split{padding-bottom:0}
   .split .shot{margin-right:var(--gut);border-radius:12px 12px 0 0;border-right:1px solid var(--edge);border-bottom:0;margin-left:0}
   .split .shot img,.half .shot img{aspect-ratio:1}
+  .foothold .shot img{aspect-ratio:13/20}
   .ears .shot img{aspect-ratio:6/7}
   .maple .shot img{aspect-ratio:4/3}
   .melvor .shot img{aspect-ratio:8/9}
@@ -557,6 +566,7 @@ html:not(.js) .push{display:none}
       <li class="book c-ears"><a class="face" href="#ears" data-tag="Lets your music agent hear your DAW."><b class="t-ears">Ears<em>.</em></b><span class="orn o-meter" aria-hidden="true"><i style="--v:55%"></i><i style="--v:100%"></i><i style="--v:72%"></i><i style="--v:38%"></i><i style="--v:64%"></i></span></a></li>
       <li class="book c-baby"><a class="face" href="#baby-button" data-tag="A keyboard lock that turns your Mac into a playground."><b class="t-baby">Baby Button</b><img class="orn o-key" src="assets/baby-button.svg" alt="" width="52" height="52"></a></li>
       <li class="book c-sher"><a class="face" href="#sherwood" data-tag="Hunt wolves on foot or send your hero out on patrol."><b class="t-sher">Sherwood Idle</b><img class="orn o-crest" src="assets/sherwood.webp" alt="" width="50" height="50"></a></li>
+      <li class="book c-foothold"><a class="face" href="#foothold" data-tag="See how five minutes turn into a lost evening."><b class="t-foothold">Foothold</b><img class="orn o-peak" src="foothold/mark.svg" alt="" width="52" height="36"></a></li>
       <li class="book c-beans"><a class="face" href="#beans" data-tag="Crunchy Sichuan fava beans, every flavor at once."><span class="orn o-eyes" id="eyes" aria-hidden="true"><i></i><i></i></span><b class="t-beans">Weird Beans</b></a></li>
       <li class="book c-kings"><a class="face" href="#kings" data-tag="A dice battler crossed with Age of Empires."><b class="t-kings">Dice Kings</b><span class="orn o-die" aria-hidden="true"></span></a></li>
       <li class="book c-dom"><a class="face" href="#dominic" data-tag="Knock over everything, in order of size, until the Moon falls."><b class="t-dom">Dominic Domino</b><span class="orn o-pips" aria-hidden="true"></span></a></li>
@@ -631,6 +641,19 @@ html:not(.js) .push{display:none}
       </div>
     </div>
     <a class="scene" href="https://zootzootzoot.github.io/sherwood/play.html" aria-label="Play Sherwood Idle"><picture><source media="(max-width:560px)" srcset="shots/sherwood-phone.webp" width="1170" height="900"><img src="shots/sherwood.webp" srcset="shots/sherwood.webp 1440w, shots/sherwood-2x.webp 2880w" sizes="(max-width:900px) 100vw, 70vw" alt="A warrior faces a wolf on a wooded trail in Northbrook Vale." width="1440" height="900"></picture></a>
+  </section>
+
+  <section class="proj foothold split" id="foothold">
+    <div class="copy">
+      <h2 class="name t-foothold" translate="no">Foothold</h2>
+      <p class="lede">You sit down to watch one clip before picking up your guitar. How did it get to be midnight?</p>
+      <p class="facts">Follow one evening downhill. Pick a habit you want to change and turn your plan into a phone wallpaper.</p>
+      <div class="go">
+        <a class="btn" href="foothold/">Explore Foothold</a>
+        <a class="src" href="https://github.com/zootzootzoot/zootzootzoot.github.io/tree/main/foothold" aria-label="Source code for Foothold">Source</a>
+      </div>
+    </div>
+    <a class="shot" href="foothold/" aria-label="Open Foothold"><picture><source media="(max-width:560px)" srcset="shots/foothold-phone.webp" width="1170" height="1800"><img src="shots/foothold.webp" srcset="shots/foothold.webp 1440w, shots/foothold-2x.webp 2880w" sizes="(max-width:900px) 95vw, 56vw" alt="A hiker in a red jacket climbs a steep ridge under the title Foothold." width="1440" height="900" loading="lazy"></picture></a>
   </section>
 
   <section class="proj beans rise" id="beans">
@@ -787,6 +810,7 @@ html:not(.js) .push{display:none}
   <a class="c-ears" href="#ears"><span>Ears</span></a>
   <a class="c-baby" href="#baby-button"><span>Baby Button</span></a>
   <a class="c-sher" href="#sherwood"><span>Sherwood Idle</span></a>
+  <a class="c-foothold" href="#foothold"><span>Foothold</span></a>
   <a class="c-beans" href="#beans"><span>Weird Beans</span></a>
   <a class="c-kings" href="#kings"><span>Dice Kings</span></a>
   <a class="c-dom" href="#dominic"><span>Dominic Domino</span></a>

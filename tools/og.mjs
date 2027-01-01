@@ -20,7 +20,7 @@ const piece = (name, h2) => `
 const pictures = [
   { file: 'og.jpg', path: '', css: `
     .bar, .push { display: none !important }
-    .top { --u: .78px; padding-top: 6px; min-height: 630px }
+    .top { --u: .718px; padding-top: 6px; min-height: 630px }
     .say { font-size: 28px }
     .edge { min-height: 30px }
     .word { padding-top: .07em; font-size: 207px }
