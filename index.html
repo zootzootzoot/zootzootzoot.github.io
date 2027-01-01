@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zootzootzoot</title>
-<meta name="description" content="Projects by zootzootzoot including Ears, Baby Button, Weird Beans, Dice Kings, Dominic Domino, Maple Compass, Songbird, Melvor Ledger, 8 Bar Club, Sherwood Idle and Magnatine.">
+<meta name="description" content="Projects by zootzootzoot including Sherwood Idle, Ears, Baby Button, Weird Beans, Dice Kings, Dominic Domino, Maple Compass, Songbird, Melvor Ledger, 8 Bar Club and Magnatine.">
 <link rel="canonical" href="https://zootzootzoot.github.io/">
 <meta property="og:title" content="zootzootzoot">
-<meta property="og:description" content="Tools that let AI hear music, a playground for little hands, games about dice and dominoes, and a snack that can’t pick a flavor.">
+<meta property="og:description" content="Explore the new starting lands in Sherwood Idle, let AI hear your music, or try a snack that can’t pick a flavor.">
 <meta property="og:url" content="https://zootzootzoot.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zootzootzoot">
@@ -44,6 +44,7 @@ addEventListener('click',on);t.finished.finally(()=>setTimeout(()=>removeEventLi
 <style>
 /* stand-ins set to the real fonts' width and height, so nothing jumps when those arrive */
 @font-face{font-family:"Fraunces Fallback";font-weight:500 900;src:local("Georgia Bold"),local("Georgia-Bold"),local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");size-adjust:83%}
+@font-face{font-family:"Pirata Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:78%}
 @font-face{font-family:"Instrument Fallback";src:local("Georgia"),local("Noto Serif"),local("Times New Roman");size-adjust:75.8%;ascent-override:130.6%;descent-override:41%;line-gap-override:0%}
 @font-face{font-family:"Bricolage Fallback";src:local("Arial"),local("Roboto"),local("Helvetica Neue");size-adjust:103.5%;ascent-override:90%;descent-override:26%;line-gap-override:0%}
 @font-face{font-family:"Bricolage Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold");size-adjust:96%;ascent-override:90%;descent-override:26%;line-gap-override:0%}
@@ -80,7 +81,14 @@ button,.btn,.mini a{touch-action:manipulation} /* quick taps push spines, they n
 
 /* ---------- the shelf (first screen) ---------- */
 /* --u is one design pixel at 1440x900. Every spine is sized in it, so the shelf scales as one object. */
-.top{--u:clamp(.4px,min(.0694vw,.111*var(--sh)),1.7px);position:relative;display:flex;flex-direction:column;min-height:calc(100*var(--sh));padding-top:5rem;overflow:clip}
+.top{
+  --head:5rem;--space:clamp(10px,3*var(--sh),36px);
+  --word-size:calc((var(--full) - 2*var(--gut))/5.17);
+  /* Reserve the header, shelf edge and wordmark before sizing the tallest spine. */
+  --room:calc(100*var(--sh) - var(--head) - var(--space) - 54px - 1.08*var(--word-size));
+  --u:clamp(.4px,min(.0694vw,.111*var(--sh),var(--room)/456),1.7px);
+  position:relative;display:flex;flex-direction:column;min-height:calc(100*var(--sh));padding-top:var(--head);overflow:clip
+}
 #work{outline:0}
 .bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px var(--gut)} /* with very large text the menu drops below the name */
 .bar a{text-decoration:none;padding:8px 0}
@@ -89,9 +97,9 @@ button,.btn,.mini a{touch-action:manipulation} /* quick taps push spines, they n
 .bar nav a{text-decoration:underline transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
 @media (hover:hover){.bar nav a:hover{text-decoration-color:var(--hot)}}
 
-.stage{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4.4vw,80px);align-items:end;padding:clamp(10px,3*var(--sh),36px) var(--gut) 0}
+.stage{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4.4vw,80px);align-items:end;padding:var(--space) var(--gut) 0}
 .stage{reading-flow:grid-order} /* on tall screens the sentence sits above the shelf, so Tab and screen readers take it first there (newer Chrome and Edge) */
-.books{display:flex;align-items:flex-end;gap:calc(10*var(--u));list-style:none;position:relative;z-index:2}
+.books{display:flex;align-items:flex-end;gap:calc(10*var(--u));list-style:none;position:relative;z-index:2;transform-origin:bottom left}
 .book{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transform-origin:100% 100%;will-change:transform}
 .face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;height:100%;padding:calc(18*var(--u)) 0;background:var(--sb);color:var(--sc);text-decoration:none;border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0;overflow:hidden;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;transition:transform .28s var(--out);--focus:#fff}
 .near .face{touch-action:auto}
@@ -104,6 +112,11 @@ a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
 
 .say{align-self:start;max-width:23em;font-size:clamp(1.0625rem,min(2.05vw,3.3*var(--sh)),2.625rem);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
 .say a{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em;text-decoration-color:var(--k);transition:color .2s}
+.say .latest{--k:#f9c655;display:grid;grid-template-columns:auto auto;align-items:center;width:fit-content;gap:.12em .48em;margin-bottom:.85em;text-decoration:none;color:var(--k)}
+.latest span{grid-column:1/-1;font-size:clamp(.8125rem,.56em,1.125rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.latest b{font-size:1.6em;letter-spacing:0;line-height:1}
+.latest svg{width:.86em;transition:transform .25s var(--out)}
+@media (hover:hover){.latest:hover svg{transform:translate(.12em,.12em)}}
 @media (hover:hover){.say a:hover{color:var(--k)}}
 
 .edge{position:relative;z-index:3;margin-top:-1px;background:var(--hot);color:#160a06;min-height:54px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);font-weight:600}
@@ -116,7 +129,7 @@ a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
 .tag.on{opacity:1}
 html:not(.js) .push{display:none}
 
-.word{font-weight:800;font-size:calc((var(--full) - 2*var(--gut))/5.17);line-height:.86;letter-spacing:-.065em;font-variation-settings:"opsz" 96;white-space:nowrap;padding:.09em var(--gut) .13em;margin-left:-.03em;-webkit-user-select:none;user-select:none}
+.word{font-weight:800;font-size:var(--word-size);line-height:.86;letter-spacing:-.065em;font-optical-sizing:none;font-variation-settings:"opsz" 96;white-space:nowrap;padding:.09em var(--gut) .13em;margin-left:-.03em;-webkit-user-select:none;user-select:none}
 .word i{font-style:normal;display:inline-block}
 .word .o{color:transparent;-webkit-text-stroke:max(1.2px,.012em) var(--cream);letter-spacing:-.05em}
 .word .h{color:var(--hot)}
@@ -145,7 +158,7 @@ html:not(.js) .push{display:none}
 .t-melvor{font-family:var(--fraunces);font-weight:800!important;--ls:-.04em;letter-spacing:var(--ls)}
 .t-mag{font-family:var(--fraunces);font-weight:900!important;--ls:-.045em;letter-spacing:var(--ls);font-variation-settings:"SOFT" 100}
 .t-club{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:900!important;--ls:-.045em;letter-spacing:var(--ls);text-transform:uppercase}
-.t-sher{font-family:"Pirata One",Georgia,serif;font-weight:400!important;--ls:0}
+.t-sher{font-family:"Pirata One","Pirata Fallback",Georgia,serif;font-weight:400!important;--ls:0}
 /* The spines and the big wordmark are drawings of names: they keep their own spacing when a reader widens the text. */
 .face b{letter-spacing:var(--ls)!important;word-spacing:var(--ws,0)!important}.face b *,.word i{letter-spacing:inherit!important;word-spacing:inherit!important}
 .word{letter-spacing:-.065em!important;line-height:.86!important}.word i{line-height:inherit!important}.word .o{letter-spacing:-.05em!important}
@@ -170,6 +183,7 @@ html:not(.js) .push{display:none}
 .o-rule{width:100%;height:calc(46*var(--u));background:linear-gradient(#1a1408 calc(2*var(--u)),transparent 0) 0 0/100% calc(11*var(--u))}
 .o-key,.o-eight,.o-crest{width:72%;height:auto;aspect-ratio:1;transition:transform .45s var(--out)}
 .o-key{transform:rotate(-8deg)}
+.o-crest{border-radius:50%}
 /* point at a spine and its ornament does its job */
 .o-meter i{transform-origin:50% 100%}
 .o-die{transition:transform .55s var(--out)}
@@ -260,7 +274,7 @@ html:not(.js) .push{display:none}
 .story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);padding:clamp(44px,5vw,80px) var(--side) clamp(64px,8vw,120px)}
 .story blockquote{font-family:var(--serif);font-size:clamp(1.5625rem,2.85vw,2.875rem);line-height:1.2;letter-spacing:-.01em;text-wrap:pretty}
 .story blockquote b{font-weight:400;color:#ffcf4a}
-/* the last six sit in pairs */
+/* Four smaller projects sit in pairs. */
 .pair{display:grid;grid-template-columns:1fr 1fr}
 .half{display:flex;flex-direction:column;padding:clamp(56px,6vw,96px) clamp(20px,4.4vw,64px) 0}
 .half:first-child{padding-left:var(--side)}
@@ -311,8 +325,15 @@ html:not(.js) .push{display:none}
 .melvor{--bg:#14161c;--ink:#efe7d6;--btn:#f0bf4c;--btn-ink:#1a1408;--radius:999px;--edge:rgba(240,191,76,.24)}
 .melvor .name em{color:#f3c463}.melvor .shot{background:#1e1e21}
 .mag{--bg:#fff4e2;--ink:#23201c;--edge:rgba(35,32,28,.2)}
-.sher{--bg:#0d1f23;--ink:#eef0e6;--btn:#f0c05a;--btn-ink:#14120a;--radius:7px;--edge:rgba(191,227,220,.2)}
-.sher .name{color:#f9c655}
+.sher{--bg:#0d1f23;--ink:#eef0e6;--btn:#f9c655;--btn-ink:#14120a;--radius:7px}
+.sher .copy{position:relative;z-index:1;width:min(42%,810px);box-sizing:content-box;padding:clamp(72px,9vw,166px) 0 clamp(72px,9vw,166px) var(--side)}
+.sher .name{color:var(--btn);font-size:clamp(3.25rem,7.6vw,9rem)}
+.sher .lede{max-width:24em}
+.sher .scene{position:absolute;inset:0 0 0 30%;display:block}
+.scene img{width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#0002 17%,#000 48%)}
+.scene:focus-visible{outline-offset:-8px}
+.mag .name{font-size:clamp(2.875rem,6.3vw,7.25rem)}
+.mag .shot img{aspect-ratio:16/10}
 .club{--bg:#21163b;--ink:#f4f4ed;--btn:#d5ff64;--btn-ink:#171327;--edge:#644c87}
 .club .name{color:var(--btn)}
 .club .go[hidden]{display:none}
@@ -386,8 +407,8 @@ html:not(.js) .push{display:none}
 /* ---------- smaller screens ---------- */
 /* phones, and any window zoomed in until it is as narrow as one: the sentence goes above the shelf */
 @media (max-width:560px){
-  .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:32px;padding-top:10px}
-  .say{order:-1;font-size:clamp(1.3125rem,5.7vw,2.125rem);max-width:19em}
+  .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:26px;padding-top:10px}
+  .say{order:-1;font-size:clamp(1.175rem,min(5.4vw,2.8*var(--sh)),1.75rem);max-width:21em}
   /* On a narrow shelf the spines are sized to the width instead */
   .books{--u:min((var(--full) - 2*var(--gut))/422,max(.165*var(--sh),.7px));--uh:min(1.16*var(--u),max(.132*var(--sh),.7px));gap:calc(4*var(--u))}
   .books .book{width:calc(var(--mw)*var(--u));height:calc(var(--mh)*var(--uh))}
@@ -395,8 +416,9 @@ html:not(.js) .push{display:none}
   .books .face{padding:calc(11*var(--u)) 0}
   .c-ears{--mw:41;--mh:262;--mf:37}.c-baby{--mw:34;--mh:292;--mf:30}.c-beans{--mw:34;--mh:300;--mf:25}.c-kings{--mw:35;--mh:278;--mf:26}
   .c-dom{--mw:33;--mh:318;--mf:25}.c-maple{--mw:33;--mh:268;--mf:27}.c-song{--mw:37;--mh:250;--mf:34}.c-melvor{--mw:33;--mh:292;--mf:26}
-  .c-club{--mw:34;--mh:264;--mf:30}.c-sher{--mw:33;--mh:306;--mf:30}.c-mag{--mw:35;--mh:276;--mf:32}
-  .books .o-meter{transform:scale(.62);transform-origin:50% 100%}
+  .c-club{--mw:34;--mh:264;--mf:30}.c-sher{--mw:33;--mh:306;--mf:28}.c-mag{--mw:35;--mh:276;--mf:32}
+  .books .o-meter{height:calc(22*var(--u));gap:calc(2.5*var(--u))}
+  .books .o-meter i{width:calc(4.5*var(--u))}
   .books .o-eyes i{width:calc(13*var(--u))}.books .o-eyes i:last-child{width:calc(14.5*var(--u));margin-top:calc(-2*var(--u))}.books .o-eyes{gap:1px;margin-bottom:calc(6*var(--u))}
   .books .o-die{width:calc(22*var(--u));border-radius:calc(5*var(--u))}
   .books .o-pips{height:calc(52*var(--u));margin-bottom:calc(-6*var(--u));--p:calc(3*var(--u));background:
@@ -408,9 +430,13 @@ html:not(.js) .push{display:none}
   .books .c-mag .face{padding-top:calc(28*var(--u))!important}
 }
 /* short phones: close the gaps so the button is on the first screen */
-@media (max-width:560px) and (max-height:600px){
+@media (max-width:560px) and (max-height:740px){
+  .top{--head:3.5rem}
+  .bar{padding-block:8px}
   .stage{row-gap:16px;padding-top:4px}
-  .say{font-size:clamp(1.125rem,5.3vw,1.3125rem)}
+  .say{font-size:clamp(1.0625rem,4.9vw,1.25rem)}
+  .say .latest{margin-bottom:.6em}
+  .books{--uh:min(1.16*var(--u),max(.119*var(--sh),.65px))}
 }
 /* Keep room beside the books for the introduction in small landscape windows. */
 @media (min-width:561px) and (max-width:900px) and (min-aspect-ratio:23/20){
@@ -418,13 +444,18 @@ html:not(.js) .push{display:none}
 }
 /* anything bigger that is square or taller (tablets, half a screen, a portrait monitor): same idea, full-size spines */
 @media (min-width:561px) and (max-aspect-ratio:23/20){
-  .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:32px;padding-top:10px}
-  .say{order:-1;font-size:min(4.6vw,3.3*var(--sh));max-width:30em}
-  .books{--u:min((var(--full) - 2*var(--gut))/914,.09*var(--sh))}
-  .books .book{height:calc(var(--h)*min(.09*var(--sh),1.4*var(--u)))}
+  .stage{grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:26px;padding-top:10px}
+  .say{order:-1;font-size:clamp(1.125rem,min(4.3vw,2.95*var(--sh)),2.625rem);max-width:30em}
+  .books{--u:min((var(--full) - 2*var(--gut))/914,.08*var(--sh))}
+  .books .book{height:calc(var(--h)*min(.08*var(--sh),1.4*var(--u)))}
 }
 @media (max-width:900px){
   .tag{display:none}
+  .sher .copy{width:auto;padding:clamp(56px,8vw,72px) var(--gut) 0}
+  .sher .name{font-size:clamp(3.25rem,14vw,6rem)}
+  .sher .lede{max-width:36em}
+  .sher .scene{position:relative;inset:auto}
+  .scene img{height:auto;mask-image:linear-gradient(transparent,#000 32%)}
   .mini{right:auto;left:50%;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;gap:2px;padding:7px 10px 0;border-radius:9px;border-bottom:5px solid var(--hot);transform:translate(-50%,calc(100% + 24px))}
   .mini.on{transform:translate(-50%,0)}
   .mini:not(.up):not(:focus-within){transform:translate(-50%,calc(100% + 24px));visibility:hidden;transition:transform .3s var(--out),visibility 0s .3s}
@@ -461,11 +492,15 @@ html:not(.js) .push{display:none}
   .split{padding-bottom:0}
   .split .shot{margin-right:var(--gut);border-radius:12px 12px 0 0;border-right:1px solid var(--edge);border-bottom:0;margin-left:0}
   .split .shot img,.half .shot img{aspect-ratio:1}
+  .ears .shot img{aspect-ratio:6/7}
+  .maple .shot img{aspect-ratio:4/3}
+  .melvor .shot img{aspect-ratio:8/9}
   .baby .shot img{aspect-ratio:17/14}
   .crate div{gap:7px;padding:0 10px}.now{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 }
-@media (max-width:350px){
+@media (max-width:380px){
   .bar .mark{font-size:1.0625rem}.bar nav{gap:0 11px;font-size:.9375rem}
+  .go{column-gap:14px;font-size:1rem}.go .btn{padding-inline:16px}
   .ab button{padding:0 11px}.ab .play{width:44px}
 }
 /* Windows high contrast drops background colours, so shapes need outlines */
@@ -512,6 +547,7 @@ html:not(.js) .push{display:none}
 <div class="top">
   <div class="stage" id="index">
     <ol class="books" translate="no" id="books" aria-label="Projects">
+      <li class="book c-sher"><a class="face" href="#sherwood" data-tag="Hunt wolves on foot or send your hero out on patrol."><b class="t-sher">Sherwood Idle</b><img class="orn o-crest" src="assets/sherwood.webp" alt="" width="50" height="50"></a></li>
       <li class="book c-ears"><a class="face" href="#ears" data-tag="Lets your music agent hear your DAW."><b class="t-ears">Ears<em>.</em></b><span class="orn o-meter" aria-hidden="true"><i style="--v:55%"></i><i style="--v:100%"></i><i style="--v:72%"></i><i style="--v:38%"></i><i style="--v:64%"></i></span></a></li>
       <li class="book c-baby"><a class="face" href="#baby-button" data-tag="A keyboard lock that turns your Mac into a playground."><b class="t-baby">Baby Button</b><img class="orn o-key" src="assets/baby-button.svg" alt="" width="52" height="52"></a></li>
       <li class="book c-beans"><a class="face" href="#beans" data-tag="Crunchy Sichuan fava beans, every flavor at once."><span class="orn o-eyes" id="eyes" aria-hidden="true"><i></i><i></i></span><b class="t-beans">Weird Beans</b></a></li>
@@ -521,10 +557,15 @@ html:not(.js) .push{display:none}
       <li class="book c-song"><a class="face" href="#songbird" data-tag="Today’s photos, turned into a song about today."><b class="t-song">songbird</b></a></li>
       <li class="book c-melvor"><a class="face" href="#melvor" data-tag="Paste your Melvor Idle&nbsp;2 save, get your best GP/hr."><b class="t-melvor">Melvor Ledger</b><span class="orn o-rule" aria-hidden="true"></span></a></li>
       <li class="book c-club"><a class="face" href="#roblox-daw" data-tag="A DAW you can walk through in Roblox."><b class="t-club">8 Bar Club</b><svg class="orn o-eight" viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="6.6" fill="none" d="M31 11C31 -1 10 2 10 12S32 18 30 29C28 40 6 38 9 27S31 22 31 11Z"/></svg></a></li>
-      <li class="book c-sher"><a class="face" href="#sherwood" data-tag="An idle RPG where the hardest part is getting the loot home."><b class="t-sher">Sherwood Idle</b><img class="orn o-crest" src="assets/sherwood.webp" alt="" width="50" height="50"></a></li>
       <li class="book c-mag"><a class="face" href="#magnatine" data-tag="Your brain, but regulated. A supplement brand."><span class="o-cap" aria-hidden="true"></span><b class="t-mag">magnatine<em>.</em></b></a></li>
     </ol>
-    <p class="say">I build things and put them on the internet. Tools that let AI <a href="#ears" style="--k:#ff5a36">hear music</a>, a playground for <a href="#baby-button" style="--k:#ffcf59">little hands</a>, games about <a href="#kings" style="--k:#f4c451">dice</a> and <a href="#dominic" style="--k:#8d6bff">dominoes</a>, companions that <a href="#maple" style="--k:#f0bf4c">do the math</a>, and a snack that <a href="#beans" style="--k:#9ddcc4">can’t pick a flavor</a>.</p>
+    <div class="say">
+      <a class="latest" href="#sherwood"><span>Just updated</span>
+        <b class="t-sher" translate="no">Sherwood Idle</b>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg>
+      </a>
+      <p>I build tools that let AI <a href="#ears" style="--k:#ff5a36">hear music</a>, toys for <a href="#baby-button" style="--k:#ffcf59">little hands</a>, games about <a href="#kings" style="--k:#f4c451">dice</a> and <a href="#dominic" style="--k:#8d6bff">dominoes</a>, companions that <a href="#maple" style="--k:#f0bf4c">do the math</a>, and a snack that <a href="#beans" style="--k:#9ddcc4">can’t pick a flavor</a>.</p>
+    </div>
   </div>
 
   <div class="edge">
@@ -536,6 +577,20 @@ html:not(.js) .push{display:none}
 
 <div id="work" tabindex="-1">
   <div id="projects">
+
+  <section class="proj sher" id="sherwood">
+    <div class="copy">
+      <h2 class="name t-sher" translate="no">Sherwood Idle</h2>
+      <p class="lede">Track wolves through the newly painted meadows of Elmwood Vale. Once you’ve mastered the route on foot, your hero can patrol it while you’re away.</p>
+      <p class="facts"><strong>Solo preview.</strong> An idle RPG that saves in your browser.</p>
+      <div class="go">
+        <a class="btn" href="https://zootzootzoot.github.io/sherwood/play.html">Play free</a>
+        <a class="src" href="https://zootzootzoot.github.io/sherwood/">Game guide</a>
+        <a class="src" href="https://github.com/zootzootzoot/sherwood" aria-label="Source code for Sherwood Idle">Source</a>
+      </div>
+    </div>
+    <a class="scene" href="https://zootzootzoot.github.io/sherwood/play.html" aria-label="Play Sherwood Idle"><picture><source media="(max-width:560px)" srcset="shots/sherwood-phone.webp" width="1170" height="900"><img src="shots/sherwood.webp" srcset="shots/sherwood.webp 1440w, shots/sherwood-2x.webp 2880w" sizes="(max-width:900px) 100vw, 70vw" alt="A warrior faces a wolf on a wooded trail in Northbrook Vale." width="1440" height="900"></picture></a>
+  </section>
 
   <section class="proj ears split" id="ears">
     <div class="copy">
@@ -677,29 +732,14 @@ html:not(.js) .push{display:none}
     </section>
   </div>
 
-  <div class="pair">
-    <section class="proj sher half" id="sherwood">
-      <div class="copy">
-        <h2 class="name t-sher" translate="no">Sherwood Idle</h2>
-        <p class="lede">Send your rogue into Dead Man’s Mine overnight. In the morning, the sword you’ve been chasing finally drops. Do you spend your Homestone’s eight-hour cooldown or risk the walk home?</p>
-        <p class="facts"><strong>Free solo preview.</strong> An idle RPG that saves in your browser.</p>
-        <div class="go">
-          <a class="btn" href="https://zootzootzoot.github.io/sherwood/play.html">Play in your browser</a>
-          <a class="src" href="https://github.com/zootzootzoot/sherwood" aria-label="Source code for Sherwood Idle">Source</a>
-        </div>
-      </div>
-      <a class="shot" href="https://zootzootzoot.github.io/sherwood/" aria-label="Explore Sherwood Idle"><picture><source media="(max-width:560px)" srcset="shots/sherwood-phone.webp" width="1170" height="1464"><img src="shots/sherwood.webp" srcset="shots/sherwood.webp 1440w, shots/sherwood-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Sherwood Idle home page" width="1440" height="900" loading="lazy"></picture></a>
-    </section>
-
-    <section class="proj mag half" id="magnatine">
-      <div class="copy">
-        <h2 class="name t-mag" translate="no">magnatine<em>.</em></h2>
-        <p class="lede">Your brain, but regulated. A supplement brand built on one formula: five ingredients, every dose printed on the label, no caffeine and no proprietary blend. Serious formula, unserious font energy.</p>
-        <p class="facts"><strong>Pre-launch, page coming soon.</strong> Brand, landing page and formula design.</p>
-      </div>
-      <div class="shot"><picture><source media="(max-width:560px)" srcset="shots/magnatine-phone.webp" width="1084" height="1084"><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated" width="1280" height="800" loading="lazy"></picture></div>
-    </section>
-  </div>
+  <section class="proj mag split" id="magnatine">
+    <div class="copy">
+      <h2 class="name t-mag" translate="no">magnatine<em>.</em></h2>
+      <p class="lede">Your brain, but regulated. A supplement brand built on one formula: five ingredients, every dose printed on the label, no caffeine and no proprietary blend. Serious formula, unserious font energy.</p>
+      <p class="facts"><strong>Pre-launch, page coming soon.</strong> Brand, landing page and formula design.</p>
+    </div>
+    <div class="shot"><picture><source media="(max-width:560px)" srcset="shots/magnatine-phone.webp" width="1084" height="1084"><img src="shots/magnatine.webp" alt="Magnatine landing page: your brain, but regulated" width="1280" height="800" loading="lazy"></picture></div>
+  </section>
 
   </div>
 
@@ -737,6 +777,7 @@ html:not(.js) .push{display:none}
 </footer>
 
 <nav class="mini" translate="no" id="mini" aria-label="Jump to a project">
+  <a class="c-sher" href="#sherwood"><span>Sherwood Idle</span></a>
   <a class="c-ears" href="#ears"><span>Ears</span></a>
   <a class="c-baby" href="#baby-button"><span>Baby Button</span></a>
   <a class="c-beans" href="#beans"><span>Weird Beans</span></a>
@@ -746,7 +787,6 @@ html:not(.js) .push{display:none}
   <a class="c-song" href="#songbird"><span>Songbird</span></a>
   <a class="c-melvor" href="#melvor"><span>Melvor Ledger</span></a>
   <a class="c-club" href="#roblox-daw"><span>8 Bar Club · Roblox DAW</span></a>
-  <a class="c-sher" href="#sherwood"><span>Sherwood Idle</span></a>
   <a class="c-mag" href="#magnatine"><span>Magnatine</span></a>
 </nav>
 

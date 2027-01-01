@@ -11,12 +11,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const BASE = 'https://zootzootzoot.github.io/';
 const SITES = ['ears', 'baby-button', 'weirdbeans', 'maplestory', 'songbird', 'melvor2', 'sherwood'];
-const siteUrl = site => site === 'baby-button' ? 'https://getbabybutton.com/' : `${BASE}${site}/`;
+const siteUrl = site => site === 'baby-button' ? 'https://getbabybutton.com/' :
+  site === 'sherwood' ? `${BASE}sherwood/play.html` : `${BASE}${site}/`;
 const STATE = 'shots/sites.json';
-// The phone layouts start without the toys or the jars. Crop the wide shots (2880 x 1800) instead.
+// Keep the toys, jars and first hunt in view on phones. Crop the wide shots (2880 x 1800).
 const CLOSEUP = {
   'baby-button': { left: 1140, top: 164, width: 1700, height: 1400 },
-  weirdbeans: { left: 640, top: 160, width: 1600, height: 1640 }
+  weirdbeans: { left: 640, top: 160, width: 1600, height: 1640 },
+  sherwood: { left: 270, top: 0, width: 2340, height: 1800 }
 };
 const files = site => ['', '-2x', '-phone'].map(end => `shots/${site}${end}.webp`);
 
@@ -53,6 +55,47 @@ const { default: sharp } = await import('sharp');
 const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--hide-scrollbars'] });
 let failed = 0;
 
+// Use a fresh solo save and the game's manual frame controls to photograph the
+// first clearing. Fail before writing any pictures if the game changes under us.
+async function firstHunt(page) {
+  await page.waitForSelector('#intro.mk');
+  await page.evaluate(() => {
+    if (!WI.stage.on) throw new Error('Sherwood needs WebGL');
+    WI.stage.manual = true;
+    WI.stage.hour = 18.3;
+  });
+  for (const choice of ['f:A', 'race:human', 'cls:warrior']) {
+    await page.click(`[data-a=mk][data-v="${choice}"]`);
+  }
+  await page.fill('#mkname', 'Rowan');
+  await page.click('[data-a=create]');
+  await page.click('[data-a=firstHunt]');
+  await page.waitForFunction(() => !!WI.ui.c?.trip);
+  await page.evaluate(async () => {
+    const { ui, stage, explore } = WI;
+    if (!await DemoBodies.request(DemoBodies.id(ui.c))) throw new Error('Warrior model unavailable');
+    WI.advance(ui.c, 7);
+    ui.stage();
+    ui.paint(1);
+    Object.assign(explore.view(ui.c), { cameraYaw: .35, cameraPitch: .135, cameraZoom: 1.65 });
+    stage.draw(.05);
+  });
+  await page.waitForSelector('#fieldPad');
+  await page.waitForLoadState('networkidle');
+  await page.addStyleTag({ content: 'body > :not(#view) { visibility: hidden !important }' });
+  await page.evaluate(() => {
+    // Step the animation without rendering ten full frames in software on CI.
+    const { stage } = WI, { post } = stage.debug, render = post.render;
+    try {
+      post.render = () => {};
+      for (let i = 0; i < 9; i++) stage.draw(.05);
+    } finally {
+      post.render = render;
+    }
+    stage.draw(.05);
+  });
+}
+
 async function photograph(site, options) {
   const page = await browser.newPage({ deviceScaleFactor: 2, ...options });
   // A picture, font or stylesheet lost on the way would leave a hole in the shot until the site's next deploy.
@@ -64,10 +107,12 @@ async function photograph(site, options) {
   page.on('requestfailed', r => { if (matters(r) && r.failure()?.errorText !== 'net::ERR_ABORTED') lost.push(r.url()); });
   page.on('response', r => { if (matters(r.request()) && r.status() >= 500) lost.push(r.url()); });
   try {
+    if (site === 'sherwood') await page.addInitScript(() => localStorage.setItem('sherwood.sound', ''));
     const res = await page.goto(siteUrl(site), { waitUntil: 'load', timeout: 60000 });
     if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(5000); // let intro animations finish
+    if (site === 'sherwood') await firstHunt(page);
+    else await page.waitForTimeout(5000); // let intro animations finish
     const png = await page.screenshot({ timeout: 60000 });
     if (lost.length) throw new Error(`${lost.length} file(s) didn't load, first ${lost[0]}`);
     const { channels } = await sharp(png).stats();

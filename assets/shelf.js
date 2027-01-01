@@ -6,6 +6,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduce = motion.matches;
   const box = document.getElementById('books');
+  const intro = document.querySelector('.say');
   const push = document.getElementById('push');
   const label = push.querySelector('span');
   const els = [...box.querySelectorAll('.book')];
@@ -24,6 +25,11 @@
       return { el, w, h, x: foot, foot, skid: end ? Math.max(0, Math.min(h * .34, room - foot - h - 24)) : 0, th: books[i]?.th || 0, om: books[i]?.om || 0 };
     });
     books.room = room;
+    // On wide screens the introduction shares the shelf. Keep its links clear
+    // even when the last spine lands flat. On phones it sits above the books.
+    const text = intro.getBoundingClientRect();
+    books.left = left;
+    books.space = text.left > left ? text.left - left - 20 : 0;
     books.forEach(slide);
   }
   const slide = b => { b.foot = b.x + b.skid * Math.max(0, b.th / FLAT) ** 1.5; };
@@ -94,10 +100,16 @@
     return moving;
   }
 
-  const paint = () => books.forEach(b => {
-    b.el.style.transformOrigin = dir > 0 ? '100% 100%' : '0 100%';
-    b.el.style.transform = b.th ? `translateX(${(dir * (b.foot - b.x)).toFixed(1)}px) rotate(${(dir * b.th).toFixed(4)}rad)` : '';
-  });
+  function paint() {
+    let right = 0;
+    for (const b of books) {
+      b.el.style.transformOrigin = dir > 0 ? '100% 100%' : '0 100%';
+      b.el.style.transform = b.th ? `translateX(${(dir * (b.foot - b.x)).toFixed(1)}px) rotate(${(dir * b.th).toFixed(4)}rad)` : '';
+      right = Math.max(right, b.foot + b.h * Math.sin(b.th));
+    }
+    const width = right - books.left;
+    box.style.transform = dir > 0 && books.space > 0 && width > books.space ? `scale(${books.space / width})` : '';
+  }
   // A spine slamming flat knocks the big name underneath, nearest part first.
   const zoots = [...document.querySelectorAll('.word i')];
   function thud() {
