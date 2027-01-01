@@ -1,4 +1,4 @@
-// The home page shelf: eight spines that fall like dominoes and get back up.
+// The home page shelf: spines that fall like dominoes and get back up.
 // Everything here is extra. Without it the spines are plain links that stand still.
 (() => {
   if (window.shelfUp) return; // the page may start this script twice when the font service hangs
@@ -280,6 +280,28 @@
   });
 
   let hush = () => {}; // whatever is playing sound stops when something else starts
+
+  // 8 Bar Club plays on request. Keep the button in sync with the native video controls.
+  const club = document.getElementById('clubvid');
+  if (club) {
+    const button = document.querySelector('[aria-controls="clubvid"]');
+    const quiet = () => club.pause();
+    const playLabel = button.textContent;
+    button.parentElement.hidden = false;
+    button.addEventListener('click', () => {
+      if (!club.paused) return quiet();
+      club.scrollIntoView({ block: 'nearest' });
+      club.play().catch(() => club.focus());
+    });
+    club.addEventListener('play', () => {
+      if (hush !== quiet) hush();
+      hush = quiet;
+      button.textContent = 'Pause demo';
+    });
+    club.addEventListener('pause', () => { button.textContent = playLabel; });
+    new IntersectionObserver(es => { if (!newest(es)) quiet(); }).observe(club);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
+  }
 
   // Hear Ears: the same mix before and after, always running side by side, so flipping between them is instant. Nothing loads until someone presses.
   const hear = document.getElementById('hear'), Sound = window.AudioContext;

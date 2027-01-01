@@ -10,22 +10,24 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const BASE = 'https://zootzootzoot.github.io/';
-const SITES = ['ears', 'weirdbeans', 'maplestory', 'songbird', 'melvor2'];
+const SITES = ['ears', 'baby-button', 'weirdbeans', 'maplestory', 'songbird', 'melvor2', 'sherwood'];
+const siteUrl = site => site === 'baby-button' ? 'https://getbabybutton.com/' : `${BASE}${site}/`;
 const STATE = 'shots/sites.json';
-// Weird Beans' phone layout starts without its jars, so phones get the headline and the jars instead.
-// Measured on the 2880 x 1800 picture, as wide as it goes before the text beside the jars creeps in.
-// Look at it again if that site's opening changes.
-const CLOSEUP = { weirdbeans: { left: 640, top: 160, width: 1600, height: 1640 } };
+// The phone layouts start without the toys or the jars. Crop the wide shots (2880 x 1800) instead.
+const CLOSEUP = {
+  'baby-button': { left: 1140, top: 164, width: 1700, height: 1400 },
+  weirdbeans: { left: 640, top: 160, width: 1600, height: 1640 }
+};
 const files = site => ['', '-2x', '-phone'].map(end => `shots/${site}${end}.webp`);
 
 const args = process.argv.slice(2);
 const state = JSON.parse(await readFile(STATE, 'utf8').catch(() => '{}'));
 
-// GitHub Pages stamps every file with the deploy time, so this moves on any redeploy.
+// GitHub Pages stamps every file with the deploy time. Baby Button's host sends an ETag instead.
 async function deployedAt(site) {
-  const r = await fetch(`${BASE}${site}/`, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  const r = await fetch(siteUrl(site), { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.headers.get('last-modified');
+  return r.headers.get('last-modified') || r.headers.get('etag');
 }
 
 const named = args.filter(a => !a.startsWith('--'));
@@ -56,11 +58,13 @@ async function photograph(site, options) {
   // A picture, font or stylesheet lost on the way would leave a hole in the shot until the site's next deploy.
   // Only passing trouble counts: a file that is simply missing (404) would be missing tomorrow too.
   const lost = [];
-  const matters = r => ['stylesheet', 'script', 'font', 'image'].includes(r.resourceType());
+  // The storefront blocks Cloudflare's analytics beacon. Its absence doesn't change the page.
+  const matters = r => ['stylesheet', 'script', 'font', 'image'].includes(r.resourceType())
+    && !r.url().startsWith('https://static.cloudflareinsights.com/beacon.min.js');
   page.on('requestfailed', r => { if (matters(r) && r.failure()?.errorText !== 'net::ERR_ABORTED') lost.push(r.url()); });
   page.on('response', r => { if (matters(r.request()) && r.status() >= 500) lost.push(r.url()); });
   try {
-    const res = await page.goto(`${BASE}${site}/`, { waitUntil: 'load', timeout: 60000 });
+    const res = await page.goto(siteUrl(site), { waitUntil: 'load', timeout: 60000 });
     if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(5000); // let intro animations finish
@@ -79,7 +83,8 @@ for (const { site, at } of todo) {
   try {
     // GitHub stops the job at 10 minutes, before anything is saved. If sites hang, leave the rest for tomorrow.
     if (performance.now() > 270000) throw new Error('out of time');
-    const wide = await photograph(site, { viewport: { width: 1440, height: 900 } });
+    // Keep Baby Button on the xylophone instead of catching its demo between toys.
+    const wide = await photograph(site, { viewport: { width: 1440, height: 900 }, reducedMotion: site === 'baby-button' ? 'reduce' : 'no-preference' });
     const phone = CLOSEUP[site] ? wide : await photograph(site, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
     // Nothing is written until every picture is in, so a site never ends up half updated.
     const [one, two, small] = await Promise.all([
