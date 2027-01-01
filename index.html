@@ -37,7 +37,14 @@ if(stuck&&document.querySelector('script[src*=shelf]'))document.head.append(Obje
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Pirata+One&text=Baby%20ButtonSherwoodIdle&display=swap">
 <!-- Chrome and Edge: fetch a page's HTML while the pointer rests on its link, or a finger is still down on it -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#']"}}]},"eagerness":"moderate"}]}</script>
-<script>/* A click while one page is still turning into the next lands on nothing. Finish the turn, then click what is under the pointer. */
+<script>
+/* Project sites share this origin but don't participate in the Worth sharing transition. */
+addEventListener('pageswap',({viewTransition,activation})=>{
+  if(!viewTransition || !activation?.entry?.url)return;
+  const path=new URL(activation.entry.url).pathname;
+  if(path!=='/' && !path.startsWith('/worth-sharing/'))viewTransition.skipTransition();
+});
+/* A click while one page is still turning into the next lands on nothing. Finish the turn, then click what is under the pointer. */
 addEventListener('pagereveal',({viewTransition:t})=>{if(!t)return;const on=e=>{if(e.target!==document.documentElement||e.ctrlKey||e.metaKey||e.shiftKey)return;
 t.skipTransition();t.finished.then(()=>document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button')?.click())};
 addEventListener('click',on);t.finished.finally(()=>setTimeout(()=>removeEventListener('click',on),500))})</script>
