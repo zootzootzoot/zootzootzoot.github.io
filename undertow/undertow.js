@@ -8,7 +8,7 @@ import {marionette} from './marionette.js';
 import {motes,group} from './casting.js';
 import {machine} from './machine.js';
 import {shore} from './shore.js';
-import {controls} from './controls.js';
+import {controls} from './controls.js?v=3';
 
 const canvas=document.querySelector('canvas');
 const stage=document.querySelector('main');

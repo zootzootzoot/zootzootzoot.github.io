@@ -59,7 +59,10 @@ export function controls(stage,reduced){
     held=null;stage.classList.remove('holding');
     if(scrubbing){scrubbing=false;sync(true)}
   }
-  sound.addEventListener('click',()=>{
+  sound.addEventListener('click',event=>{
+    // After a pointer click, Space belongs to the scene again.
+    // Keep focus for people using Tab and Enter to operate this button.
+    if(event.detail>0)sound.blur();
     listening=!listening;
     sound.title=listening?'Mute':'Sound';
     if(listening&&paused&&t===0)paused=false;
