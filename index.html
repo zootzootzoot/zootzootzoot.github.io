@@ -117,13 +117,16 @@ a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
 .orn{flex:none;display:block}
 .c-beans .face{justify-content:flex-start}
 
-.say{align-self:start;max-width:23em;font-size:clamp(1.0625rem,min(2.05vw,3.3*var(--sh)),2.625rem);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
+.say{align-self:start;max-width:23em;font-size:clamp(1.0625rem,min(1.9vw,3.3*var(--sh)),2.625rem);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
 .say a{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em;text-decoration-color:var(--k);transition:color .2s}
-.say .latest{--k:#f9c655;display:grid;grid-template-columns:auto auto;align-items:center;width:fit-content;gap:.12em .48em;margin-bottom:.85em;text-decoration:none;color:var(--k)}
-.latest span{grid-column:1/-1;font-size:clamp(.8125rem,.56em,1.125rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
-.latest b{font-size:1.6em;letter-spacing:0;line-height:1}
-.latest svg{width:.86em;transition:transform .25s var(--out)}
-@media (hover:hover){.latest:hover svg{transform:translate(.12em,.12em)}}
+.say .latest{--k:#f9c655;display:grid;justify-items:start;gap:.16em;margin-bottom:.72em}
+.latest span{font-size:clamp(.8125rem,.56em,1.125rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15em}
+.latest a{display:flex;align-items:center;gap:.32em;max-width:100%;min-height:26px;font-size:1.34em;line-height:1.08;text-decoration:none;color:var(--k);transition:opacity .2s}
+.latest a:nth-of-type(2){margin-left:.72em;font-size:1.14em;opacity:.78}
+.latest a:nth-of-type(3){margin-left:1.68em;font-size:1em;opacity:.6}
+.latest a:is(:hover,:focus-visible){opacity:1}
+.latest svg{width:.65em;flex:none;transition:transform .25s var(--out)}
+@media (hover:hover){.latest a:hover svg{transform:translate(.1em,.1em)}}
 @media (hover:hover){.say a:hover{color:var(--k)}}
 
 .edge{position:relative;z-index:3;margin-top:-1px;background:var(--hot);color:#160a06;min-height:54px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);font-weight:600}
@@ -579,10 +582,14 @@ html:not(.js) .push{display:none}
       <li class="book c-mag"><a class="face" href="#magnatine" data-tag="Your brain, but regulated. A supplement brand."><span class="o-cap" aria-hidden="true"></span><b class="t-mag">magnatine<em>.</em></b></a></li>
     </ol>
     <div class="say">
-      <a class="latest" href="#sherwood"><span>Just updated</span>
-        <b class="t-sher" translate="no">Sherwood Idle</b>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg>
-      </a>
+      <div class="latest">
+        <span>Just updated</span>
+      <!-- latest projects -->
+        <a href="#kings"><b class="t-kings" translate="no">Dice Kings</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg></a>
+        <a href="#baby-button"><b class="t-baby" translate="no">Baby Button</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg></a>
+        <a href="#undertow"><b class="t-undertow" translate="no">Undertow</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg></a>
+      <!-- /latest projects -->
+      </div>
       <p>I build tools that let AI <a href="#ears" style="--k:#ff5a36">hear music</a>, toys for <a href="#baby-button" style="--k:#ffcf59">little hands</a>, games about <a href="#kings" style="--k:#f4c451">dice</a> and <a href="#dominic" style="--k:#8d6bff">dominoes</a>, companions that <a href="#maple" style="--k:#f0bf4c">do the math</a>, and a snack that <a href="#beans" style="--k:#9ddcc4">can’t pick a flavor</a>.</p>
     </div>
   </div>
