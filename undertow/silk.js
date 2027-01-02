@@ -109,14 +109,14 @@ export function silk(scene,U,waist) {
   const bind=new T.Mesh(new T.PlaneGeometry(1,1,140,14),new T.ShaderMaterial({
     uniforms:U,side:T.DoubleSide,
     vertexShader:shared+`
-    varying float brightness;
+    uniform float sea; varying float brightness;
     void main(){
       float angle=uv.x*17.1+clock*.35;
       float z=sin(angle),x=cos(angle);
       float y=.059+uv.x*.14+(uv.y-.5)*.074+sin(angle)*.042;
       float r=.201+.008*sin(21.*uv.y+angle)+.006*sin(40.*uv.y-angle);
       vec3 p=vec3(r*x-.018,y,.235*z);
-      p*=1.-smoothstep(.71,.91,lift);
+      p*=(1.-smoothstep(.71,.91,lift))*(1.-sea);
       brightness=.75+.13*sin(21.*uv.y+angle)+.14*sin(40.*uv.y-angle)+.18*x;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
     }`,fragmentShader:shared+`

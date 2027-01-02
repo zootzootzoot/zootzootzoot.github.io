@@ -2,7 +2,7 @@
 
 Home page and portfolio. Plain static files, served by GitHub Pages from `main`.
 
-- `undertow/` is a real-time WebGL2 artwork. Hold anywhere or press space to rise. The self-hosted Three.js r188 module includes its MIT license in `THREE-LICENSE.txt`. The portfolio also uses the local Anton font. The old `foothold/` link redirects here.
+- `undertow/` is a 132-second interactive film. Drag to orbit, click to pause, or scroll through time. At the water, click or drag up to pull the thread. The site offers an MP4 when WebGL2 is unavailable. Use an HTTP server with byte ranges for audio seeking. The self-hosted Three.js r188 module includes its MIT license in `THREE-LICENSE.txt`. The portfolio also uses the local Anton font. The old `foothold/` link redirects here.
 
 - `index.html`: the portfolio. Each project is a spine on the shelf (`<li class="book c-…">`), a `<section class="proj …">` panel and an entry in the pocket shelf (`<nav class="mini">`). Spine colours and sizes live in one `.c-…` line, with the phone sizes (`--mw`, `--mh`, `--mf`) in a second one under "smaller screens". If you add a spine, update the total widths for phones and tablets and the link width in the pocket shelf. The project's typeface is its `.t-…` class, with any letter spacing set as `--ls` like the others (the spine ignores a plain `letter-spacing`). Those fonts load only the letters listed in the `&text=` part of the Google Fonts link, so add any new letters there or they fall back to another font.
 - `assets/shelf.js`: the falling spines, googly eyes, pocket shelf, the Dice Kings throw and the players for Ears, Songbird, Dominic Domino and 8 Bar Club. The page works without it.

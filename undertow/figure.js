@@ -13,7 +13,7 @@ void main(){
 }`;
 const frag=shared+`
 uniform vec3 dye;
-uniform float sheen;
+uniform float sheen,sea,market;
 varying vec3 n,v,p;
 void main(){
   vec3 N=normalize(n)*(gl_FrontFacing?1.:-1.);
@@ -30,6 +30,7 @@ void main(){
   vec3 rim=fire*(key*key*.36+glossy*.36+.52*edge*key)
     +cool*(edge*.28+.1*pow(max(0.,-N.x),4.));
   base=mix(base,base*vec3(1.5,.29,.13),dark*.8);
+  rim+=vec3(.38,.8,.94)*(market+.83*sea)*(.96*edge+.17*key);
   gl_FragColor=vec4(base+rim*sheen*(.82+.3*grainy),1.);
 }`;
 
@@ -179,6 +180,47 @@ export function figure(root,U){
       arm.upper.rotation.z=lerp(arm.upper.rotation.z,-.36+.15*idle,unfurl);
       arm.lower.rotation.z=lerp(arm.lower.rotation.z,.24,unfurl);
       arm.lower.rotation.x=side*.17*unfurl;
+    }
+    const time=U.time.value;
+    const tension=smooth(4,16,time)*(1-smooth(64,76,time));
+    const panic=smooth(17,30,time)*(1-smooth(65,75,time));
+    a.upper.rotation.z+=tension*(.51*sin(t*.91)-.31);
+    b.upper.rotation.z+=tension*(.46+.58*cos(t*.87));
+    a.lower.rotation.z+=tension*(.34+.42*sin(1.27*t));
+    near.knee.rotation.z+=panic*.43*sin(t*1.42);
+    far.hip.rotation.z-=panic*.59*(.62+.58*sin(t*1.59));
+    neck.rotation.z-=panic*.26*sin(t*.98);
+    if(time>76.35){
+      const sink=1-smooth(90,98,time);
+      const pull=smooth(89.7,92,time)*(1-smooth(96,103,time));
+      const stand=smooth(108,120,time);
+      body.rotation.z=lerp(body.rotation.z,1.53+.036*pulse,sink);
+      body.rotation.x=lerp(body.rotation.x,-.41,sink);
+      near.hip.rotation.z=lerp(near.hip.rotation.z,.38,sink);
+      far.hip.rotation.z=lerp(far.hip.rotation.z,.65,sink);
+      b.upper.rotation.z=lerp(b.upper.rotation.z,1.29,sink);
+      a.upper.rotation.z=lerp(a.upper.rotation.z,.12,sink);
+      b.upper.rotation.z=lerp(b.upper.rotation.z,2.55-body.rotation.z,pull);
+      b.lower.rotation.z=lerp(b.lower.rotation.z,.27,pull);
+      body.position.y=lerp(body.position.y,0.,stand);
+      body.position.x*=1.-stand;body.position.z*=1.-stand;
+      body.rotation.x=lerp(body.rotation.x,0,stand);
+      body.rotation.y=lerp(body.rotation.y,1.57,stand);
+      body.rotation.z*=1.-stand;
+      spine.rotation.z=lerp(spine.rotation.z,.016*pulse,stand);
+      torso.rotation.z*=1.-stand;
+      neck.rotation.z=lerp(neck.rotation.z,.04+.078*idle,stand);
+      for(const leg of [near,far]){
+        leg.hip.rotation.z=lerp(leg.hip.rotation.z,leg===near?.065:.21,stand);
+        leg.knee.rotation.z=lerp(leg.knee.rotation.z,leg===near?-.13:-.25,stand);
+        leg.ankle.rotation.z=lerp(leg.ankle.rotation.z,.03,stand);
+        leg.hip.rotation.x=lerp(leg.hip.rotation.x,leg===near?-.084:.084,stand);
+      }
+      for(const arm of [a,b]){
+        arm.upper.rotation.z=lerp(arm.upper.rotation.z,-.16+.05*pulse,stand);
+        arm.lower.rotation.z=lerp(arm.lower.rotation.z,.25,stand);
+        arm.upper.rotation.x=lerp(arm.upper.rotation.x,(arm===a?-1:1)*(.16+.09*idle),stand);
+      }
     }
   }
 }

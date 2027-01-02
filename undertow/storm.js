@@ -1,14 +1,21 @@
+import {horizon} from './shore.js';
+import {pre} from './casting.js';
 import * as T from './three.js';
 import {shared,vertex} from './common.js';
 
-const air=shared+`
-varying vec2 vUv;
+const air=pre+horizon+`
+varying vec2 vUv;uniform mat4 inverseView;
 float fb(vec2 p) {
   vec4 n=texture2D(grain,p);
   vec4 m=texture2D(grain,rot(.67)*p*8.1+vec2(.347,.26));
   return dot(n-0.5,vec4(.55,.32,.24,.15))+dot(m-0.5,vec4(.13,.085,.055,.036));
 }
 void main(){
+  if(time>=76.35){
+    vec4 v=inverseView*vec4(vUv*2.-1.,.5,1.);
+    gl_FragColor=vec4(sky(normalize(v.xyz/v.w-eye)),1.);
+    return;
+  }
   float aspect=resolution.x/resolution.y;
   vec2 p=(vUv*2.-1.)*vec2(aspect,1.) + tilt*.043;
   p*=mix(1.0,1.54,1.-smoothstep(.48,1.23,aspect));
@@ -51,6 +58,11 @@ void main(){
   burning+=vec3(1.,.21,.04)*line*.63;
   burning+=vec3(.84,.61,.32)*light*(.6+.6*cloud);
   col=mix(col,burning,dark);
+  vec3 ring=mix(vec3(.035,.065,.12),vec3(.54,.81,.91),exp(-2.*dot(p,p)));
+  ring+=vec3(.21,.36,.44)*cloud;
+  col=mix(col,ring,market);
+  col=mix(col,vec3(.086,.016,.017)+vec3(1.,.37,.074)*(1.3+.54*cloud)*exp(-1.65*dot(p,p)),wager*.82);
+  col=mix(col,vec3(.55,.025,.008)+vec3(1.,.6,.09)*light,crush*.5);
   vec3 gold=mix(vec3(.97,.53,.225),vec3(1.,.927,.74),exp(-dot(p,p)*.69));
   gold+=vec3(.17,.22,.25)*(vapor+.36*haze);
   vec3 calm=mix(vec3(.157,.21,.26),gold,smoothstep(-1.6,.32,-p.y+.25*haze));
@@ -61,7 +73,7 @@ void main(){
   gl_FragColor=vec4(col,1.);
 }`;
 const finish=shared+`
-uniform sampler2D image;
+uniform sampler2D image;uniform float fade;
 varying vec2 vUv;
 void main(){
   vec2 uv=vUv,p=(uv-.5)*2.;
@@ -78,16 +90,23 @@ void main(){
   col+=.103*(glow*.125-col*.42);
   col=(col-.46)*1.072+.46;
   col*=1.-edging*(.196-.082*lift);
-  col*=1.-(.15+.41*(1.-lift))*smoothstep(.76,1.07,abs(p.y))*(1.-smoothstep(.15,.87,abs(p.x)));
+  col*=1.-(.12+.14*(1.-lift))*smoothstep(.76,1.07,abs(p.y))*(1.-smoothstep(.15,.87,abs(p.x)));
   col+=vec3(.018,.016,.021);
   float grainNoise=hash21(gl_FragCoord.xy+mod(floor(clock*18.),149.));
   float dust=texture2D(grain,uv*resolution/512.).a;
-  col+=((grainNoise-.5)*.078+(dust-.5)*.034)*(.6+.6*smoothstep(.025,.4,col.r));
+  col+=((grainNoise-.5)*.052+(dust-.5)*.024)*(.6+.6*smoothstep(.025,.4,col.r));col*=fade;
   gl_FragColor=vec4(col,1.);
 }`;
 export function rendererPass(renderer, scene, camera, uniforms) {
   const flat=new T.OrthographicCamera(-1,1,1,-1,0,1);
-  const target=new T.WebGLRenderTarget(4,4,{depthBuffer:true});
+  const target=new T.WebGLRenderTarget(4,4,{depthBuffer:true,samples:2});
+  const reflection=new T.WebGLRenderTarget(4,4);
+  uniforms.mirror={value:reflection.texture};
+  uniforms.level={value:0};
+  uniforms.reflecting={value:false};
+  const reflected=camera.clone();
+  renderer.setClearColor(0,0);
+
   function panel(fragmentShader){
     const mat=new T.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader,depthWrite:false,depthTest:false});
     const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat);
@@ -101,6 +120,15 @@ export function rendererPass(renderer, scene, camera, uniforms) {
   return function(){
     const res=uniforms.resolution.value;
     if(res.x!==target.width||res.y!==target.height)target.setSize(res.x,res.y);
+    if(uniforms.reflecting.value){
+      reflection.setSize(Math.floor(res.x/2),Math.floor(res.y/2));
+      reflected.copy(camera);
+      reflected.layers.set(1);
+      scene.scale.y=-1;scene.position.y=2*uniforms.level.value;
+      renderer.setRenderTarget(reflection);
+      renderer.render(scene,reflected);
+      scene.scale.y=1;scene.position.y=0;
+    }
     renderer.setRenderTarget(target);
     renderer.render(scene,camera);
     renderer.setRenderTarget(null);

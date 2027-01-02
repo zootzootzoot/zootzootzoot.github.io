@@ -4,7 +4,7 @@ import {shared,seed,TAU,PI,cos,sin,sqrt,abs,pow} from './common.js';
 // The tunnel is a family of folded streams, each carried on a slightly
 // different current. Distance is logarithmic so the inner streams wind faster.
 const flow=shared+`
-uniform float lens, pixel;
+uniform float lens, pixel,cards,time;
 const float TAU=6.283185307;
 vec3 spiral(float radius,float angle,float z,float seed){
   float r=radius*(1.-dark*.17+lift*lift*2.25);
@@ -117,7 +117,7 @@ export function flakes(scene,U,small){
     float phase=fract(axis.x-t*.51);
     float r=.98+phase*5.2;
     float a=samples.y*TAU+sin(phase*8.+axis.y)*.31;
-    float z=mix(-4.,3.7,axis.z)+sin(phase*6.2+samples.x);
+    float z=mix(-4.,2.83,axis.z)+sin(phase*6.2+samples.x);
     vec3 p=spiral(r,a,z,samples.x);
     float scale=pow(axis.y,5.)*.073+.009;
     scale*=smoothstep(0.,.19,phase)*(1.-smoothstep(.82,1.,phase));
@@ -126,7 +126,7 @@ export function flakes(scene,U,small){
     flake.xy+=vec2(.13,.16)*sign(position.x*position.y)*samples.z;
     flake.yz=rot(axis.y*TAU+clock*(.6+samples.w))*flake.yz;
     flake.xy=rot(a+cos(clock*1.4+TAU*samples.w)*2.)*flake.xy;
-    p+=scale*flake;
+    p+=cards*scale*flake;
     float value=samples.z<.86?.017+.071*samples.z: .34+.43*sin(samples.z*31.+clock*1.72);
     pigment=mix(vec3(value),vec3(value*.92,value*.126,value*.021),dark);
     if(samples.z<.07) pigment=vec3(.78,.05,.014)*(.3+.7*axis.y);
@@ -182,7 +182,7 @@ async function printingPress(texture){
 export function paper(scene,U){
   const map=new T.Texture();
   map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter;map.anisotropy=4;
-  U.pages={value:map};
+  U.pages={value:map};U.cards={value:0};
   printingPress(map).catch(()=>{});
   const geo=field(new T.PlaneGeometry(1,1,10,13),126,seed(38527));
   spawn(scene,geo,U,`
@@ -194,7 +194,7 @@ export function paper(scene,U){
     float a=samples.x*TAU;
     float T=clock*.24+journey*.99;
     float phi=fract(samples.y+T*.087);
-    float z=-4.+phi*7.72;
+    float z=-4.+phi*6.77;
     float r=1.65+samples.z*3.;
     float spin=sin(T*1.42+TAU*samples.x);
     float pitch=sin(2.*T+TAU*samples.y);
@@ -222,7 +222,7 @@ export function paper(scene,U){
     leaf.xy=rot(roll)*leaf.xy;
     float f=smoothstep(0.,.24,phi)*(1.-smoothstep(.77,1.,phi));
     float pull=smoothstep(.43,.89,depth);
-    size*=f*(.66+.25*pull)*(1.-smoothstep(.11,.59,lift));
+    size*=cards*f*(.66+.25*pull)*(1.-smoothstep(.11,.59,lift));
     vec3 p=origin+size*leaf;
     gl_Position=projectionMatrix*vec4(p,1.);
     st=uv;id=mod(i,9.);seed=samples.w;
@@ -315,8 +315,15 @@ export function flight(scene,U,small) {
     float size=(.047+.096*samples.w+.28*pow(axis.z,8.))*(.76+.49*q);
     size*=smoothstep(.0,.08,q)*(1.-smoothstep(.83,1.,q))*stage;
     size*=mix(1.,.49,distant);
-    vec3 pos=p+wing*size;
-    pos.z-=lens;
+    vec3 pos=p+wing*size*(1.-smoothstep(114.+axis.y*5.,126.,time));
+    float away=smoothstep(108.,123.,time);
+    pos.y+=2.6*away;
+    pos.z-=lens+away*19.;
+    pos.x*=1.+2.*away;
+    pos.y+=away*axis.x*1.5;
+    pos.xy+=away*wing.xy*.24*(1.-smoothstep(114.+axis.y*5.,126.,time));
+    pos.xy+=away*vec2(sin(axis.z*15.),cos(axis.z*15.))*3.;
+
     float light=samples.w*.094+.019+shape*.13+pow(axis.x,8.)*.51;
     shade=vec3(light,light*.7,light*.49)+vec3(.028,.023,.025)+.12*distant;
     gl_Position=projectionMatrix*vec4(pos,1.);
@@ -364,6 +371,7 @@ export function dice(scene,U){
     float z=.45+1.44*sin(j*2.71+time);
     vec3 center=spiral(r,angle,z,j);
     float size=(.105+.113*sq(cos(j*3.7+time*.39)))*(1.0+.45*dark)*(1.-smoothstep(.08,.51,lift));
+    size*=smoothstep(35.,40.,time)*(1.-smoothstep(56.,62.,time));
     float side=mod(i,2.)*2.-1.;
     center.xy+=side*size*rot(j+time)*vec2(.56,.67);
     mat2 a=rot(3.41*time+21.*samples.x),b=rot(2.83*time+17.*samples.y),c=rot(time*2.+j);
