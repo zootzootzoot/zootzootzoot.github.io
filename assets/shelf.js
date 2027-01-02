@@ -312,6 +312,44 @@
     was = scrollY;
   }, { passive: true });
 
+  // The bestiary only loads a movie when it can play on screen.
+  const bestiary = document.querySelector('.bestiary');
+  if (bestiary) {
+    const video = bestiary.querySelector('video');
+    const toggle = bestiary.querySelector('.motion');
+    const buttons = [...bestiary.querySelectorAll('[data-beast]')];
+    let chosen = buttons[0], visible = false, animate = !reduce && !navigator.connection?.saveData;
+    const update = () => {
+      toggle.classList.toggle('playing', !video.paused);
+      toggle.setAttribute('aria-label', video.paused ? 'Play creature animation' : 'Pause creature animation');
+    };
+    function play() {
+      if (!animate || !visible || document.hidden) return video.pause();
+      if (!video.hasAttribute('src')) video.src = 'shots/sherwood/' + chosen.dataset.beast + '.mp4';
+      video.play().catch(update);
+    }
+    for (const button of buttons) button.addEventListener('click', () => {
+      if (button === chosen) return;
+      chosen.setAttribute('aria-pressed', 'false');
+      chosen = button;
+      chosen.setAttribute('aria-pressed', 'true');
+      const name = chosen.getAttribute('aria-label');
+      bestiary.querySelector('figcaption b').textContent = name;
+      video.setAttribute('aria-label', name);
+      video.poster = chosen.querySelector('img').src;
+      video.removeAttribute('src');
+      video.load();
+      play();
+    });
+    video.addEventListener('playing', update);
+    video.addEventListener('pause', update);
+    toggle.addEventListener('click', () => { animate = video.paused; play(); });
+    motion.addEventListener?.('change', event => { if (event.matches) { animate = false; play(); } });
+    document.addEventListener('visibilitychange', play);
+    new IntersectionObserver(entries => { visible = newest(entries); play(); }).observe(video);
+    toggle.hidden = bestiary.querySelector('.creatures').hidden = false;
+  }
+
   // The Dominic Domino film plays while it's on screen, and can be paused.
   const film = document.getElementById('domvid'), stop = document.getElementById('domplay');
   let wants = !reduce && !navigator.connection?.saveData; // on data saver the film waits for a tap
@@ -351,7 +389,7 @@
     const button = document.querySelector('[aria-controls="clubvid"]');
     const quiet = () => club.pause();
     const playLabel = button.textContent;
-    button.parentElement.hidden = false;
+    button.hidden = false;
     button.addEventListener('click', () => {
       if (!club.paused) return quiet();
       club.scrollIntoView({ block: 'nearest' });

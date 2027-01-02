@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zootzootzoot</title>
-<meta name="description" content="Projects by zootzootzoot including Ears, Baby Button, Sherwood Idle, Undertow, Weird Beans, Dice Kings, Dominic Domino, Maple Compass, Songbird, Melvor Ledger, 8 Bar Club and Magnatine.">
+<meta name="description" content="Projects by zootzootzoot including Ears, Baby Button, Sherwood Idle, Undertow, Weird Beans, Dominic Domino, Songbird, 8 Bar Club, Maple Compass, Melvor Ledger, Dice Kings and Magnatine.">
 <link rel="canonical" href="https://zootzootzoot.github.io/">
 <meta property="og:title" content="zootzootzoot">
-<meta property="og:description" content="Explore the new starting lands in Sherwood Idle, let AI hear your music, or try a snack that can’t pick a flavor.">
+<meta property="og:description" content="Send your hero on a hunt in Sherwood Idle, let AI hear your music, or try a snack that can’t pick a flavor.">
 <meta property="og:url" content="https://zootzootzoot.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zootzootzoot">
@@ -27,8 +27,8 @@
 setTimeout(()=>{let stuck;document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"]').forEach(l=>{if(got.has(l))return;stuck=1;l.remove();
 fetch(l.href).then(r=>r.ok?r.text():'').then(t=>{const s=document.createElement('style');s.textContent=t;document.head.append(s)}).catch(()=>{})});
 document.body?.offsetHeight; /* Firefox only draws now if asked to measure, and still holds back the shelf's script, so start it here */
-if(stuck&&document.querySelector('script[src*=shelf]'))document.head.append(Object.assign(document.createElement('script'),{src:'assets/shelf.js?v=2'}))},2000)})()</script>
-<link rel="preload" href="assets/shelf.js?v=2" as="script"> <!-- early, so the spines are already lying down when the page first shows -->
+if(stuck&&document.querySelector('script[src*=shelf]'))document.head.append(Object.assign(document.createElement('script'),{src:'assets/shelf.js?v=3'}))},2000)})()</script>
+<link rel="preload" href="assets/shelf.js?v=3" as="script"> <!-- early, so the spines are already lying down when the page first shows -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif&display=swap">
@@ -122,10 +122,10 @@ a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
 .say .latest{--k:var(--cream);margin-bottom:.8em}
 .latest h2{display:flex;align-items:center;gap:.6em;font:700 clamp(.79rem,.52em,1.05rem)/1.25 var(--display);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .5em}
 .latest h2::before{content:"";width:.62em;aspect-ratio:1;border-radius:50%;background:var(--hot)}
-.latest a{display:flex;align-items:center;gap:.62em;min-height:max(36px,1.62em);font-size:1em;font-weight:700;line-height:1.12;letter-spacing:-.035em;text-decoration:none;transition:opacity .2s}
-.latest a:nth-of-type(2){opacity:.78}
-.latest a:nth-of-type(3){opacity:.59}
-.latest a:is(:hover,:focus-visible){opacity:1}
+.latest a{display:flex;align-items:center;gap:.62em;min-height:max(36px,1.52em);font-size:1.1em;font-weight:700;line-height:1.12;letter-spacing:-.035em;text-decoration:none;transition:opacity .2s,transform .22s var(--out)}
+.latest a:nth-of-type(2){margin-left:.92em;font-size:.92em;opacity:.77}
+.latest a:nth-of-type(3){margin-left:2.16em;font-size:max(.78em,.925rem);opacity:.58}
+.latest a:is(:hover,:focus-visible){opacity:1;transform:translateX(.12em)}
 .latest a::after{content:"";width:.64em;height:.64em;background:var(--hot);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 2L17 17M3 17H17V3' stroke='black' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;flex:none;opacity:0}
 .latest a:first-of-type::after,.latest a:is(:hover,:focus-visible)::after{opacity:1}
 .latest .cover{--u:.017em;display:grid;place-items:center;flex:none;width:1em;height:1.23em;border-radius:.09em .16em .16em .09em;background:var(--sb);color:var(--sc);box-shadow:inset .11em 0 #0002}
@@ -351,18 +351,32 @@ html:not(.js) .push{display:none}
 .undertow{--bg:#151315;--ink:#eee9df;--btn:#ff5038;--btn-ink:#171513;--radius:3px;--edge:#151315}
 .undertow .name{line-height:1.06;font-family:Georgia,serif;font-size:clamp(2.15rem,4.7vw,6.4rem);letter-spacing:.065em;font-weight:400!important}
 .undertow .shot img{aspect-ratio:8/5}
-.sher{--bg:#0d1f23;--ink:#eef0e6;--btn:#f9c655;--btn-ink:#14120a;--radius:7px}
-.sher .copy{position:relative;z-index:1;width:min(42%,810px);box-sizing:content-box;padding:clamp(72px,9vw,166px) 0 clamp(72px,9vw,166px) var(--side)}
-.sher .name{color:var(--btn);font-size:clamp(3.25rem,7.6vw,9rem)}
+.sher{--bg:#06191d;--ink:#f8f2dc;--btn:#ffce65;--btn-ink:#17170c;--radius:7px;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw;padding:clamp(58px,5.6vw,102px) var(--side);
+  background:linear-gradient(90deg,#06191de6,transparent 70%),url(shots/sherwood/forest.svg) center/100% 100% no-repeat,radial-gradient(ellipse at 68% 64%,#358284,#113a40 39%,#06191d 80%)}
+.sher .name{color:var(--btn);font-size:clamp(3.25rem,7.6vw,9rem);text-shadow:0 4px 0 #482718,0 6px 24px #051417}
 .sher .lede{max-width:24em}
-.sher .scene{position:absolute;inset:0 0 0 30%;display:block}
-.scene img{width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#0002 17%,#000 48%)}
-.scene:focus-visible{outline-offset:-8px}
+.bestiary{width:min(100%,650px);justify-self:center;text-align:center}
+.dial{position:relative;width:90%;aspect-ratio:1;margin:auto;isolation:isolate}
+.dial::after{content:"";position:absolute;inset:0;background:url(shots/sherwood/dial.svg) center/contain;pointer-events:none}
+.dial video{position:absolute;inset:9%;width:82%;height:82%;border-radius:50%;background:#091e1f;box-shadow:0 10px 65px #0009}
+.motion{position:absolute;bottom:14%;right:14%;width:46px;aspect-ratio:1;border:1px solid #d7af69;border-radius:50%;background:#071a1b;color:var(--btn);z-index:1}
+.motion::before{content:"";display:block;border-left:12px solid;border-block:8px solid transparent;width:0;margin:auto;transform:translateX(2px)}
+.motion.playing::before{width:5px;height:14px;border:0;border-inline:4px solid;transform:none}
+.bestiary figcaption{display:flex;align-items:center;justify-content:center;gap:14px;line-height:1.1;margin:4px 0 18px}
+.bestiary figcaption span{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:#ffda8d;border-right:1px solid #cba870;padding-right:13px}
+.bestiary figcaption b{font:400 clamp(1.6rem,2.2vw,2.4rem)/1 "Pirata One",Georgia,serif}
+.creatures:not([hidden]){display:flex;align-items:center;justify-content:center;gap:clamp(7px,1vw,16px)}
+.creatures button{width:clamp(44px,4.3vw,66px);border:1px solid #e3cd9066;border-radius:50%;background:#091e1f;transition:transform .2s}
+.creatures img{width:100%;height:auto;border-radius:inherit}
+.creatures button[aria-pressed=true]{outline:2px solid var(--btn);outline-offset:3px;box-shadow:0 0 20px #fbac404d}
+.creatures button:focus-visible{outline:3px solid white;outline-offset:4px}
+@media (hover:hover){.creatures button:hover,.motion:hover{border-color:#ffdf91;transform:translateY(-3px)}}
 .mag .name{font-size:clamp(2.875rem,6.3vw,7.25rem)}
 .mag .shot img{aspect-ratio:16/10}
 .club{--bg:#21163b;--ink:#f4f4ed;--btn:#d5ff64;--btn-ink:#171327;--edge:#644c87}
 .club .name{color:var(--btn)}
-.club .go[hidden]{display:none}
+.club button.src{text-decoration:underline}.club button[hidden]{display:none}
 .club .shot{width:100%;height:auto;aspect-ratio:115/74;background:#120a26}
 @media (min-width:901px){.melvor .shot img{aspect-ratio:115/74}}
 
@@ -480,11 +494,11 @@ html:not(.js) .push{display:none}
 }
 @media (max-width:900px){
   .tag{display:none}
-  .sher .copy{width:auto;padding:clamp(56px,8vw,72px) var(--gut) 0}
-  .sher .name{font-size:clamp(3.25rem,14vw,6rem)}
+  .sher{grid-template-columns:1fr;gap:24px;padding:54px var(--gut) 72px;background-position:center bottom,70% bottom,center;background-size:auto,auto 620px,auto}
+  .sher .name{font-size:clamp(3rem,13vw,6rem)}
   .sher .lede{max-width:36em}
-  .sher .scene{position:relative;inset:auto}
-  .scene img{height:auto;mask-image:linear-gradient(transparent,#000 32%)}
+  .bestiary{width:min(100%,460px)}
+  .dial{width:min(100%,400px)}
   .mini{right:auto;left:50%;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;gap:2px;padding:7px 10px 0;border-radius:9px;border-bottom:5px solid var(--hot);transform:translate(-50%,calc(100% + 24px))}
   .mini.on{transform:translate(-50%,0)}
   .mini:not(.up):not(:focus-within){transform:translate(-50%,calc(100% + 24px));visibility:hidden;transition:transform .3s var(--out),visibility 0s .3s}
@@ -579,15 +593,15 @@ html:not(.js) .push{display:none}
     <ol class="books" translate="no" id="books" aria-label="Projects">
       <li class="book c-ears"><a class="face" href="#ears" data-tag="Lets your music agent hear your DAW."><b class="t-ears">Ears<em>.</em></b><span class="orn o-meter" aria-hidden="true"><i style="--v:55%"></i><i style="--v:100%"></i><i style="--v:72%"></i><i style="--v:38%"></i><i style="--v:64%"></i></span></a></li>
       <li class="book c-baby"><a class="face" href="#baby-button" data-tag="A keyboard lock that turns your Mac into a playground."><b class="t-baby">Baby Button</b><img class="orn o-key" src="assets/baby-button.svg" alt="" width="52" height="52"></a></li>
-      <li class="book c-sher"><a class="face" href="#sherwood" data-tag="Hunt wolves on foot or send your hero out on patrol."><b class="t-sher">Sherwood Idle</b><img class="orn o-crest" src="assets/sherwood.webp" alt="" width="50" height="50"></a></li>
+      <li class="book c-sher"><a class="face" href="#sherwood" data-tag="An idle RPG where your hero keeps adventuring offline."><b class="t-sher">Sherwood Idle</b><img class="orn o-crest" src="assets/sherwood.webp" alt="" width="50" height="50"></a></li>
       <li class="book c-undertow"><a class="face" href="#undertow" data-tag="A fall through a machine that trades in attention."><b class="t-undertow">Undertow</b><img class="orn o-spiral" src="undertow/mark.svg" alt="" width="52" height="52"></a></li>
       <li class="book c-beans"><a class="face" href="#beans" data-tag="Crunchy Sichuan fava beans, every flavor at once."><span class="orn o-eyes" id="eyes" aria-hidden="true"><i></i><i></i></span><b class="t-beans">Weird Beans</b></a></li>
-      <li class="book c-kings"><a class="face" href="#kings" data-tag="A dice battler crossed with Age of Empires."><b class="t-kings">Dice Kings</b><span class="orn o-die" aria-hidden="true"></span></a></li>
       <li class="book c-dom"><a class="face" href="#dominic" data-tag="Knock over everything, in order of size, until the Moon falls."><b class="t-dom">Dominic Domino</b><span class="orn o-pips" aria-hidden="true"></span></a></li>
-      <li class="book c-maple"><a class="face" href="#maple" data-tag="An overlay that knows where you should train next."><b class="t-maple"><em>Maple</em> Compass</b><svg class="orn o-rose" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 5l4 16-4 16-4-16z" fill="currentColor"/></svg></a></li>
       <li class="book c-song"><a class="face" href="#songbird" data-tag="Today’s photos, turned into a song about today."><b class="t-song">songbird</b></a></li>
+      <li class="book c-club"><a class="face" href="#roblox-daw" data-tag="Make a beat on a rooftop and battle other producers."><b class="t-club">8 Bar Club</b><svg class="orn o-eight" viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="6.6" fill="none" d="M31 11C31 -1 10 2 10 12S32 18 30 29C28 40 6 38 9 27S31 22 31 11Z"/></svg></a></li>
+      <li class="book c-maple"><a class="face" href="#maple" data-tag="An overlay that knows where you should train next."><b class="t-maple"><em>Maple</em> Compass</b><svg class="orn o-rose" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 5l4 16-4 16-4-16z" fill="currentColor"/></svg></a></li>
       <li class="book c-melvor"><a class="face" href="#melvor" data-tag="Paste your Melvor Idle&nbsp;2 save, get your best GP/hr."><b class="t-melvor">Melvor Ledger</b><span class="orn o-rule" aria-hidden="true"></span></a></li>
-      <li class="book c-club"><a class="face" href="#roblox-daw" data-tag="A DAW you can walk through in Roblox."><b class="t-club">8 Bar Club</b><svg class="orn o-eight" viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="6.6" fill="none" d="M31 11C31 -1 10 2 10 12S32 18 30 29C28 40 6 38 9 27S31 22 31 11Z"/></svg></a></li>
+      <li class="book c-kings"><a class="face" href="#kings" data-tag="A dice battler crossed with Age of Empires."><b class="t-kings">Dice Kings</b><span class="orn o-die" aria-hidden="true"></span></a></li>
       <li class="book c-mag"><a class="face" href="#magnatine" data-tag="Your brain, but regulated. A supplement brand."><span class="o-cap" aria-hidden="true"></span><b class="t-mag">magnatine<em>.</em></b></a></li>
     </ol>
     <div class="say">
@@ -648,15 +662,28 @@ html:not(.js) .push{display:none}
   <section class="proj sher" id="sherwood">
     <div class="copy">
       <h2 class="name t-sher" translate="no">Sherwood Idle</h2>
-      <p class="lede">Track wolves through the newly painted meadows of Elmwood Vale. Once you’ve mastered the route on foot, your hero can patrol it while you’re away.</p>
-      <p class="facts"><strong>Solo preview.</strong> An idle RPG that saves in your browser.</p>
+      <p class="lede">In this idle RPG, you choose your hero’s talents and attacks, then send them out to hunt while you’re away. When a rare sword drops, do you head back to the inn or risk one more fight?</p>
+      <p class="facts">Solo play · Up to 12 hours offline</p>
       <div class="go">
         <a class="btn" href="https://zootzootzoot.github.io/sherwood/play.html">Play free</a>
         <a class="src" href="https://zootzootzoot.github.io/sherwood/">Game guide</a>
         <a class="src" href="https://github.com/zootzootzoot/sherwood" aria-label="Source code for Sherwood Idle">Source</a>
       </div>
     </div>
-    <a class="scene" href="https://zootzootzoot.github.io/sherwood/play.html" aria-label="Play Sherwood Idle"><picture><source media="(max-width:560px)" srcset="shots/sherwood-phone.webp" width="1170" height="900"><img src="shots/sherwood.webp" srcset="shots/sherwood.webp 1440w, shots/sherwood-2x.webp 2880w" sizes="(max-width:900px) 100vw, 70vw" alt="A warrior faces a wolf on a wooded trail in Northbrook Vale." width="1440" height="900"></picture></a>
+    <figure class="bestiary" aria-label="Sherwood Idle bestiary">
+      <div class="dial">
+        <video muted playsinline loop preload="none" width="640" height="640" poster="shots/sherwood/ember.webp" aria-label="Fire Elemental"></video>
+        <button hidden type="button" class="motion" aria-label="Play creature animation"></button>
+      </div>
+      <figcaption><span>Bestiary</span> <b translate="no">Fire Elemental</b></figcaption>
+      <div class="creatures" role="group" aria-label="Choose a creature" hidden>
+        <button type="button" data-beast="ember" aria-label="Fire Elemental" aria-pressed="true"><img alt="" width="56" height="56" src="shots/sherwood/ember.webp" loading="lazy"></button>
+        <button type="button" data-beast="wolf" aria-label="Timber Wolf" aria-pressed="false"><img alt="" width="56" height="56" src="shots/sherwood/wolf.webp" loading="lazy"></button>
+        <button type="button" data-beast="demon" aria-label="Winged Demon" aria-pressed="false"><img alt="" width="56" height="56" src="shots/sherwood/demon.webp" loading="lazy"></button>
+        <button type="button" data-beast="boar" aria-label="Wild Boar" aria-pressed="false"><img alt="" width="56" height="56" src="shots/sherwood/boar.webp" loading="lazy"></button>
+        <button type="button" data-beast="owl" aria-label="Owlbear" aria-pressed="false"><img alt="" width="56" height="56" src="shots/sherwood/owl.webp" loading="lazy"></button>
+      </div>
+    </figure>
   </section>
 
   <section class="proj undertow split" id="undertow"><span id="foothold" style="position:absolute;top:0" aria-hidden="true"></span>
@@ -687,19 +714,6 @@ html:not(.js) .push{display:none}
     <a class="shot" href="https://zootzootzoot.github.io/weirdbeans/" aria-label="Open Weird Beans"><picture><source media="(max-width:560px)" srcset="shots/weirdbeans-phone.webp" width="1170" height="1199"><img src="shots/weirdbeans.webp" srcset="shots/weirdbeans.webp 1440w, shots/weirdbeans-2x.webp 2880w" sizes="(max-width:1600px) 90vw, min(90vw, 1800px, max(1240px, 138vh))" alt="The Weird Beans home page" width="1440" height="900" loading="lazy"></picture></a>
   </section>
 
-  <section class="proj kings duo" id="kings">
-    <div class="copy">
-      <h2 class="name t-kings" translate="no">Dice Kings</h2>
-      <p class="lede">Every king swears the dice will be kind. The dice have sworn nothing. A dice battler crossed with Age of Empires: workers are dice, armies are dice, and every King breaks the rules a different way. Real physics decides every throw.</p>
-      <p class="facts"><strong>Playable playtest.</strong> 8&nbsp;Kings. Solo, hot-seat or online. Made in Unity.</p>
-      <div class="go"><a class="btn" href="https://dice-kings.vercel.app/">Play in your browser</a></div>
-    </div>
-    <div class="pics">
-      <a class="shot" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings"><img src="shots/dicekings.webp" srcset="shots/dicekings.webp 1440w, shots/dicekings-2x.webp 2560w" sizes="(max-width:900px) 92vw, min(52vw, 28.1vw + 461px)" alt="Choosing a King in Dice Kings: Arthur Pendragon stands in the Hall of Heroes" width="1440" height="900" loading="lazy"></a>
-      <a class="shot" href="https://dice-kings.vercel.app/" tabindex="-1" data-clip="shots/dicekings-battle.mp4"><img src="shots/dicekings-battle.webp" alt="A Dice Kings battle: five blue militia dice lined up against three bandits" width="1280" height="592" loading="lazy"></a>
-    </div>
-  </section>
-
   <section class="proj dom" id="dominic">
     <div class="film">
       <video id="domvid" controls muted loop playsinline preload="none" poster="shots/dominic-poster.webp" width="1280" height="720" aria-label="Dominic Domino gameplay: a chain of dominoes, each bigger than the last, toppling across a desk"><source src="shots/dominic.mp4" type="video/mp4"></video>
@@ -716,19 +730,6 @@ html:not(.js) .push{display:none}
   </section>
 
   <div class="pair">
-    <section class="proj maple half" id="maple">
-      <div class="copy">
-        <h2 class="name t-maple" translate="no"><em>Maple</em> Compass</h2>
-        <p class="lede">Always know where to go next. A quiet overlay for MapleStory Classic World that reads your character off the screen: where to train, what your quests still need, and whether that drop is worth anything.</p>
-        <p class="facts"><strong>Free alpha for Windows.</strong> No memory reads. Unofficial.</p>
-        <div class="go">
-          <a class="btn" href="https://zootzootzoot.github.io/maplestory/">Download for Windows</a>
-          <a class="src" href="https://github.com/zootzootzoot/maplestory" aria-label="Source code for Maple Compass">Source</a>
-        </div>
-      </div>
-      <a class="shot" href="https://zootzootzoot.github.io/maplestory/" aria-label="Open Maple Compass"><picture><source media="(max-width:560px)" srcset="shots/maplestory-phone.webp" width="1170" height="1464"><img src="shots/maplestory.webp" srcset="shots/maplestory.webp 1440w, shots/maplestory-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Maple Compass home page" width="1440" height="900" loading="lazy"></picture></a>
-    </section>
-
     <section class="proj song half" id="songbird">
       <div class="copy">
         <h2 class="name t-song" translate="no">songbird</h2>
@@ -751,9 +752,35 @@ html:not(.js) .push{display:none}
       </div>
       <a class="shot" href="https://zootzootzoot.github.io/songbird/" aria-label="Open Songbird"><picture><source media="(max-width:560px)" srcset="shots/songbird-phone.webp" width="1170" height="1464"><img src="shots/songbird.webp" srcset="shots/songbird.webp 1440w, shots/songbird-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Songbird home page" width="1440" height="900" loading="lazy"></picture></a>
     </section>
+
+    <section class="proj club half" id="roblox-daw">
+      <div class="copy">
+        <h2 class="name t-club" translate="no">8 Bar Club</h2>
+        <p class="lede">Four producers. One theme. Three minutes to make an eight-bar beat. Listen blind, vote for your favorite, then find out who made it.</p>
+        <p class="facts">Practice solo or enter a rooftop beat battle on Roblox.</p>
+        <div class="go">
+          <a class="btn" href="https://www.roblox.com/games/127847959463121/8-Bar-Club">Play on Roblox</a>
+          <button hidden type="button" class="src" aria-controls="clubvid">Watch early demo · 23s</button>
+        </div>
+      </div>
+      <video class="shot" id="clubvid" controls playsinline preload="none" poster="shots/8-bar-club.webp" width="1150" height="740" aria-label="8 Bar Club playtest with sound. An avatar walks across a circular sequencer, adding piano notes to a looping beat."><source src="shots/8-bar-club.mp4" type="video/mp4"></video>
+    </section>
   </div>
 
   <div class="pair">
+    <section class="proj maple half" id="maple">
+      <div class="copy">
+        <h2 class="name t-maple" translate="no"><em>Maple</em> Compass</h2>
+        <p class="lede">Always know where to go next. A quiet overlay for MapleStory Classic World that reads your character off the screen: where to train, what your quests still need, and whether that drop is worth anything.</p>
+        <p class="facts"><strong>Free alpha for Windows.</strong> No memory reads. Unofficial.</p>
+        <div class="go">
+          <a class="btn" href="https://zootzootzoot.github.io/maplestory/">Download for Windows</a>
+          <a class="src" href="https://github.com/zootzootzoot/maplestory" aria-label="Source code for Maple Compass">Source</a>
+        </div>
+      </div>
+      <a class="shot" href="https://zootzootzoot.github.io/maplestory/" aria-label="Open Maple Compass"><picture><source media="(max-width:560px)" srcset="shots/maplestory-phone.webp" width="1170" height="1464"><img src="shots/maplestory.webp" srcset="shots/maplestory.webp 1440w, shots/maplestory-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Maple Compass home page" width="1440" height="900" loading="lazy"></picture></a>
+    </section>
+
     <section class="proj melvor half" id="melvor">
       <div class="copy">
         <h2 class="name t-melvor" translate="no">Melvor <em>Ledger</em></h2>
@@ -766,17 +793,20 @@ html:not(.js) .push{display:none}
       </div>
       <a class="shot" href="https://zootzootzoot.github.io/melvor2/" aria-label="Open Melvor Ledger"><picture><source media="(max-width:560px)" srcset="shots/melvor2-phone.webp" width="1170" height="1464"><img src="shots/melvor2.webp" srcset="shots/melvor2.webp 1440w, shots/melvor2-2x.webp 2880w" sizes="(max-width:900px) 90vw, min(42vw, 834px)" alt="The Melvor Ledger home page" width="1440" height="900" loading="lazy"></picture></a>
     </section>
-
-    <section class="proj club half" id="roblox-daw">
-      <div class="copy">
-        <h2 class="name t-club" translate="no">8 Bar Club</h2>
-        <p class="lede">A DAW you can walk through in Roblox. Trace a melody around the ring with your avatar. Step outward for higher notes, inward for lower ones. Walk up to the pianist to hear your part.</p>
-        <p class="facts"><strong>Solo prototype.</strong> Recorded in Roblox Studio.</p>
-        <div class="go" hidden><button type="button" class="btn" aria-controls="clubvid">Play demo · 23s</button></div>
-      </div>
-      <video class="shot" id="clubvid" controls playsinline preload="none" poster="shots/8-bar-club.webp" width="1150" height="740" aria-label="8 Bar Club playtest with sound. An avatar walks across a circular sequencer, adding piano notes to a looping beat."><source src="shots/8-bar-club.mp4" type="video/mp4"></video>
-    </section>
   </div>
+
+  <section class="proj kings duo" id="kings">
+    <div class="copy">
+      <h2 class="name t-kings" translate="no">Dice Kings</h2>
+      <p class="lede">Every king swears the dice will be kind. The dice have sworn nothing. A dice battler crossed with Age of Empires: workers are dice, armies are dice, and every King breaks the rules a different way. Real physics decides every throw.</p>
+      <p class="facts"><strong>Playable playtest.</strong> 8&nbsp;Kings. Solo, hot-seat or online. Made in Unity.</p>
+      <div class="go"><a class="btn" href="https://dice-kings.vercel.app/">Play in your browser</a></div>
+    </div>
+    <div class="pics">
+      <a class="shot" href="https://dice-kings.vercel.app/" aria-label="Play Dice Kings"><img src="shots/dicekings.webp" srcset="shots/dicekings.webp 1440w, shots/dicekings-2x.webp 2560w" sizes="(max-width:900px) 92vw, min(52vw, 28.1vw + 461px)" alt="Choosing a King in Dice Kings: Arthur Pendragon stands in the Hall of Heroes" width="1440" height="900" loading="lazy"></a>
+      <a class="shot" href="https://dice-kings.vercel.app/" tabindex="-1" data-clip="shots/dicekings-battle.mp4"><img src="shots/dicekings-battle.webp" alt="A Dice Kings battle: five blue militia dice lined up against three bandits" width="1280" height="592" loading="lazy"></a>
+    </div>
+  </section>
 
   <section class="proj mag split" id="magnatine">
     <div class="copy">
@@ -828,15 +858,15 @@ html:not(.js) .push{display:none}
   <a class="c-sher" href="#sherwood"><span>Sherwood Idle</span></a>
   <a class="c-undertow" href="#undertow"><span>Undertow</span></a>
   <a class="c-beans" href="#beans"><span>Weird Beans</span></a>
-  <a class="c-kings" href="#kings"><span>Dice Kings</span></a>
   <a class="c-dom" href="#dominic"><span>Dominic Domino</span></a>
-  <a class="c-maple" href="#maple"><span>Maple Compass</span></a>
   <a class="c-song" href="#songbird"><span>Songbird</span></a>
-  <a class="c-melvor" href="#melvor"><span>Melvor Ledger</span></a>
   <a class="c-club" href="#roblox-daw"><span>8 Bar Club · Roblox DAW</span></a>
+  <a class="c-maple" href="#maple"><span>Maple Compass</span></a>
+  <a class="c-melvor" href="#melvor"><span>Melvor Ledger</span></a>
+  <a class="c-kings" href="#kings"><span>Dice Kings</span></a>
   <a class="c-mag" href="#magnatine"><span>Magnatine</span></a>
 </nav>
 
-<script src="assets/shelf.js?v=2"></script>
+<script src="assets/shelf.js?v=3"></script>
 </body>
 </html>

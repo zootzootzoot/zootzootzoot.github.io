@@ -21,7 +21,8 @@ const pictures = [
   { file: 'og.jpg', path: '', css: `
     .bar, .push { display: none !important }
     .top { --u: .718px; padding-top: 6px; min-height: 630px }
-    .say { font-size: 28px }
+    .say { font-size: 24px }
+    .latest a { min-height: 32px }
     .edge { min-height: 30px }
     .word { padding-top: .07em; font-size: 207px }
   ` },
