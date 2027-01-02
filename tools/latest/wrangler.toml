@@ -1,0 +1,13 @@
+name = "shelf-updates"
+main = "worker.mjs"
+compatibility_date = "2026-09-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "SHELF"
+class_name = "Shelf"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Shelf"]

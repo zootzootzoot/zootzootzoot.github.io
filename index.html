@@ -27,8 +27,8 @@
 setTimeout(()=>{let stuck;document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"]').forEach(l=>{if(got.has(l))return;stuck=1;l.remove();
 fetch(l.href).then(r=>r.ok?r.text():'').then(t=>{const s=document.createElement('style');s.textContent=t;document.head.append(s)}).catch(()=>{})});
 document.body?.offsetHeight; /* Firefox only draws now if asked to measure, and still holds back the shelf's script, so start it here */
-if(stuck&&document.querySelector('script[src*=shelf]'))document.head.append(Object.assign(document.createElement('script'),{src:'assets/shelf.js'}))},2000)})()</script>
-<link rel="preload" href="assets/shelf.js" as="script"> <!-- early, so the spines are already lying down when the page first shows -->
+if(stuck&&document.querySelector('script[src*=shelf]'))document.head.append(Object.assign(document.createElement('script'),{src:'assets/shelf.js?v=2'}))},2000)})()</script>
+<link rel="preload" href="assets/shelf.js?v=2" as="script"> <!-- early, so the spines are already lying down when the page first shows -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif&display=swap">
@@ -119,14 +119,23 @@ a.face:focus-visible,.book.lift .face{transform:translateY(calc(-16*var(--u)))}
 
 .say{align-self:start;max-width:23em;font-size:clamp(1.0625rem,min(1.9vw,3.3*var(--sh)),2.625rem);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
 .say a{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em;text-decoration-color:var(--k);transition:color .2s}
-.say .latest{--k:#f9c655;display:grid;justify-items:start;gap:.16em;margin-bottom:.72em}
-.latest span{font-size:clamp(.8125rem,.56em,1.125rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15em}
-.latest a{display:flex;align-items:center;gap:.32em;max-width:100%;min-height:26px;font-size:1.34em;line-height:1.08;text-decoration:none;color:var(--k);transition:opacity .2s}
-.latest a:nth-of-type(2){margin-left:.72em;font-size:1.14em;opacity:.78}
-.latest a:nth-of-type(3){margin-left:1.68em;font-size:1em;opacity:.6}
+.say .latest{--k:var(--cream);margin-bottom:.8em}
+.latest h2{display:flex;align-items:center;gap:.6em;font:700 clamp(.79rem,.52em,1.05rem)/1.25 var(--display);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .5em}
+.latest h2::before{content:"";width:.62em;aspect-ratio:1;border-radius:50%;background:var(--hot)}
+.latest a{display:flex;align-items:center;gap:.62em;min-height:max(36px,1.62em);font-size:1em;font-weight:700;line-height:1.12;letter-spacing:-.035em;text-decoration:none;transition:opacity .2s}
+.latest a:nth-of-type(2){opacity:.78}
+.latest a:nth-of-type(3){opacity:.59}
 .latest a:is(:hover,:focus-visible){opacity:1}
-.latest svg{width:.65em;flex:none;transition:transform .25s var(--out)}
-@media (hover:hover){.latest a:hover svg{transform:translate(.1em,.1em)}}
+.latest a::after{content:"";width:.64em;height:.64em;background:var(--hot);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 2L17 17M3 17H17V3' stroke='black' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;flex:none;opacity:0}
+.latest a:first-of-type::after,.latest a:is(:hover,:focus-visible)::after{opacity:1}
+.latest .cover{--u:.017em;display:grid;place-items:center;flex:none;width:1em;height:1.23em;border-radius:.09em .16em .16em .09em;background:var(--sb);color:var(--sc);box-shadow:inset .11em 0 #0002}
+.cover .o-die{width:.64em;border-radius:.12em}
+.cover .o-pips{width:.75em;height:.98em;margin:0;border:0}
+.cover .o-eyes{--u:.013em;margin:0}
+.cover .o-rule{width:80%}
+.cover .o-meter{--u:.014em}
+.cover .o-rose{width:.77em;height:.77em}
+.cover:empty::before{content:"♪";font-size:.78em}
 @media (hover:hover){.say a:hover{color:var(--k)}}
 
 .edge{position:relative;z-index:3;margin-top:-1px;background:var(--hot);color:#160a06;min-height:54px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);font-weight:600}
@@ -582,14 +591,12 @@ html:not(.js) .push{display:none}
       <li class="book c-mag"><a class="face" href="#magnatine" data-tag="Your brain, but regulated. A supplement brand."><span class="o-cap" aria-hidden="true"></span><b class="t-mag">magnatine<em>.</em></b></a></li>
     </ol>
     <div class="say">
-      <div class="latest">
-        <span>Just updated</span>
-      <!-- latest projects -->
-        <a href="#kings"><b class="t-kings" translate="no">Dice Kings</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg></a>
-        <a href="#baby-button"><b class="t-baby" translate="no">Baby Button</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg></a>
-        <a href="#undertow"><b class="t-undertow" translate="no">Undertow</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M6 20h14V6"/></svg></a>
-      <!-- /latest projects -->
-      </div>
+      <nav class="latest" aria-labelledby="latest-label">
+        <h2 id="latest-label">Just updated</h2>
+        <a href="#kings" translate="no">Dice Kings</a>
+        <a href="#baby-button" translate="no">Baby Button</a>
+        <a href="#undertow" translate="no">Undertow</a>
+      </nav>
       <p>I build tools that let AI <a href="#ears" style="--k:#ff5a36">hear music</a>, toys for <a href="#baby-button" style="--k:#ffcf59">little hands</a>, games about <a href="#kings" style="--k:#f4c451">dice</a> and <a href="#dominic" style="--k:#8d6bff">dominoes</a>, companions that <a href="#maple" style="--k:#f0bf4c">do the math</a>, and a snack that <a href="#beans" style="--k:#9ddcc4">can’t pick a flavor</a>.</p>
     </div>
   </div>
@@ -830,6 +837,6 @@ html:not(.js) .push{display:none}
   <a class="c-mag" href="#magnatine"><span>Magnatine</span></a>
 </nav>
 
-<script src="assets/shelf.js"></script>
+<script src="assets/shelf.js?v=2"></script>
 </body>
 </html>

@@ -218,6 +218,53 @@
     tag.classList.toggle('on', most >= 20); // with very large text there may be no room next to the button
     tag.style.transform = `translateX(${Math.max(20, Math.min(x, most)) | 0}px)`;
   }
+  // Only known shelf anchors can be shown. Keep the HTML links if the feed is offline.
+  const recent = [...intro.querySelectorAll('.latest a')];
+  const byId = new Map(els.map(el => [el.firstElementChild.hash.slice(1), el]));
+  function renderLatest(ids) {
+    if (!Array.isArray(ids) || ids.length !== 3 || new Set(ids).size !== 3 ||
+        !ids.every(id => byId.has(id))) return;
+    ids.forEach((id, index) => {
+      const book = byId.get(id), link = recent[index];
+      const cover = document.createElement('span');
+      cover.className = 'cover ' + [...book.classList].find(c => c.startsWith('c-'));
+      cover.setAttribute('aria-hidden', 'true');
+      const ornament = book.querySelector('.orn')?.cloneNode(true);
+      if (ornament) {
+        ornament.removeAttribute('id');
+        cover.append(ornament);
+      }
+      link.href = '#' + id;
+      link.replaceChildren(cover, book.querySelector('b').textContent.replace(/\.$/, ''));
+    });
+  }
+  if (recent.length === 3) {
+    const current = () => recent.map(a => a.hash.slice(1));
+    renderLatest(current());
+    const list = recent[0].parentElement;
+    let pending;
+    // Never change the destination under a pointer or keyboard focus.
+    function applyLatest() {
+      if (!pending || list.matches(':hover,:focus-within')) return;
+      renderLatest(pending);
+      pending = null;
+    }
+    list.addEventListener('pointerleave', applyLatest);
+    list.addEventListener('focusout', () => requestAnimationFrame(applyLatest));
+    async function refreshLatest() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch('https://shelf-updates.zootzootzoot.workers.dev/latest',
+          { referrerPolicy: 'no-referrer' });
+        if (!response.ok) return;
+        const ids = await response.json();
+        pending = JSON.stringify(ids) === JSON.stringify(current()) ? null : ids;
+        applyLatest();
+      } catch { /* Keep the last good list offline. */ }
+    }
+    refreshLatest();
+    document.addEventListener('visibilitychange', refreshLatest);
+  }
   const links = [...document.querySelectorAll('.say a')];
   const tapped = e => e.type === 'focus' && !e.target.matches(':focus-visible'); // a tap leaves focus behind, only the keyboard's counts
   els.forEach(el => {
@@ -226,10 +273,15 @@
     a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
     a.addEventListener('pointerleave', off); a.addEventListener('blur', off);
   });
-  links.forEach(l => {
-    const el = els.find(e => e.firstElementChild.hash === l.hash);
-    for (const [ev, on] of [['pointerenter', 1], ['focus', 1], ['pointerleave', 0], ['blur', 0]])
-      l.addEventListener(ev, e => { if (tapped(e)) return; el.classList.toggle('lift', !!on); on ? show(el) : hide(el); });
+  links.forEach(link => {
+    for (const [event, on] of [['pointerenter', true], ['focus', true], ['pointerleave', false], ['blur', false]]) {
+      link.addEventListener(event, e => {
+        const el = byId.get(link.hash.slice(1));
+        if (!el || tapped(e)) return;
+        el.classList.toggle('lift', on);
+        on ? show(el) : hide(el);
+      });
+    }
   });
 
   // Googly eyes follow the pointer: Weird Beans on the shelf, and whoever is in the empty slot at the end.
